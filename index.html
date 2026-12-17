@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="a/loreco180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LORECO"><link rel="apple-touch-icon" href="a/loreco180.png"><link rel="manifest" href="app.webmanifest"><link rel="preload" href="a/Onest-v2.woff2" as="font" crossorigin><title>LORECO · Песочница</title>
+<!doctype html><html lang="ru"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="a/loreco180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LORECO"><link rel="apple-touch-icon" href="a/loreco180.png"><link rel="manifest" href="app.webmanifest"><link rel="preload" href="a/Onest-v2.woff2" as="font" crossorigin><title>LORECO</title>
 <style>.sizes{margin-bottom:20px}.purchaseLine{border-bottom:1px solid #e9e8e6;padding:14px 0}.purchaseLine .row,.orderLink{padding:0;gap:14px}.purchaseLine .row span,.orderLink span{overflow-wrap:anywhere}.purchaseLine .row svg,.orderLink svg{margin-left:auto}.purchaseLine small,.orderLink small{margin:4px 0}.stepper{display:flex;align-items:center;justify-content:space-between;background:#f6f5f3;border-radius:26px;width:128px;margin:12px 0 0 auto}.summary,.progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;font-weight:600;font-size:18px}.summary b{white-space:nowrap}.progress{font-size:14px;margin:10px 0 0;flex-wrap:wrap;gap:0 12px}.progress button{font-size:14px;font-weight:400}.progress svg{width:17px}.testNote{padding:12px 0}.orderLink{border-bottom:1px solid #e9e8e6;padding:12px 0}.summary span,header b,.progress b{overflow-wrap:anywhere}
 #labels label{display:block;font-size:14px;margin:8px 0}#labels button{width:100%;margin-top:12px}#labels input{font-size:16px}#labels small{margin:10px 0}.labelsButton{font-size:14px}header:has(.labelsButton){gap:4px}header .labelsButton{margin-left:auto}header .labelsButton+button{margin-left:0}
 
@@ -965,25 +965,45 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .itemSections>small{display:block;margin:10px 0 20px;color:#67676b}
 #device .productBody footer{display:flex;align-items:center;gap:8px;padding:10px var(--pad) max(20px,env(safe-area-inset-bottom));margin-inline:calc(-1 * var(--pad));box-shadow:0 -1px 0 #0000000d}
 #device .productBody footer .cta{min-width:0;flex:1;font-size:15px;letter-spacing:-.015em;min-height:52px}
-.productBody .saveSet{display:flex;align-items:center;justify-content:center;gap:5px;background:#f2f2f4;font-weight:500;font-size:14px;min-height:52px;padding:0 14px;border-radius:28px}
-.productBody .saveSet svg{width:20px;height:20px}
 .bloggerNote{padding:0 0 20px}
 .bloggerNote .row{display:flex;align-items:center;gap:10px;min-height:46px}
 .bloggerNote p{line-height:1.45;margin:7px 0}
 .bloggerNote .noteLink{font-weight:600;min-height:44px;text-decoration:underline}
 @container(max-width:330px){
- .productBody .saveSet span{display:none}
- .productBody .saveSet{width:52px}
  .itemTabs{gap:14px}
  .productBody .unit b{font-size:20px}
 }
-.itemTabs{justify-content:space-between;gap:10px}
-.itemTabs.withBuyers{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
-.itemTabs.withBuyers button{white-space:normal;line-height:1.2}
-@container(max-width:320px){
- .itemTabs:not(.withBuyers) button:last-child{white-space:normal;flex:1;line-height:1.15}
- .itemTabs button{font-size:13px}
-}
+.itemTabs{gap:22px;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none}
+.itemTabs button{font-size:15px}
+.productBody .specs{touch-action:pan-y pinch-zoom;overflow-wrap:anywhere}
+.productBody .specs img{-webkit-user-drag:none}
+.sizeChart{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed;font-size:14px;margin:0 0 12px}
+.sizeChart caption{text-align:left;font-weight:600;font-size:16px;padding:4px 0 10px}
+.sizeChart th,.sizeChart td{padding:4px 0;border-bottom:1px solid #eee}
+.sizeChart thead th{font-size:13px;line-height:1.22;color:#626267;font-weight:400}
+.sizeChart th:first-child{width:20%}
+.sizeChart th:last-child{width:30%}
+.sizeChart .picked{background:#f5f5f6}
+.sizeChart button{width:100%;min-height:44px;font-weight:600;font-size:13px;line-height:1.15}
+.sizeChart button[aria-pressed=true]{background:#171717;border-radius:24px;color:white}
+.sizeChart button:disabled{color:#666;font-weight:400}
+.libraryTabs{display:flex;overflow:auto;padding:0 var(--pad);gap:16px;scrollbar-width:none;border-bottom:1px solid #ececef;margin:0 0 16px}
+.libraryTabs button{white-space:nowrap;font-size:14px;min-height:46px;border-bottom:2px solid transparent;color:#666;flex:none}
+.libraryTabs button[aria-pressed=true]{color:#171717;font-weight:600;border-color:currentColor}
+.socialNotice{position:absolute;bottom:calc(102px + env(safe-area-inset-bottom));left:14px;right:14px;z-index:15;border-radius:18px;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 16px;min-height:50px;background:#202022;color:white;font-size:14px;line-height:1.35;pointer-events:none}
+.socialNotice button{min-height:44px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:underline;pointer-events:auto;color:white}
+#device .bar button[data-a^="repost:"].active,#device .rail button[data-a^="repost:"].active{color:#1caa70}
+#device .entry .bar button{padding-inline:7px}
+.itemTabs{--start:#000;--end:#000;-webkit-mask-image:linear-gradient(to right,var(--start),#000 18px,#000 calc(100% - 25px),var(--end));mask-image:linear-gradient(to right,var(--start),#000 18px,#000 calc(100% - 25px),var(--end))}
+.itemTabs.moreLeft{--start:transparent}
+.itemTabs.moreRight{--end:transparent}
+.itemTabs button{letter-spacing:0}
+.itemTabs{gap:26px}
+.itemTabs:not(:has(button:focus-visible)){cursor:grab}
+.itemTabs button:first-child{margin-left:1px}
+.itemTabs button:last-child{margin-right:2px}
+.libraryTabs button{flex:1;min-width:0;font-size:15px}
+#device .productBody footer .cta{font-size:16px}
 
 /* Общий слой панелей LORECO. Шапка остаётся на экране при прокрутке формы. */
 #device dialog[open]{
@@ -1307,6 +1327,6 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
  #device .done .purchaseRow{padding:10px 0}
  #device .done footer{padding-bottom:22px}
 }
-</style><body><aside><div id="menu"></div><small>Демонстрация · Вымышленные данные. Покупки, подписки и сообщения остаются на этом устройстве.</small></aside>
+</style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-9a54eda2f47f.js"></script></body></html>
+<script defer src="beta-68dabf909e0a.js"></script></body></html>
