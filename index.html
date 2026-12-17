@@ -199,20 +199,20 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device.reelSheet .slide>:not(video),#device.reelSheet nav{opacity:0;pointer-events:none}
 #device.dark:has(dialog[open])::before{background:transparent}
 #device.dark dialog[open]{max-height:65%;box-shadow:none;overscroll-behavior:contain}
-#device.dark dialog[open]:has(.quick){padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#device.dark dialog:has(.quick) .grip{display:none}
-#device.dark dialog:has(.quick) .sheetHead{padding:12px 0 6px;min-height:60px}
-#device.dark dialog:has(.quick) .sample .pic{background:transparent}
-#device.dark dialog:has(.quick) .quick{margin:10px 0 14px}
-#device.dark dialog:has(.quick) .quick .sample .pic{height:min(23cqh,190px);aspect-ratio:auto;width:100%}
-#device.dark dialog:has(.quick) .cta:disabled{background:#f5f5f6;color:#191919;opacity:1}
-#device.dark dialog:has(.quick) .choices button:disabled{text-decoration:none}
+#device:is(.dark,.inlineSheet) dialog[open]:has(.quick){padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .grip{display:none}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .sheetHead{padding:12px 0 6px;min-height:60px}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .sample .pic{background:transparent}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .quick{margin:10px 0 14px}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .quick .sample .pic{height:min(23cqh,190px);aspect-ratio:auto;width:100%}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .cta:disabled{background:#f5f5f6;color:#191919;opacity:1}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .choices button:disabled{text-decoration:none}
 #device.dark .slide .tag{min-width:0}
 @container(max-height:720px){
- #device.dark dialog:has(.quick) .quick{margin:0 0 4px}
- #device.dark dialog:has(.quick) .quick .sample .pic{height:18cqh}
- #device.dark dialog:has(.quick) .sizes{margin:3px 0 8px}
- #device.dark dialog:has(.quick) .cta{margin:8px 0 0}
+ #device:is(.dark,.inlineSheet) dialog:has(.quick) .quick{margin:0 0 4px}
+ #device:is(.dark,.inlineSheet) dialog:has(.quick) .quick .sample .pic{height:18cqh}
+ #device:is(.dark,.inlineSheet) dialog:has(.quick) .sizes{margin:3px 0 8px}
+ #device:is(.dark,.inlineSheet) dialog:has(.quick) .cta{margin:8px 0 0}
 }
 
 /* Keep the composer within reach while the thread scrolls under its header. */
@@ -366,6 +366,26 @@ dialog .sizes button{flex:1;border-radius:14px}
 
 /* В уменьшенном ролике над панелью показываем только видео. */
 #device:is(.inlineSheet,.reelSheet) :is(.slide,.inlineClip).watching .goodsLayer{display:none}
+
+@media(max-height:680px){
+ #device:is(.dark,.inlineSheet) dialog[open]:has(.quick){max-height:74%;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #device dialog[open]:has(.quick) .quick{margin:0 0 5px}
+ #device dialog[open]:has(.quick) .quick .sample .pic{height:min(19dvh,118px);width:100%;aspect-ratio:auto}
+ #device dialog[open]:has(.quick) .choices{margin:4px 0 9px}
+ #device dialog[open]:has(.quick) .sheetHead{min-height:52px;padding-block:6px 2px}
+ #device dialog[open]:has(.quick) .quick b{font-size:16px;line-height:20px}
+ #device dialog[open]:has(.quick) .quick h2{margin:6px 0}
+}
+
+@media(max-height:730px){
+ #device.dark .slide:has(.goodsLayer.open) .playZone svg{top:35%}
+}
+
+/* При открытых товарах центр ролика остаётся свободен для перехода в плеер.
+   Сохраняем высоту и при скрытии, чтобы лента не сдвигалась. */
+@media(min-height:510px){
+ #device .entry .inlineClip{min-height:386px}
+}
 
 #device .profileTop{height:44px;justify-content:center;padding:0 10px;z-index:6}
 #device .profileTop button{position:absolute;left:8px}
@@ -1351,4 +1371,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .mine .savedShortcut:active{background:#ffe3dc}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-c748f1a7bd8b.js"></script></body></html>
+<script defer src="beta-da81b2ee73ed.js"></script></body></html>
