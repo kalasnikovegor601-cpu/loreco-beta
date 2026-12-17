@@ -258,8 +258,6 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device .slide .clipFollow span{border:1px solid #ffffffa8;border-radius:10px;padding:5px 10px}
 #device .slide .playZone svg{top:48%;width:60px;height:60px;padding:17px 15px 17px 19px;fill:white;stroke-width:1;background:#29252666;border:1px solid #ffffff50;box-shadow:inset 0 1px 1px #fff2,0 2px 8px #0002;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);transform:translate(-50%,-50%) scale(.84);transition:opacity .14s,transform .19s ease-out}
 #device .slide:is(.paused,.failed) .playZone svg{transform:translate(-50%,-50%)}
-#device .slide .repostStatus{position:absolute;left:50%;top:15%;transform:translateX(-50%);font-size:13px;pointer-events:none;white-space:nowrap}
-#device .slide .repostStatus:not(:empty){background:#181818cc;border-radius:18px;padding:9px 14px}
 @container(max-width:365px){
  #device .slide{--edge:6px}
  #device .slide .clipIdentity{gap:5px}
@@ -279,7 +277,6 @@ dialog .sizes button{flex:1;border-radius:14px}
  #device .slide .rail{gap:0}
  #device .slide:has(.goodsLayer.open) .rail{visibility:hidden}
 }
-#device .repostNote{margin:8px var(--pad) 18px;font-size:14px;line-height:20px;color:#606063}
 #device .quickBrand{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:-6px 0 0}
 #device .quickBrand .quickHeart{width:44px;min-height:44px;flex:none;margin-right:-9px;color:#171717;padding:0}
 #device .quickBrand .quickHeart svg{width:24px;height:24px}
@@ -302,7 +299,6 @@ dialog .sizes button{flex:1;border-radius:14px}
  #device>.status,#device::after,#device>.status::after{display:none!important;content:none!important}
  #device:not(.dark)>main{top:max(6px,var(--safeTop))}
  #device.dark .clipTop{top:calc(var(--safeTop) + 7px)}
- #device.dark .repostStatus{top:max(15%,calc(var(--safeTop) + 56px))}
  #device.mediaPage nav{bottom:max(12px,var(--safeBottom))}
  #device.mediaPage:not(.dark) main{padding-bottom:calc(81px + var(--safeBottom))}
  #device.dark .slide{--base:calc(91px + var(--safeBottom))}
@@ -992,7 +988,6 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .libraryTabs button[aria-pressed=true]{color:#171717;font-weight:600;border-color:currentColor}
 .socialNotice{position:absolute;bottom:calc(102px + env(safe-area-inset-bottom));left:14px;right:14px;z-index:15;border-radius:18px;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 16px;min-height:50px;background:#202022;color:white;font-size:14px;line-height:1.35;pointer-events:none}
 .socialNotice button{min-height:44px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:underline;pointer-events:auto;color:white}
-#device .bar button[data-a^="repost:"].active,#device .rail button[data-a^="repost:"].active{color:#1caa70}
 #device .entry .bar button{padding-inline:7px}
 .itemTabs{--start:#000;--end:#000;-webkit-mask-image:linear-gradient(to right,var(--start),#000 18px,#000 calc(100% - 25px),var(--end));mask-image:linear-gradient(to right,var(--start),#000 18px,#000 calc(100% - 25px),var(--end))}
 .itemTabs.moreLeft{--start:transparent}
@@ -1329,4 +1324,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 }
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-68dabf909e0a.js"></script></body></html>
+<script defer src="beta-3cdb0b0f539f.js"></script></body></html>
