@@ -348,6 +348,24 @@ dialog .sizes button{flex:1;border-radius:14px}
 }
 #device .slide .goodsLayer:not(.open) .reveal:active{background:rgba(25,24,24,.65)}
 
+
+/* One seek control in the feed and the full player. */
+#device .reelSeek .seekTrack{height:3px;background:#ffffff75;box-shadow:0 1px 3px #0005}
+#device .reelSeek:is(.scrubbing,:focus-visible) .seekTrack{height:6px}
+#device .reelSeek .seekTrack::after{transform:translate(-50%,-50%) scale(.60)}
+#device .reelSeek:is(.scrubbing,:focus-visible) .seekTrack::after{transform:translate(-50%,-50%)}
+#device .inlineClip .reelSeek{bottom:0;z-index:2}
+#device .inlineClip .goodsLayer{bottom:46px}
+#device .inlineClip:has(.scrubbing) :is(.goodsLayer,.credit){opacity:0}
+#device .inlineClip>video{position:absolute;left:50%;transform:translateX(-50%);top:0;transition:width .25s cubic-bezier(.22,.72,.25,1),height .25s cubic-bezier(.22,.72,.25,1),top .25s cubic-bezier(.22,.72,.25,1)}
+#device.inlineSheet .inlineClip.watching{overflow:visible;z-index:6;isolation:auto}
+#device.inlineSheet .inlineClip.watching:before{position:absolute;content:"";inset:-150vh 0;background:black}
+#device.inlineSheet .inlineClip.watching>:not(video),#device.inlineSheet nav{visibility:hidden}
+#device.inlineSheet:before{background:transparent}
+#device.inlineSheet dialog[open]{max-height:65%;box-shadow:none}
+#device.inlineSheet.reelSheet .inlineClip.watching>video{width:var(--miniWidth);height:var(--miniHeight);top:var(--miniY)}
+@media(prefers-reduced-motion:reduce){#device .inlineClip>video,#device .slide>video{transition:none}}
+
 #device .profileTop{height:44px;justify-content:center;padding:0 10px;z-index:6}
 #device .profileTop button{position:absolute;left:8px}
 #device .profileTop b{font-size:17px;margin:0}
@@ -1236,5 +1254,5 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
  #device .done footer{padding-bottom:22px}
 }
 </style><body><aside><div id="menu"></div><small>Демонстрация · Вымышленные данные. Покупки, подписки и сообщения остаются на этом устройстве.</small></aside>
-<div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-a9667-1.js"></script></body></html>
+<div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
+<script defer src="beta-549e7349d024.js"></script></body></html>
