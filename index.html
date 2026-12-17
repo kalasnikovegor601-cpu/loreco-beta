@@ -933,6 +933,58 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
  .cartBody footer .pair{min-height:30px}
 }
 
+/* Полная карточка. Быстрый выбор в ролике сохраняет прежнюю компоновку. */
+.productBody{container-type:inline-size}
+.productBody>*{flex-shrink:0}
+.photoDots{display:flex;justify-content:center;align-items:center}
+.photoDots button{width:24px;min-width:24px;height:32px;min-height:32px;display:grid;place-items:center;padding:0}
+.photoDots button:before{content:"";width:6px;height:6px;border-radius:50%;background:#c8c8ca}
+.photoDots [aria-current=true]:before{background:#171717;width:8px;height:8px}
+.productBody .brandLine,.productBody .unit{min-height:46px}
+.productBody .maker,.productBody .creatorReviews{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:15px;font-weight:600}
+#device .maker .brandMini{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;font-size:9px;letter-spacing:-.3px}
+.productBody .brandLine>span:last-child,.productBody .measure{color:#616165;font-size:14px}
+#device .productBody h1{font-size:clamp(21px,6.6cqw,24px);line-height:1.18;font-weight:600;letter-spacing:-.035em;margin:6px 0 0;text-wrap:balance}
+.productBody .unit b{font-size:22px;letter-spacing:-.025em;white-space:nowrap}
+.productBody .unit{margin-bottom:8px}
+.productBody .creatorReviews{font-size:14px;font-weight:500;gap:6px}
+.productBody .creatorReviews img.ava{width:26px;height:26px;object-fit:cover;border-radius:50%}
+.productBody .measure{margin:7px 0 14px}
+.itemTabs{display:flex;position:relative;overflow-x:auto;scrollbar-width:none;gap:18px;border-bottom:1px solid #e7e7e9}
+.itemTabs::-webkit-scrollbar{display:none}
+.itemTabs button{min-height:46px;flex:none;font-size:14px;white-space:nowrap;color:#626267;font-weight:500;letter-spacing:-.018em;border-bottom:2px solid transparent;padding:0}
+.itemTabs button[aria-pressed=true]{color:#171717;border-color:currentColor;font-weight:600}
+.itemTabs button:focus-visible{outline-offset:-3px}
+.productBody .specs{min-height:0;padding:12px 0 18px;line-height:1.45}
+.productBody .specs .pair{align-items:baseline;min-height:0;padding:6px 0;gap:15px}
+.productBody .specs .pair span:first-child{color:#656568}
+.productBody .specs .pair span:last-child{text-align:right}
+.productBody .specs p{margin:6px 0 12px}
+.itemTools button{display:flex;justify-content:space-between;align-items:center;min-height:48px;width:100%;font-size:15px;border-top:1px solid #eee}
+.itemTools button:after{content:"";border:solid #767679;border-width:1.5px 1.5px 0 0;width:7px;height:7px;transform:rotate(45deg);margin-right:5px}
+.itemSections>small{display:block;margin:10px 0 20px;color:#67676b}
+#device .productBody footer{display:flex;align-items:center;gap:8px;padding:10px var(--pad) max(20px,env(safe-area-inset-bottom));margin-inline:calc(-1 * var(--pad));box-shadow:0 -1px 0 #0000000d}
+#device .productBody footer .cta{min-width:0;flex:1;font-size:15px;letter-spacing:-.015em;min-height:52px}
+.productBody .saveSet{display:flex;align-items:center;justify-content:center;gap:5px;background:#f2f2f4;font-weight:500;font-size:14px;min-height:52px;padding:0 14px;border-radius:28px}
+.productBody .saveSet svg{width:20px;height:20px}
+.bloggerNote{padding:0 0 20px}
+.bloggerNote .row{display:flex;align-items:center;gap:10px;min-height:46px}
+.bloggerNote p{line-height:1.45;margin:7px 0}
+.bloggerNote .noteLink{font-weight:600;min-height:44px;text-decoration:underline}
+@container(max-width:330px){
+ .productBody .saveSet span{display:none}
+ .productBody .saveSet{width:52px}
+ .itemTabs{gap:14px}
+ .productBody .unit b{font-size:20px}
+}
+.itemTabs{justify-content:space-between;gap:10px}
+.itemTabs.withBuyers{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.itemTabs.withBuyers button{white-space:normal;line-height:1.2}
+@container(max-width:320px){
+ .itemTabs:not(.withBuyers) button:last-child{white-space:normal;flex:1;line-height:1.15}
+ .itemTabs button{font-size:13px}
+}
+
 /* Общий слой панелей LORECO. Шапка остаётся на экране при прокрутке формы. */
 #device dialog[open]{
  --sheet-pad:var(--pad);--paper:#f5f5f6;
@@ -1257,4 +1309,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 }
 </style><body><aside><div id="menu"></div><small>Демонстрация · Вымышленные данные. Покупки, подписки и сообщения остаются на этом устройстве.</small></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-549e7349d024.js"></script></body></html>
+<script defer src="beta-9a54eda2f47f.js"></script></body></html>
