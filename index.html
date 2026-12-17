@@ -364,6 +364,9 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device.inlineSheet.reelSheet .inlineClip.watching>video{width:var(--miniWidth);height:var(--miniHeight);top:var(--miniY)}
 @media(prefers-reduced-motion:reduce){#device .inlineClip>video,#device .slide>video{transition:none}}
 
+/* В уменьшенном ролике над панелью показываем только видео. */
+#device:is(.inlineSheet,.reelSheet) :is(.slide,.inlineClip).watching .goodsLayer{display:none}
+
 #device .profileTop{height:44px;justify-content:center;padding:0 10px;z-index:6}
 #device .profileTop button{position:absolute;left:8px}
 #device .profileTop b{font-size:17px;margin:0}
@@ -1324,4 +1327,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 }
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-3cdb0b0f539f.js"></script></body></html>
+<script defer src="beta-4d6ea65a45d5.js"></script></body></html>
