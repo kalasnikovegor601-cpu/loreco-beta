@@ -476,7 +476,10 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device .catalogSearch{padding-bottom:0}
 #device .catalogSearch #q{width:100%;font-size:16px;min-height:44px}
 #device .catalogSearch #q::placeholder{font-size:14px}
-#device .categories[hidden],#device header [data-a=refine][hidden]{display:none}
+#device .catalogHeader{display:grid;grid-template-columns:44px minmax(0,1fr) 44px}
+#device .catalogHeader [data-a=back]{display:none}
+#device .catalogHeader .searchTitle{grid-column:2;text-align:center;font-size:17px;line-height:1.2;text-wrap:balance}
+#device .searchKinds[hidden],#device .categories[hidden],#device header [data-a=refine][hidden]{display:none}
 .searchKinds{position:relative;display:flex;gap:19px;overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px #e9e9ec;margin:6px 0 12px}
 .searchKinds::-webkit-scrollbar{display:none}
 #device .searchKinds button{flex:none;min-height:44px;border-radius:0;font-size:15px;font-weight:500;color:#68686d;padding:0 1px}
@@ -1533,4 +1536,4 @@ dialog:has([data-qa]) :focus-visible:not(h2){outline:2px solid #171717;outline-o
 #device .sizeDecision button{margin:0;min-height:46px;width:100%}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-9124ac99b715.js"></script></body></html>
+<script defer src="beta-ff7cd7fcf9cb.js"></script></body></html>
