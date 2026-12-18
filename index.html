@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="a/loreco180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LORECO"><link rel="apple-touch-icon" href="a/loreco180.png"><link rel="manifest" href="app.webmanifest"><link rel="preload" href="a/Onest-v2.woff2" as="font" crossorigin><title>LORECO</title>
+<!doctype html><html lang="ru"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="a/loreco180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LORECO"><link rel="apple-touch-icon" href="a/loreco180.png"><link rel="manifest" href="app.webmanifest"><link rel="preload" href="a/Onest-v2.woff2" as="font" crossorigin><title>LORECO</title>
 <style>.sizes{margin-bottom:20px}.purchaseLine{border-bottom:1px solid #e9e8e6;padding:14px 0}.purchaseLine .row,.orderLink{padding:0;gap:14px}.purchaseLine .row span,.orderLink span{overflow-wrap:anywhere}.purchaseLine .row svg,.orderLink svg{margin-left:auto}.purchaseLine small,.orderLink small{margin:4px 0}.stepper{display:flex;align-items:center;justify-content:space-between;background:#f6f5f3;border-radius:26px;width:128px;margin:12px 0 0 auto}.summary,.progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;font-weight:600;font-size:18px}.summary b{white-space:nowrap}.progress{font-size:14px;margin:10px 0 0;flex-wrap:wrap;gap:0 12px}.progress button{font-size:14px;font-weight:400}.progress svg{width:17px}.testNote{padding:12px 0}.orderLink{border-bottom:1px solid #e9e8e6;padding:12px 0}.summary span,header b,.progress b{overflow-wrap:anywhere}
 #labels label{display:block;font-size:14px;margin:8px 0}#labels button{width:100%;margin-top:12px}#labels input{font-size:16px}#labels small{margin:10px 0}.labelsButton{font-size:14px}header:has(.labelsButton){gap:4px}header .labelsButton{margin-left:auto}header .labelsButton+button{margin-left:0}
 
@@ -297,7 +297,7 @@ dialog .sizes button{flex:1;border-radius:14px}
  body>aside{display:none}
  body #device{--safeTop:env(safe-area-inset-top,0px);--safeBottom:env(safe-area-inset-bottom,0px);width:100%;height:100%;max-width:none;box-shadow:none;border-radius:0}
  #device>.status,#device::after,#device>.status::after{display:none!important;content:none!important}
- #device:not(.dark)>main{top:max(6px,var(--safeTop))}
+ #device:not(.dark)>main{top:var(--safeTop)}
  #device.dark .clipTop{top:calc(var(--safeTop) + 7px)}
  #device.mediaPage nav{bottom:max(12px,var(--safeBottom))}
  #device.mediaPage:not(.dark) main{padding-bottom:calc(81px + var(--safeBottom))}
@@ -385,6 +385,69 @@ dialog .sizes button{flex:1;border-radius:14px}
    Сохраняем высоту и при скрытии, чтобы лента не сдвигалась. */
 @media(min-height:510px){
  #device .entry .inlineClip{min-height:386px}
+}
+
+@media (max-width:600px), (display-mode:standalone), (pointer:coarse) and (max-height:520px){
+ html.reelPage,html.reelPage body,body #device.dark{background:#080808}
+ #device.dark .slide .playZone{background:linear-gradient(#0009,transparent 25%,transparent 48%,#000b)}
+}
+@media (display-mode:standalone){
+ @supports (-webkit-touch-callout:none){
+  #device:not(.dark)>.status{display:block!important;height:var(--safeTop);pointer-events:none;background:linear-gradient(#000a 0%,#0008 55%,transparent);font-size:0}
+  #device:not(.dark)>.status>*{display:none}
+ }
+}
+#device.dark .slide .rail,#device.dark .slide:has(.goodsLayer.open) .rail{
+ top:50%;bottom:auto;transform:translateY(-50%);transition:opacity .15s ease,top .2s ease
+}
+@container(max-height:700px){
+ #device.dark .slide:has(.goodsLayer.open) .rail{top:min(50%,calc(100% - var(--seekBase) - 238px))}
+}
+.entry .mediaBox,.entry .playZone{touch-action:manipulation}
+.entry .mediaBox img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.tapHeart{position:absolute;z-index:12;width:90px;height:90px;pointer-events:none;color:white;filter:drop-shadow(0 3px 10px #0005);transform:translate(-50%,-50%);animation:tapLike .69s ease-out both}
+#device .tapHeart svg{display:block;width:100%;height:100%;fill:currentColor}
+@keyframes tapLike{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(-12deg)}
+ 24%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(5deg)}
+ 44%,68%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-68%) scale(.86)}
+}
+@media(prefers-reduced-motion:reduce){.tapHeart{animation:none}}
+#device button{ -webkit-tap-highlight-color:transparent }
+#device button.touchDown:not(:disabled){opacity:.83}
+#device .slide .rail button.justAdded svg{animation:none}
+#device .bar button[data-a^="like:"]{position:relative}
+#device button .likeBloom{
+ position:absolute;pointer-events:none;width:5px;height:5px;border-radius:50%;background:none;
+ box-shadow:0 -22px #ff8c78,19px -11px #ef5544,19px 11px #ffb993,0 22px #ff7659,-19px 11px #ef5544,-19px -11px #ffa086;
+ animation:bloom .41s ease-out both
+}
+@keyframes bloom{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-16deg)}
+ 26%{opacity:1}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}
+}
+#device.mediaPage nav:not([data-studio]):has(>button.sel){--navPad:4px;isolation:isolate}
+#device.mediaPage nav.compact:not([data-studio]):has(>button.sel){--navPad:3px}
+#device.mediaPage nav:not([data-studio]):has(>button.sel)::before{
+ content:"";position:absolute;pointer-events:none;top:var(--navPad);bottom:var(--navPad);left:var(--navPad);
+ width:calc((100% - 2 * var(--navPad)) / 5);border-radius:100px;background:#171717;
+ transform:translateX(calc(100% * var(--selectedTab,0)))
+}
+#device.mediaPage nav:not([data-studio])>button.sel{background:transparent}
+@media(prefers-reduced-motion:no-preference){
+ #device.mediaPage nav:not([data-studio])::before{transition:transform .32s cubic-bezier(.25,.93,.32,1.075)}
+ #device.mediaPage nav:not([data-studio])>button{transition:height .21s ease,color .18s ease}
+ .goodsLayer.open .tag{animation:unpackItem .26s cubic-bezier(.18,.79,.33,1) backwards}
+ .goodsLayer.open .tag:nth-child(2){animation-delay:35ms}
+ .goodsLayer.open .tag:nth-child(3){animation-delay:70ms}
+ .goodsLayer.open .reveal svg{animation:openBag .27s ease-out}
+ @keyframes unpackItem{from{opacity:.1;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+ @keyframes openBag{from{transform:rotate(-55deg) scale(.75)}to{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+ #device .goodsLayer .goodsRow,#device .storyText,#device.mediaPage nav,#device.mediaPage nav button,#device .slide .rail{transition:none}
 }
 
 #device .profileTop{height:44px;justify-content:center;padding:0 10px;z-index:6}
@@ -1374,4 +1437,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .mine .savedShortcut:active{background:#ffe3dc}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-b34de1752136.js"></script></body></html>
+<script defer src="beta-13fef6ca23a3.js"></script></body></html>
