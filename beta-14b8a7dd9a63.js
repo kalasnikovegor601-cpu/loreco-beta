@@ -1,0 +1,4077 @@
+const authors=['Анна Миронова','Лиза Воронова','Мария Белова','Полина Соколова'],faces=['purchase-post-v1.jpg','vinyl-avatar.webp','audience-maria-v1.jpg','audience-reader-v1.jpg']
+const brands=['MUSE','FORMA','LINE','Утро','LAVO','NORD']
+const goods=[
+[0,'Рубашка свободного кроя',4990,'white.png'],[1,'Сумка на плечо',6490,'everyday-bag.jpg'],[0,'Юбка миди',5290,'milk-skirt.webp'],[2,'Широкий браслет',3890,'gallery-cuff.webp'],[0,'Лимонная рубашка',4590,'models10.png',1],[0,'Льняная рубашка',5990,'models10.png',2],[1,'Замшевая куртка',18990,'pack12.png',3],[2,'Прямые джинсы',7490,'pack12.png',4],[0,'Футболка из хлопка',2490,'pack12.png',5],[2,'Графитовая рубашка',5490,'pack12.png',6],
+[3,'Чашка из керамики',1490,'sampling-cup.jpg'],[3,'Кофейник со стеклянной колбой',3490,'everyday-brewer.jpg'],[4,'Мыло с бергамотом',890,'hand-soap.jpg'],[5,'Юбка цвета какао',4490,'cocoa-skirt.webp'],[5,'Футболка с V-вырезом',2290,'products17.png'],
+[1,'Чёрная сумка мини',5390,'products17.png'],[2,'Стальной браслет-цепь',2590,'products17.png'],[5,'Рубашка шалфей',3790,'products17.png'],[3,'Большая кружка графит',1790,'products17.png'],[4,'Мыло с лавандой',990,'products17.png'],
+[5,'Бомбер графит',13990,'products17.png'],[2,'Серые джинсы',4890,'products17.png'],[1,'Сумка бордо',7190,'products17.png'],[5,'Юбка плиссе',3690,'products17.png'],[0,'Лавандовая рубашка',4190,'products17.png'],
+[4,'Мыло с розой',790,'products17.png'],[3,'Чашка олива',1190,'products17.png'],[1,'Оливковая куртка',15990,'products17.png'],[2,'Браслет с подвеской',3190,'products17.png'],[5,'Джинсы индиго',5990,'products17.png']]
+// Последнее поле указывает номер фотографии на листе, начиная с нуля.
+const posts=[
+ [0,'post.jpg','Люблю, как голубой хлопок смотрится с коричневой кожей.',[0,1]],
+ [1,'records-skirt.webp','Зашла за пластинкой. У окна видно, что юбка шоколадная, а в тени почти чёрная.',[13]],
+ [0,'bakery-tee.webp','Вышла за круассанами. Сегодня заправила белую футболку в оливковые брюки.',[8]],
+ [3,'gallery-outfit.webp','Накинула жакет поверх белой футболки. На запястье оставила только широкий браслет.',[3,8]],
+ [1,'coat.jpg','Проверила, удобно ли носить эту сумку поверх пальто. Ремень с плеча не сползает.',[1]],
+ [0,'peonies.mp4','Как сидит свободная рубашка.',[1,0]],
+ [2,'brew.mp4','Наливаю первую чашку кофе у окна.',[11,10,8]],
+ [0,'bouquet.mp4','Коралловый пион в центре букета.',[0]],
+ [2,'daily17.png','По утрам открываю окно в ванной. Запах лаванды после мытья рук едва заметен.',[19],0],
+ [0,'purchase-post-v1.jpg','В этой рубашке почти всё лето. Закатываю рукава до локтя и ношу навыпуск.',[0]],
+ [2,'daily17.png','У нас с сестрой даже чашки разные. Мне маленькую зелёную, ей большую для кофе с молоком.',[26,18],1],
+ [3,'daily17.png','Поменяла рюкзак на маленькую сумку. Телефон, ключи и наушники как раз поместились.',[15,20],2],
+ [0,'outfits17.png','В жару завязываю льняную рубашку на талии. Так юбка сохраняет форму.',[5,2],1],
+ [2,'outfits17.png','На кухне держу мыло с бергамотом у самой мойки. После лимона почти не чувствую его запах.',[12],4],
+ [3,'daily17.png','Лёгкая куртка с большими карманами. Сегодня даже сумку оставила дома.',[27,29],5],
+ [0,'outfits17.png','Выбрала на рынке лимоны под цвет рубашки.',[4,7],0],
+ [1,'outfits17.png','Беру на выходные сразу две книги. В библиотеке прохладно, так что пригодилась плотная рубашка.',[9],3],
+ [2,'daily17.png','Сменили дозатор у раковины. Теперь можно нажимать запястьем, когда руки в муке.',[25],6],
+ [1,'outfits17.png','Первый выезд на велосипеде этой осенью. Укороченная куртка не мешает крутить педали.',[6,7],2],
+ [3,'daily17.png','Подвернула манжету, чтобы было видно крошечную подвеску.',[28,24],3],
+ [0,'outfits17.png','Подсолнухи для дома и молочная юбка, которую достаю каждое лето.',[14,2,1],5],
+ [3,'daily17.png','Мне нравится, как крупные звенья выглядывают из-под тёмного рукава.',[16],7],
+ [3,'daily17.png','Прогулка по старому городу. Взяла бордовую сумку к тёмной юбке в складку.',[22,23],8],
+ [0,'daily17.png','В полдень присела на тёплые ступеньки. Шалфейный хорошо сочетается с серым денимом.',[17,21],4],
+ [2,'coffee-break.jpg','В этой кружке кофе долго остаётся горячим. Люблю держать её двумя руками.',[10]],
+ [2,'coffee-pour.jpg','Наливаю кофе медленно, чтобы не расплескать его на стол.',[11]]
+]
+const clips=posts.flatMap((p,i)=>p[1].endsWith('.mp4')?[i]:[])
+const isClip=id=>clips.includes(id)
+const feedOrder=[0,5,1,2,3,6,8,4,9,10,11,7,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
+const shortNames=['Рубашка','Сумка','Юбка','Браслет','Рубашка','Рубашка','Куртка','Джинсы','Футболка','Рубашка','Чашка','Кофейник','Мыло','Юбка','Футболка','Сумка','Браслет','Рубашка','Кружка','Мыло','Куртка','Джинсы','Сумка','Юбка','Рубашка','Мыло','Чашка','Куртка','Браслет','Джинсы']
+
+;
+const copy = {
+  cart:'Корзина', checkout:'Оформление', total:'Итого', add:'В корзину',
+  empty:'В корзине пока пусто', catalog:'В каталог', proceed:'Оформить',
+  submit:'Создать заказ без оплаты', demo:'Самовывоз · Без списания денег',
+  orders:'Мои заказы', order:'Заказ №', noOrders:'Пока нет заказов',
+  minus:'Убрать одну', plus:'Добавить одну', units:'шт.', size:'Размер',
+  refunded:'Возвращено', test:'Изменения видны только в этой вкладке',
+  status:{transit:'В пути',received:'Получено',requested:'Заявка на возврат',refunded:'Деньги возвращены'},
+  action:{transit:'Отметить полученным',received:'Оформить возврат',requested:'Подтвердить возврат'}
+}
+
+;
+// Состояние заказа не зависит от языка и разметки экрана.
+const purchase = (() => {
+  const sizes = ['XS','S','M','L','XL']
+  const clothing = new Set([0,2,4,5,6,7,8,9,13,14,17,20,21,23,24,27,29])
+  const selected = new Map()
+  const cart = new Map()
+  const orders = []
+  const sizeOf = id => clothing.has(id) ? selected.get(id) || 'M' : ''
+  function select(id,size) {
+    if (clothing.has(id) && sizes.includes(size)) selected.set(id,size)
+  }
+  function add(id) {
+    if (!goods[id]) return
+    const size = sizeOf(id), key = id+'-'+size
+    if (!cart.has(key)) cart.set(key,{key,id,size,unit:goods[id][2],quantity:0})
+    change(key,1)
+  }
+  function change(key,delta) {
+    const line = cart.get(key)
+    if (!line || ![1,-1].includes(delta)) return
+    line.quantity += delta
+    if (!line.quantity) cart.delete(key)
+  }
+  const lines = () => [...cart.values()]
+  const count = () => lines().reduce((sum,line)=>sum+line.quantity,0)
+  const total = items => items.reduce((sum,line)=>sum+line.quantity*line.unit,0)
+  function submit() {
+    if (!cart.size) return
+    const items = lines().map(line=>({...line,status:'transit'}))
+    const order = {id:(orders[0]?.id||0)+1,items,total:total(items)}
+    orders.unshift(order)
+    cart.clear()
+    return order
+  }
+  const find = id => orders.find(o=>o.id===id)
+  const next = {transit:'received',received:'requested',requested:'refunded'}
+  function advance(id,key,expected) {
+    const line = find(id)?.items.find(item=>item.key===key)
+    if (line && line.status===expected && next[expected]) line.status=next[expected]
+  }
+  // Восстанавливаем только проверенные позиции. Цены в заказе фиксируются при покупке.
+  function restore(state) {
+    const positive=n=>Number.isSafeInteger(n)&&n>0
+    function unpack(rows,ordered){
+      if(!Array.isArray(rows))return []
+      const entries=new Map()
+      for(const row of rows){
+        if(!row)continue
+        const {id,size,quantity,status}=row
+        if(!Number.isInteger(id)||!goods[id]||!positive(quantity))continue
+        if(clothing.has(id)?!sizes.includes(size):size!=='')continue
+        const unit=ordered?row.unit:goods[id][2]
+        if(!positive(unit)||!positive(unit*quantity))continue
+        if(ordered&&!['transit','received','requested','refunded'].includes(status))continue
+        const key=id+'-'+size
+        entries.set(key,{key,id,size,unit,quantity,...(ordered?{status}:{})})
+      }
+      return [...entries.values()]
+    }
+    const restored=[],seen=new Set()
+    for(const o of Array.isArray(state.orders)?state.orders:[]){
+      if(!o||!positive(o.id)||seen.has(o.id))continue
+      const items=unpack(o.items,true)
+      if(!items.length||items.length!==o.items.length||!positive(total(items)))continue
+      seen.add(o.id)
+      restored.push({id:o.id,items,total:total(items),address:o.address,customer:o.customer,phone:o.phone})
+    }
+    orders.splice(0,orders.length,...restored.sort((a,b)=>b.id-a.id))
+    cart.clear()
+    for(const l of unpack(state.cart,false))cart.set(l.key,l)
+    selected.clear()
+    for(const l of cart.values())select(l.id,l.size)
+  }
+  return {sizes,select,sizeOf,add,change,lines,count,total,submit,orders,find,advance,restore}
+})()
+
+;
+function sizePicker(id) {
+  const current=purchase.sizeOf(id)
+  if(!current)return ''
+  return '<div class="strip sizes">'+purchase.sizes.map(size=>
+    '<button data-a="size:'+size+'" aria-pressed="'+(current===size)+'" class="'+(current===size?'sel':'')+'">'+size+'</button>'
+  ).join('')+'</div>'
+}
+function orderName(order){return copy.order+' '+order.id}
+function summary(label,value){
+  return '<div class="summary"><span>'+esc(label)+'</span><b>'+price(value)+'</b></div>'
+}
+function productLine(line,order) {
+  const {id,size,key,quantity,unit,status}=line
+  const detail=[size?copy.size+' '+size:'',quantity+' '+copy.units].filter(Boolean).join(' · ')
+  const product=btn('item:'+id,pic(id)+'<span><b>'+esc(goods[id][1])+'</b><small>'+esc(detail)+'</small>'+price(unit*quantity)+'</span>'+icon('forward'),'row')
+  let controls
+  if(!order) {
+    controls='<div class="stepper">'+ico('minus:'+key,'minus',copy.minus)+quantity+ico('plus:'+key,'plus',copy.plus)+'</div>'
+  } else {
+    const action=copy.action[status]
+    controls='<div class="progress"><b>'+esc(copy.status[status])+'</b>'+
+      (action?btn('advance:'+order.id+':'+key+':'+status,esc(action)+icon('forward')):'')+'</div>'
+  }
+  return '<section class="purchaseLine">'+product+controls+'</section>'
+}
+function basketView(stage) {
+  const items=purchase.lines(),checkout=stage==='checkout'
+  const body=items.length?items.map(line=>productLine(line)).join('')+
+    summary(copy.total,purchase.total(items))+
+    (checkout?'<p>'+esc(copy.demo)+'</p>'+btn('order',esc(copy.submit),'cta'):btn('checkout',esc(copy.proceed),'cta')):
+    '<h2>'+esc(copy.empty)+'</h2>'+btn('catalog',esc(copy.catalog),'cta')
+  return head(esc(copy[stage]))+'<div class="pad">'+body+'</div>'
+}
+function orderList(withTitle=true){
+  return (withTitle?'<h2>'+esc(copy.orders)+'</h2>':'')+(purchase.orders.map(o=>{
+    const states=[...new Set(o.items.map(item=>copy.status[item.status]))]
+    return btn('receipt:'+o.id,'<span><b>'+esc(orderName(o))+' · '+price(o.total)+'</b><small>'+esc(states.join(' · '))+'</small></span>'+icon('forward'),'row orderLink')
+  }).join('')||'<small>'+esc(copy.noOrders)+'</small>')
+}
+function orderView(id){
+  const order=purchase.find(id)
+  if(!order)return head(esc(copy.orders))+'<div class="pad">'+orderList()+'</div>'
+  const refund=purchase.total(order.items.filter(item=>item.status==='refunded'))
+  return '<header>'+ico('back','back','Назад')+'<b>'+esc(orderName(order))+'</b>'+btn('labels','Тексты','labelsButton')+ico('cart','cart',copy.cart)+'</header>'+'<div class="pad"><small class="testNote">'+esc(copy.test)+'</small>'+
+    order.items.map(item=>productLine(item,order)).join('')+summary(copy.total,order.total)+
+    (refund?summary(copy.refunded,refund):'')+'</div>'
+}
+function purchaseAction(action){
+  const [kind,value,key,status]=action.split(':')
+  const redraw=()=>go(route,true,main.scrollTop)
+  switch(kind){
+    case 'labels':editLabels();break
+    case 'size':
+      purchase.select(Number(route.split(':')[1]),value)
+      for(const b of main.querySelectorAll('.sizes button')){
+        const on=b.dataset.a===action
+        b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)
+      }
+      break
+    case 'add':purchase.add(Number(value));go('cart');break
+    case 'minus':case 'plus':purchase.change(value,kind==='minus'?-1:1);redraw();break
+    case 'order':{
+      const order=purchase.submit()
+      if(order){stack=[['feed',0],['account',0]];if(typeof myProfile==='function')stack.push(['orders',0]);go('receipt:'+order.id,true)}
+      break
+    }
+    case 'advance': purchase.advance(Number(value),key,status);redraw();break
+    default:return false
+  }
+  return true
+}
+
+// Редактирование подписей в локальной демонстрации. В макет Figma ничего не записывается.
+function editLabels(){
+  const fields=Object.entries(copy.status).map(([state,text])=>
+    '<label>'+esc(initialStatus[state])+'<input required maxlength="48" name="'+state+'" value="'+esc(text)+'"></label>'
+  ).join('')
+  panel('Статусы заказа','<form id="labels">'+fields+'<small>Изменения действуют до перезагрузки вкладки.</small><button type="submit" class="cta">Применить</button><button type="button" id="defaults">Вернуть исходные</button></form>')
+  const form=$('#labels')
+  form.onsubmit=e=>{
+    e.preventDefault()
+    const labels=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()||initialStatus[key]]))
+    Object.assign(copy.status,labels)
+    go(route,true,main.scrollTop)
+  }
+  $('#defaults').onclick=()=>{
+    Object.assign(copy.status,initialStatus)
+    go(route,true,main.scrollTop)
+  }
+  form.querySelector('input').focus()
+}
+const initialStatus={...copy.status}
+
+;
+function bindReelSeek(slide){
+ const v=slide.querySelector('video'),bar=slide.querySelector('.reelSeek')
+ if(!v||!bar||bar.onpointerdown)return
+ const fill=bar.querySelector('i'),label=bar.querySelector('output')
+ let session=null,frame=0,last=-1
+ const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+ const ready=()=>Number.isFinite(v.duration)&&v.duration>0
+ function paint(){
+  if(!ready())return
+  const t=v.currentTime,d=v.duration
+  fill.style.transform='scaleX('+Math.min(1,t/d)+')'
+  bar.style.setProperty('--position',Math.min(100,t/d*100)+'%')
+  const tick=Math.floor(t*10)
+  if(tick===last)return
+  last=tick
+  bar.setAttribute('aria-valuemax',d.toFixed(1))
+  bar.setAttribute('aria-valuenow',t.toFixed(1))
+  const value=time(t)+' / '+time(Math.round(d))
+  bar.setAttribute('aria-valuetext',value)
+  if(label.textContent!==value)label.textContent=value
+ }
+ function update(){
+  cancelAnimationFrame(frame)
+  if(!v.isConnected)return
+  paint()
+  if(!v.paused&&!document.hidden&&slide.classList.contains('watching'))frame=requestAnimationFrame(update)
+ }
+ function seek(t){
+  v.currentTime=Math.max(0,Math.min(t,Math.max(0,v.duration-.04)))
+  positions.set(+v.dataset.id,v.currentTime)
+  paint()
+ }
+ const move=e=>seek((e.clientX-session.x)*v.duration/session.width)
+ function finish(e){
+  if(session?.id!==e.pointerId)return
+  const old=session
+  if(e.type==='pointerup')move(e)
+  else seek(old.time)
+  session=null
+  bar.classList.remove('scrubbing')
+  if(old.playing&&v.isConnected&&slide.classList.contains('watching'))attemptPlay(v)
+ }
+ bar.onpointerdown=e=>{
+  e.stopPropagation()
+  if(!e.isPrimary||e.button!==0||session||!ready()||dlg.open||!slide.classList.contains('watching'))return
+  e.preventDefault()
+  const r=bar.getBoundingClientRect()
+  session={id:e.pointerId,time:v.currentTime,playing:!v.paused,x:r.left,width:r.width}
+  bar.setPointerCapture(e.pointerId)
+  bar.classList.add('scrubbing')
+  v.pause()
+  move(e)
+ }
+ bar.onpointermove=e=>{if(session?.id===e.pointerId)move(e)}
+ bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=finish
+ bar.onkeydown=e=>{
+  if(!ready())return
+  const t=v.currentTime
+  const keys={ArrowLeft:t-1,ArrowRight:t+1,ArrowUp:t+1,ArrowDown:t-1,Home:0,End:v.duration}
+  if(!Object.hasOwn(keys,e.key))return
+  e.preventDefault();e.stopPropagation();seek(keys[e.key])
+ }
+ for(const type of ['loadedmetadata','playing','pause','seeked','timeupdate'])v.addEventListener(type,update)
+ update()
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const paused=new Set(), positions=new Map()
+const goodsVisibilityKey='loreco.goods.visible.v1'
+let goodsVisible=false
+try{goodsVisible=localStorage.getItem(goodsVisibilityKey)==='1'}catch{}
+const initialComments={
+  0:[['Полина','А с чем носишь эту рубашку, кроме джинсов?'],['Анна','С молочной юбкой миди. Завязываю полы на талии.'],['Лера','Рукава после стирки не стали короче?']],
+  5:[['Лиза','А где посмотреть сумку?'],['Анна','Нажми на вещи в кадре, она первая.']]
+}
+let currentPlayer=null, stopMedia=()=>{}, railScroll=new Map()
+function reelActions(id){
+ const local=authorDesk.local(id)
+ const reaction=(key,label,svg,set,count)=>{
+  const on=set?.has(id)
+  const text=count==null?'':'<span>'+count+'</span>'
+  const markup=btn(key+':'+id,svg+text,on?'active':'',label+(count==null?'':', '+count))
+  return set?markup.replace('<button','<button aria-pressed="'+on+'"'):markup
+ }
+ const replies=(initialComments[id]?.length||0)+(comments[id]?.length||0)
+ return reaction('like','Нравится',icon(likes.has(id)?'heart-on':'heart'),likes,(local?0:128-(id===5?0:id*4))+Number(likes.has(id)))+
+ reaction('talk','Комментарии',icon('comment'),null,replies)+
+ (local?'':reaction('share','Поделиться',icon('share')))+
+ reaction('save',saved.has(id)?'Убрать публикацию из сохранённого':'Сохранить публикацию',icon(saved.has(id)?'save-on':'save'),saved)
+}
+function followClip(id){
+ const u=posts[id][0],on=following.has('author:'+u)
+ return btn('clipFollow:'+u,'<span>'+(on?'Вы подписаны':'Подписаться')+'</span>','clipFollow',on?'Отписаться от автора '+authors[u]:'Подписаться на автора '+authors[u]).replace('<button','<button aria-pressed="'+on+'"')
+}
+function syncClips(changed){
+ const focused=document.activeElement?.dataset?.a
+
+ for(const slide of main.querySelectorAll('.slide[data-post]')){
+  const id=+slide.dataset.post,bar=slide.querySelector('.rail'),follow=slide.querySelector('.clipFollow')
+  if(bar)bar.innerHTML=reelActions(id)
+  if(follow)follow.outerHTML=followClip(id)
+  if(!slide.inert&&changed){
+   const button=slide.querySelector('[data-a="'+changed+'"]')
+   if(button?.getAttribute('aria-pressed')==='true')button.classList.add('justAdded')
+   if(focused===changed)button?.focus({preventScroll:true})
+  }
+ }
+}
+function actions(id,reel=false){
+ if(reel)return reelActions(id)
+ const like=likes.has(id),save=saved.has(id)
+ const button=(key,symbol,label,on=false,count='')=>{
+  const markup=btn(key+':'+id,icon(symbol)+count,on?'active':'',label)
+  return ['like','save'].includes(key)?markup.replace('<button','<button aria-pressed="'+on+'"'):markup
+ }
+ return button('like',like?'heart-on':'heart','Нравится',like,reel?'':(authorDesk.local(id)?0:128-(id===5?0:id*4))+Number(like))+
+ button('talk','comment','Комментарии',false,reel?'':(initialComments[id]?.length||0)+(comments[id]?.length||0))+
+ (authorDesk.local(id)?'':button('share','share','Поделиться ссылкой'))+
+ (reel?'':button('save',save?'save-on':'save',save?'Убрать публикацию из сохранённого':'Сохранить публикацию',save))
+}
+function authorButton(id,sub=''){
+ const u=posts[id][0]
+ return btn('author:'+u,img(faces[u],'ava')+'<span><b>'+authors[u]+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>','byline')
+}
+function things(id){
+ const ids=posts[id][3],open=goodsVisible
+ return '<div class="goodsLayer '+(open?'open':'')+'" data-list="'+id+'"><div class="goodsRow" '+(open?'':'inert')+'>'+ids.map(n=>
+ btn('quick:'+n,pic(n)+'<span>'+shortNames[n]+'</span><b>'+price(goods[n][2])+'</b>','tag',goods[n][1])).join('')+'</div>'+
+ btn('reveal:'+id,icon(open?'close':'bag')+(open?'':countBadge(ids.length)),'reveal',open?'Скрыть товары':'Показать товары, '+quantity(ids.length)).replace('<button','<button aria-expanded="'+open+'"')+'</div>'
+}
+function videoTag(id){
+ const media=authorDesk.asset(id)
+ if(media)return '<video muted playsinline loop preload="none" data-id="'+id+'" data-path="'+media.src+'" poster="'+media.cover+'" aria-label="'+esc(posts[id][2])+'"></video>'
+ const path='a/'+posts[id][1]
+ return '<video muted playsinline loop preload="none" data-id="'+id+'" data-path="'+path+'" poster="'+path.replace('.mp4','.jpg')+'" aria-label="'+esc(posts[id][2])+'"></video>'
+}
+function seekMarkup(){return '<div class="reelSeek" role="slider" tabindex="0" aria-label="Перемотка ролика" aria-valuemin="0" aria-valuenow="0"><span class="seekTrack"><i></i></span><output aria-hidden="true" aria-live="off"></output></div>'}
+function post(id){
+ if(!authorDesk.visible(id)||concealed.has(id))return '<article class="entry" data-post="'+id+'">'+hiddenNotice(id)+'</article>'
+ const [,file,caption]=posts[id],clip=isClip(id)
+ const credit='<div class="credit">'+authorButton(id,authorDesk.local(id)?'Только на устройстве':clip?'Видео · Без звука':feedOrder.indexOf(id)>21?'Вчера':(feedOrder.indexOf(id)+2)+' ч назад')+ico('more:'+id,'more','Меню публикации')+'</div>'
+ const body=clip?videoTag(id)+btn('video:'+id,icon('play'),'playZone','Открыть ролик на весь экран')+credit+seekMarkup():scene(id)
+ return '<article class="entry" data-post="'+id+'">'+(clip?'':credit)+'<div class="mediaBox '+(clip?'inlineClip':'')+'">'+body+things(id)+'</div><div class="bar">'+actions(id)+'</div><p class="caption">'+esc(caption)+'</p></article>'
+}
+function timeline(sub){
+ const ids=authorDesk.list(sub?feedOrder:recommendations.list()).filter(id=>!sub||following.has('author:'+posts[id][0])||posts[id][3].some(n=>following.has('brand:'+goods[n][0])))
+ return '<header class="mast">'+btn('feed','Для вас',sub?'':'sel')+btn('subs','Подписки',sub?'sel':'')+ico('search','search','Поиск','find')+'</header>'+
+ (ids.map(post).join('')||'<div class="pad"><h2>Здесь появятся публикации из подписок</h2>'+btn('people','Выбрать авторов и бренды','cta')+'</div>')
+}
+function film(id){
+ if(!authorDesk.visible(id)||concealed.has(id))return '<section class="slide" data-post="'+id+'">'+hiddenNotice(id,true)+'</section>'
+ return '<section class="slide" data-post="'+id+'">'+videoTag(id)+btn('play',icon('play'),'playZone','Пауза или воспроизведение')+
+ ''+seekMarkup()+'<div class="clipTop"><b>Ролики</b>'+ico('more:'+id,'more','О видео')+'</div><div class="rail">'+actions(id,true)+'</div>'+
+ '<div class="storyText '+(goodsVisible?'lift':'')+'"><div class="clipIdentity">'+authorButton(id)+followClip(id)+'</div><p>'+esc(posts[id][2])+'</p></div>'+things(id)+'</section>'
+}
+function setGoodsVisible(open){
+ goodsVisible=open
+ for(const layer of main.querySelectorAll('.goodsLayer[data-list]')){
+  const row=layer.querySelector('.goodsRow'),button=layer.querySelector('.reveal')
+  const count=row.childElementCount
+  layer.classList.toggle('open',open)
+  row.inert=!open
+  if(open)row.scrollLeft=0
+  button.innerHTML=icon(open?'close':'bag')+(open?'':countBadge(count))
+  button.setAttribute('aria-expanded',String(open))
+  button.setAttribute('aria-label',open?'Скрыть товары':'Показать товары, '+quantity(count))
+  layer.parentNode.querySelector('.storyText')?.classList.toggle('lift',open)
+ }
+}
+function toggleThings(){
+ setGoodsVisible(!goodsVisible)
+ try{localStorage.setItem(goodsVisibilityKey,goodsVisible?'1':'0')}catch{}
+}
+window.addEventListener('storage',e=>{
+ if(e.key===goodsVisibilityKey)setGoodsVisible(e.newValue==='1')
+})
+const replyTarget=new Map(),commentLikes=new Set(),replyTo={}
+function commentRows(id,messages){
+ const early=initialComments[id]?.length||0
+ return messages.map(([name,text],index)=>{
+  const code=id+':'+index,own=index>=early
+  const parent=replyTo[code]??((id===0||id===5)&&index===1?0:undefined)
+  const on=commentLikes.has(code)
+  const avatar=own?myAvatar('ava'):img(faces[Math.max(0,authors.findIndex(a=>a.startsWith(name+' ')))],'ava')
+  const byAuthor=!own&&authors[posts[id][0]].startsWith(name+' ')
+  return '<section class="noteRow'+(parent!==undefined?' nestedNote':'')+'">'+
+   (own||!authors.some(a=>a.startsWith(name+' '))?'<span class="noteAvatar">'+(own?avatar:'<span class="ava initials">'+esc(name[0])+'</span>')+'</span>':btn('author:'+authors.findIndex(a=>a.startsWith(name+' ')),avatar,'noteAvatar',name))+
+   '<div>'+(messages[parent]?btn('quote:'+id+':'+parent,'В ответ · '+esc(messages[parent][0]),'quoted'):'')+
+   '<p><b>'+esc(name)+'</b>'+(byAuthor?'<small>Автор</small>':'')+'<br>'+esc(text)+'</p>'+
+   btn('reply:'+code,'Ответить','replyButton')+'</div>'+
+   '<button type="button" class="noteHeart" aria-label="Нравится комментарий" aria-pressed="'+on+'" data-a="noteLike:'+code+'">'+icon(on?'heart-on':'heart')+'</button></section>'
+ }).join('')
+}
+function commentAction(a,b){
+ const [k,p,n]=a.split(':'),id=+p,index=+n
+ if(k==='quote'){
+  const row=dlg.querySelectorAll('.noteRow')[index]
+  if(row){dlg.querySelector('.messages').scrollTop=row.offsetTop-dlg.querySelector('.messages').offsetTop;row.querySelector('.replyButton').focus({preventScroll:true})}
+ }else if(k==='reply'||k==='cancelReply'){
+  const y=dlg.querySelector('.messages').scrollTop
+  if(k==='reply')replyTarget.set(id,index);else replyTarget.delete(id)
+  const name=dlg.querySelector('[name=nickname]')?.value
+  thread(id)
+  if(name&&dlg.querySelector('[name=nickname]'))dlg.querySelector('[name=nickname]').value=name
+  dlg.querySelector('.messages').scrollTop=y
+  dlg.querySelector('textarea').focus({preventScroll:true})
+  storeSocial()
+ }else if(k==='noteLike'){
+  const code=p+':'+n
+  if(!signedIn){beginAccess(a);return true}
+  const on=!commentLikes.has(code)
+  if(on)commentLikes.add(code);else commentLikes.delete(code)
+  if(!b){
+   thread(id)
+   b=dlg.querySelector('[data-a="'+a+'"]')
+   if(b)b.closest('section').scrollIntoView({block:'nearest'})
+  }
+  if(b){b.setAttribute('aria-pressed',on);b.innerHTML=icon(on?'heart-on':'heart')}
+  storeSocial()
+ }else return false
+ return true
+}
+function thread(id,restore=false,posted=false){
+ const mine=comments[id]||[]
+ const messages=[...(initialComments[id]||[]),...mine.map(t=>[myName||'Покупатель',t])]
+ const askName=signedIn&&!myName&&!Object.values(comments).some(list=>list.length)
+ const recipient=messages[replyTarget.get(id)]
+ const replying=recipient?'<div class="replying">В ответ · '+esc(recipient[0])+ico('cancelReply:'+id,'close','Отменить ответ')+'</div>':''
+ const display=askName?'<label>Публичное имя<input name="nickname" autocomplete="off" maxlength="32" placeholder="Покупатель"></label><small>Можно оставить пустым. Имя получателя скрыто.</small>':signedIn?'<small>От имени «'+esc(displayName())+'»</small>':''
+ panel('Комментарии · '+messages.length,'<div class="messages" role="log">'+(commentRows(id,messages)||'<p>Оставьте первый комментарий</p>')+'</div><form class="discussion">'+replying+display+
+ '<label>Комментарий<textarea required name="message" rows="2" maxlength="500" placeholder="Написать комментарий">'+esc(drafts.get(id)||'')+'</textarea></label>'+
+ '<small role="status">'+(posted?'Видно только вам':restore?'Черновик восстановлен':signedIn?'Видно только вам':'Для публикации потребуется вход')+'</small>'+
+ btn('send',signedIn?'Опубликовать':'Войти и продолжить','cta')+'</form>')
+ const form=dlg.querySelector('form'),field=form.elements.message
+ const input=()=>{
+  const text=field.value
+  if(text)drafts.set(id,text);else drafts.delete(id)
+  form.querySelector('.cta').disabled=!text.trim()
+  storeSocial()
+ }
+ field.oninput=()=>{input();form.querySelector('[role=status]').textContent=signedIn?'Видно только вам':'Для публикации потребуется вход'}
+ input()
+ if(restore||posted){
+  const log=dlg.querySelector('.messages')
+  log.scrollTop=posted?log.scrollHeight:0
+  if(restore){field.focus({preventScroll:true});field.setSelectionRange(field.value.length,field.value.length)}
+  if(dlg.scrollHeight>dlg.clientHeight)dlg.scrollTop=dlg.scrollHeight
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const t=field.value.trim()
+  if(!t||!form.isConnected)return
+  if(!signedIn){input();beginAccess('comment:'+id);return}
+  if(askName)myName=form.elements.nickname.value.trim()
+  if(recipient)replyTo[id+':'+messages.length]=replyTarget.get(id)
+  replyTarget.delete(id)
+  ;(comments[id]??=[]).push(t)
+  drafts.delete(id)
+  thread(id,false,true)
+  syncClips()
+  const bar=main.querySelector('[data-post="'+id+'"] .bar')
+  if(bar)bar.innerHTML=actions(id)
+ }
+}
+function mediaAction(a,b){
+ const [k,n,z]=a.split(':'),id=Number(n)
+ switch(k){
+  case 'reveal':toggleThings();break
+  case 'talk':thread(id);break
+  case 'clipFollow':{
+    const target='author:'+id
+    if(following.has(target))following.delete(target);else following.add(target)
+    syncClips(a)
+    break
+  }
+  case 'like':case 'save':{
+    const set=k==='like'?likes:saved
+    if(set.has(id))set.delete(id);else set.add(id)
+    const bar=main.querySelector('[data-post="'+id+'"] :is(.rail,.bar)')
+    if(route.startsWith('video:'))syncClips(a);else if(bar)bar.innerHTML=actions(id)
+    if(k==='save')socialNotice(set.has(id)?'Публикация сохранена':'Публикация убрана из сохранённого',set.has(id)?'library:1':'','Открыть')
+    if(dlg.open)slideOut()
+    break
+  }
+  case 'play':{
+    const v=b.parentNode.querySelector('video'),num=+v.dataset.id
+    if(!v.parentNode.classList.contains('watching'))watch(v,true)
+    if(v.paused){paused.delete(num);attemptPlay(v,true)}
+    else{positions.set(num,v.currentTime);paused.add(num);v.pause()}
+    break
+  }
+  case 'next':case 'prev':currentPlayer?.step(k==='next'?1:-1);break
+  default:return false
+ }
+ return true
+}
+const videoFiles=new Map()
+function prepare(v){
+ if(v.src)return Promise.resolve()
+ if(v.loadingPromise)return v.loadingPromise
+ const path=v.dataset.path
+ // Веб-сервер поддерживает диапазоны байт, локальный стенд и автономный файл используют Blob.
+ if(!videoFiles.has(path)){
+  const src=path.startsWith('blob:')||location.protocol==='https:'?Promise.resolve(path):fetch(path).then(r=>{
+   if(!r.ok)throw Error('video')
+   return r.blob()
+  }).then(blob=>URL.createObjectURL(blob)).catch(()=>{videoFiles.delete(path);return path})
+  videoFiles.set(path,src)
+ }
+ return v.loadingPromise=videoFiles.get(path).then(src=>{
+  if(!v.isConnected)return
+  v.muted=true;v.preload='auto';v.src=src
+  const id=Number(v.dataset.id)
+  v.onloadedmetadata=()=>{const t=positions.get(id)||0;if(t&&t<v.duration)v.currentTime=t}
+  v.onplaying=()=>v.parentElement?.classList.remove('paused','failed')
+  v.onpause=()=>{if(v.parentElement&&paused.has(id))v.parentElement.classList.add('paused')}
+  v.onerror=()=>{v.parentElement?.classList.add('failed');v.loadingPromise=null}
+ })
+}
+function stopVideo(v){
+ if(v.readyState>0&&!v.paused)positions.set(+v.dataset.id,v.currentTime)
+ v.pause()
+}
+// Keep the current player and its timeline when a bottom sheet moves in.
+function reelSheetActive(v){
+ return dlg.open && (sheetClip===v || (route.startsWith('video:') && v.closest('.slide')?.classList.contains('watching')))
+}
+function fitReelVideo(){
+ if(!dlg.open||!sheetClip?.isConnected)sheetClip=null
+ const v=sheetClip||main.querySelector('.slide.watching video')
+ dev.classList.toggle('inlineSheet',!!sheetClip)
+ if(sheetClip&&!sheetClip.parentNode.classList.contains('watching')){
+  for(const prior of main.querySelectorAll('.inlineClip.watching video'))watch(prior,false)
+  watch(sheetClip,true)
+ }
+ const active=!!v&&reelSheetActive(v)&&!dlg.classList.contains('leaving')
+ dev.classList.toggle('reelSheet',!!active)
+ if(!active)return
+ // panel() has already measured the target height. Ignore intermediate animation frames.
+ if(dlg.getAnimations().some(a=>a.id==='sheet-height'&&a.playState==='running'))return
+ const top=dev.querySelector('.status')?.offsetHeight ? 52 : Math.max(8,parseFloat(getComputedStyle(dev).getPropertyValue('--safeTop'))||0)
+ const host=sheetClip?dev:main
+ const room=Math.max(1,host.clientHeight-dlg.offsetHeight-top-3)
+ const ratio=v.videoWidth&&v.videoHeight?v.videoWidth/v.videoHeight:9/16
+ const h=Math.min(room,main.clientWidth/ratio)
+ v.style.setProperty('--miniHeight',h+'px')
+ v.style.setProperty('--miniWidth',h*ratio+'px')
+ const offset=sheetClip?dev.getBoundingClientRect().top-v.parentNode.getBoundingClientRect().top:0
+ v.style.setProperty('--miniY',(offset+top+(room-h)/2)+'px')
+}
+
+function attemptPlay(v,manual=false){
+ const id=Number(v.dataset.id)
+ if(!manual&&paused.has(id)){
+  // Новый элемент после возврата должен загрузить сохранённый кадр без автозапуска.
+  v.parentNode.classList.add('paused')
+  prepare(v)
+  return
+ }
+ prepare(v).then(()=>{
+  if(!v.isConnected||main.hidden||(dlg.open&&!reelSheetActive(v))||document.hidden||!v.parentElement.classList.contains('watching'))return
+  if(manual&&v.error)v.load()
+  v.play().catch(error=>{
+   // A delayed play() can reject after the user has swiped away or opened a sheet.
+   if(error.name==='AbortError'||!v.isConnected||!v.paused||(dlg.open&&!reelSheetActive(v))||document.hidden)return
+   if(v.parentNode.classList.contains('watching'))v.parentNode.classList.add('paused')
+  })
+ })
+}
+function watch(v,yes){
+ v.parentNode.classList.toggle('watching',yes)
+ if(yes&&!document.hidden&&(!dlg.open||reelSheetActive(v))&&!main.hidden){if(v.paused)attemptPlay(v)}
+ else stopVideo(v)
+}
+let sheetClip=null
+function mountFeed(){
+ for(const el of main.querySelectorAll('.inlineClip'))bindReelSeek(el)
+ const videos=[...main.querySelectorAll('video')]
+ let scheduled=0
+ function adjust(){
+  scheduled=0
+  if(dlg.open&&sheetClip?.isConnected)return
+  const r=main.getBoundingClientRect()
+  let best=null,amount=0
+  for(const v of videos){
+   const rect=v.getBoundingClientRect(),visible=Math.min(rect.bottom,r.bottom-60)-Math.max(rect.top,r.top+50)
+   if(visible>Math.min(rect.height,r.height-110)*.48&&visible>amount){best=v;amount=visible}
+  }
+  for(const v of videos)if((v===best)!==v.parentNode.classList.contains('watching'))watch(v,v===best)
+ }
+ function update(){if(!scheduled)scheduled=requestAnimationFrame(adjust)}
+ main.addEventListener('scroll',update);window.addEventListener('resize',update);update()
+ stopMedia=()=>{cancelAnimationFrame(scheduled);main.removeEventListener('scroll',update);window.removeEventListener('resize',update);videos.forEach(stopVideo)}
+}
+function mountReel(id){
+ const track=main.querySelector('.track')
+ const [,,role,index]=route.split(':'),scope=role?':'+role+':'+index:''
+ const queue=role?profileData(role+':'+index).videos:clips.filter(authorDesk.visible)
+ const offset=(i,d)=>queue[(queue.indexOf(i)+d+queue.length)%queue.length]
+ track.innerHTML=[-1,0,1].map(d=>d&&queue.length===1?'<div class="slide"></div>':film(offset(id,d))).join('')
+ const height=()=>main.clientHeight
+ const move=y=>{track.style.transform='translate3d(0,calc(-100% + '+y+'px),0)'}
+ let direction=0,queuedStep=0,motion=null,drag=null,block=0,wheel=0,wheelAt=0,lock=0
+ const select=()=>{
+  for(const [index,slide] of [...track.children].entries()){
+   const v=slide.querySelector('video')
+   slide.inert=index!==1;slide.setAttribute('aria-hidden',index!==1?'true':'false')
+   if(!v)continue
+   watch(v,index===1)
+   if(index===1){
+    bindReelSeek(slide)
+    slide.querySelector('.goodsRow').scrollLeft=railScroll.get(id)||0
+    v.addEventListener('playing',()=>{
+     const next=track.children[2]?.querySelector('video')
+     if(track.isConnected&&v===track.children[1]?.querySelector('video')&&next&&!navigator.connection?.saveData)prepare(next)
+    },{once:true})
+   }
+  }
+ }
+ function settle(dir,from=0,speed=0){
+  if(queue.length===1||motion||dlg.open)return
+  direction=dir
+  const end=-dir*height(),distance=Math.abs(end-from)
+  const duration=reduced.matches?0:dir?Math.max(138,Math.min(275,130+distance*.19)-Math.min(75,speed*35)):Math.min(200,120+distance*.25)
+  const anim=track.animate([from,end].map(y=>({transform:'translate3d(0,calc(-100% + '+y+'px),0)'})),{duration,easing:'cubic-bezier(.22,.72,.22,1)',fill:'forwards'})
+  motion=anim
+  anim.onfinish=()=>{
+   if(motion!==anim)return
+   commit(dir)
+   const next=queuedStep
+   queuedStep=0
+   if(next&&!drag&&!dlg.open)settle(next)
+  }
+ }
+ function commit(dir){
+   if(dir){
+    const center=track.children[1],old=center.querySelector('video')
+    center.classList.remove('paused')
+    if(old)railScroll.set(id,center.querySelector('.goodsRow').scrollLeft)
+    if(old){stopVideo(old);positions.set(id,0);if(old.readyState)old.currentTime=0}
+    paused.delete(id)
+    if(dir===1)track.append(track.firstElementChild);else track.prepend(track.lastElementChild)
+    id=offset(id,dir);route='video:'+id+scope;logView('video:'+id);rememberShoppingPage()
+    if(queue.length===2){for(const i of [0,2])track.children[i].outerHTML=film(offset(id,dir))}
+   }
+   move(0);motion.cancel();motion=null
+   if(dir)select()
+ }
+ select()
+ const start=e=>{
+  if(queue.length===1||dlg.open||!e.isPrimary||e.button!==0)return
+  block=0
+  drag={y:e.clientY,x:e.clientX,time:e.timeStamp,dy:0,base:0,velocity:0,pointer:e.pointerId}
+ }
+ const slide=e=>{
+  if(!drag||drag.pointer!==e.pointerId)return
+  const dy=e.clientY-drag.y
+  if(!drag.moved){
+   if(Math.abs(dy)<6)return
+   if(Math.abs(e.clientX-drag.x)>Math.abs(dy)){drag=null;return}
+   drag.moved=true;track.setPointerCapture(e.pointerId)
+   // Preserve the exact visible position when a new swipe interrupts settling.
+   if(motion){
+    const h=height(),offset=track.children[1].getBoundingClientRect().top-main.getBoundingClientRect().top
+    const step=Math.abs(offset)>=h/2||direction*dy<0?direction:0
+    queuedStep=0
+    commit(step)
+    drag.base=offset+step*h
+   }
+   if(!navigator.connection?.saveData){
+    const incoming=track.children[dy<0?2:0].querySelector('video')
+    if(incoming)prepare(incoming)
+   }
+  }
+  const dt=e.timeStamp-drag.time
+  if(dt>0)drag.velocity=(dt<80 ? .35*drag.velocity:0)+.65*(dy-drag.dy)/dt
+  drag.time=e.timeStamp;drag.dy=Math.max(-height(),Math.min(height(),dy))
+  move(Math.max(-height(),Math.min(height(),drag.base+drag.dy)))
+ }
+ const end=e=>{
+  if(!drag||drag.pointer!==e.pointerId)return
+  const d=drag;drag=null
+  if(!d.moved)return
+  if(e.type==='pointerup')d.dy=Math.max(-height(),Math.min(height(),e.clientY-d.y))
+  block=performance.now()+230
+  const fast=Math.abs(d.dy)>20&&e.timeStamp-d.time<100&&Math.abs(d.velocity)>.55&&d.velocity*d.dy>0
+  const from=Math.max(-height(),Math.min(height(),d.base+d.dy))
+  const dir=e.type==='pointercancel'||(!fast&&Math.abs(d.dy)<height()*.18)?0:-Math.sign(d.dy)
+  settle(dir,from,fast?Math.abs(d.velocity):0)
+ }
+ track.onpointerdown=start;track.onpointermove=slide;track.onpointerup=end;track.onpointercancel=end
+ track.addEventListener('click',e=>{if(performance.now()<block||motion){e.preventDefault();e.stopPropagation()}},true)
+ dev.onwheel=e=>{
+  if(dlg.open||track.querySelector('.scrubbing')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
+  e.preventDefault()
+  const now=performance.now()
+  if(now-wheelAt>180)wheel=0
+  if(now<lock||motion||drag){wheelAt=now;return}
+  if(now-wheelAt<90&&Math.abs(e.deltaY)<9){wheelAt=now;return}
+  wheelAt=now;wheel+=e.deltaY*(e.deltaMode?30:1)
+  if(Math.abs(wheel)>26){lock=now+320;settle(Math.sign(wheel));wheel=0}
+ }
+ currentPlayer={step:d=>{
+  if(drag||dlg.open||queue.length<2||track.querySelector('.scrubbing'))return
+  if(motion)queuedStep=d
+  else settle(d)
+ }}
+ stopMedia=()=>{dev.onwheel=null;motion?.cancel();drag=null;currentPlayer=null;track.querySelectorAll('video').forEach(stopVideo)}
+}
+function focusMedia(){
+ for(const v of main.querySelectorAll('.watching video'))watch(v,true)
+}
+function initMedia(){
+ main.addEventListener('click',e=>{
+  const clip=e.target.closest('.entry')?.querySelector('.inlineClip video')
+  if(!clip||dlg.open)return
+  sheetClip=clip
+  setTimeout(()=>{if(!dlg.open&&sheetClip===clip)sheetClip=null},0)
+ },true)
+ dlg.addEventListener('close',()=>{if(!dlg.open)main.dispatchEvent(new Event('scroll'))})
+ const fit=new ResizeObserver(()=>{if(dlg.open)fitReelVideo()})
+ fit.observe(dlg);fit.observe(main)
+ main.addEventListener('loadedmetadata',()=>{if(dlg.open)fitReelVideo()},true)
+ document.addEventListener('visibilitychange',focusMedia)
+ new MutationObserver(()=>{dev.classList.toggle('dialogOpen',dlg.open);fitReelVideo();focusMedia()}).observe(dlg,{attributes:true,attributeFilter:['open']})
+}
+
+;
+// Профили используют те же ссылки на публикации и товары, что и лента.
+const peopleInfo=[
+ ['anna.mir',124000,'Образы, дом и любимые находки.\nКрасивое — в повседневном.',[['На каждый день',[0,1,8]],['В молочных тонах',[14,2,5]],['Рубашки на лето',[0,4,17]]]],
+ ['liza.v',18450,'Пластинки, книги и прогулки на велосипеде.\nСобираю гардероб для города.',[['Велопрогулки',[6,7]],['Выходные в городе',[13,9,1]]]],
+ ['maria.b',31700,'Варю кофе дома. Собираю керамику и делюсь маленькими привычками.',[['Кофе у окна',[11,10,26]],['Моя ванная',[19,25,12]],['Любимые чашки',[18,26,10]]]],
+ ['polina.s',8940,'Сочетаю простые вещи и украшения. Люблю тёплые оттенки металла.',[['На прогулку',[27,29,15]],['Украшения к рубашке',[24,28]],['Вечером в городе',[20,22,23]]]]
+]
+const brandInfo=[
+ ['muse',1248,'Рубашки из хлопка и льна свободного кроя.\nПоказываем, с чем их носить каждый день.',[['На каждый день',[0,8,2]],['Лёгкие рубашки',[4,5,24]]]],
+ ['forma',2480,'Сумки и верхняя одежда для долгих прогулок по городу.',[['Сумки через плечо',[1,22]],['На прохладный день',[27,15,6]]]],
+ ['line',3782,'Чёткие линии в одежде и украшениях. Деним, хлопок и металл.',[['Серебристые акценты',[3,16]],['Повседневный деним',[7,21,9]]]],
+ ['utro',1976,'Посуда для тех, кто любит начинать день с домашнего кофе.',[['Для двоих',[11,18,10]],['Керамика',[10,26,18]]]],
+ ['lavo',625,'Знакомые ароматы для ванной и кухни.',[['Цветочные ноты',[19,25]],['На кухне',[12,19]]]],
+ ['nord',8420,'Мягкие ткани и сдержанные цвета. Собираем вещи на каждый сезон.',[['Осенние слои',[20,17,29]],['В тёплых тонах',[13,14]]]]
+]
+const labels={posts:'Посты',videos:'Видео',shop:'Витрина',saved:'Сохранено',following:'Подписки',likes:'Нравится'}
+function profileData(key){
+ const [kind,index]=key.split(':'),id=Number(index),user=kind==='author'
+ const [handle,base,bio,sets]=(user?peopleInfo:brandInfo)[id]
+ const publications=authorDesk.list(feedOrder).filter(j=>user?posts[j][0]===id:posts[j][3].some(n=>goods[n][0]===id))
+ const items=user?[...new Set(publications.flatMap(j=>posts[j][3]))]:ids.filter(n=>goods[n][0]===id)
+ const videos=publications.filter(isClip)
+ return {key,id,user,name:user?authors[id]:brands[id],handle,bio,publications,videos,items,sets,followers:base+Number(following.has(key))}
+}
+function plural(n,a,b,c){return n%100>=11&&n%100<=14?c:n%10===1?a:[2,3,4].includes(n%10)?b:c}
+function quantity(n){return n+' '+plural(n,'товар','товара','товаров')}
+function tabs(names,current){
+ return '<div class="profileTabs">'+names.map(n=>'<button data-a="tab:'+n+'" aria-pressed="'+(n===current)+'">'+labels[n]+'</button>').join('')+'</div>'
+}
+function scene(id){
+ const [,file,caption,,tile]=posts[id],src=isClip(id)?file.replace('.mp4','.jpg'):file
+ if(authorDesk.asset(id))return '<img class="photo" alt="'+esc(caption)+'" src="'+authorDesk.asset(id).cover+'">'
+ const photo='<img class="photo" loading="'+(id?'lazy':'eager')+'" alt="'+esc(caption)+'" src="a/'+src+'">'
+ if(tile===undefined)return photo
+ const rows=file==='daily17.png'?3:2
+ return '<span class="scene"><span style="--col:'+tile%3+';--row:'+Math.floor(tile/3)+';--rows:'+rows+';--ratio:'+(rows===3?0.75:2/3)+'">'+photo+'</span></span>'
+}
+function gallery(list,context=''){
+ list=list.filter(authorDesk.visible)
+ if(!list.length)return '<p class="profileEmpty">Здесь пока нет публикаций.</p>'
+ return '<div class="postGrid">'+list.map(j=>btn(isClip(j)?'video:'+j+context:'post:'+j,scene(j)+(isClip(j)?icon('content'):''),'tile',(isClip(j)?'Видео. ':'Пост. ')+posts[j][2])).join('')+'</div>'
+}
+function shelf(list){
+ return '<div class="profileGrid">'+list.map(n=>btn('item:'+n,pic(n)+'<span>'+esc(goods[n][1])+'</span><b>'+price(goods[n][2])+'</b>','productTile')).join('')+'</div>'
+}
+function stat(action,n,label){
+ return btn(action,'<b>'+n+'</b><small>'+label+'</small>','stat')
+}
+function profileView(d,tab){
+ const options=d.user?['posts','videos','shop']:['shop','videos']
+ const current=options.includes(tab)?tab:options[0]
+ const avatar=d.user?img(faces[d.id],'avatarLarge'):'<span class="avatarLarge wordmark">'+d.name+'</span>'
+ const count=d.publications.length
+ const first=d.user?stat('tab:posts',count,plural(count,'пост','поста','постов')):stat('tab:videos',d.videos.length,'видео')
+ const content={
+  posts:()=>gallery(d.publications,':'+d.key),
+  videos:()=>d.videos.length?gallery(d.videos,':'+d.key):'<div class="profileEmpty"><h2>Видео пока нет</h2>'+btn('tab:'+(d.user?'posts':'shop'),d.user?'Посмотреть посты':'Открыть витрину','cta')+'</div>',
+  shop:()=>shelf(d.items),
+  sets:()=>'<div class="setList">'+d.sets.map(([title,list],i)=>btn('set:'+d.key+':'+i,'<span class="setImages">'+list.map(pic).join('')+'</span><span class="setText"><span><b>'+esc(title)+'</b><small>'+quantity(list.length)+'</small></span>'+icon('forward')+'</span>','setCard')).join('')+'</div>'
+ }
+ return '<header class="profileTop">'+ico('back','back','Назад')+'<b>@'+d.handle+'</b></header><div class="profileHead"><div class="stats">'+avatar+first+
+ stat('followers',d.followers.toLocaleString('ru-RU'),plural(d.followers,'подписчик','подписчика','подписчиков'))+
+ stat('tab:shop',d.items.length,plural(d.items.length,'товар','товара','товаров'))+
+ '</div><h1>'+esc(d.name)+'</h1><p>'+esc(d.bio)+'</p><div class="profileButtons">'+btn('follow',following.has(d.key)?'Вы подписаны':'Подписаться',following.has(d.key)?'cta subscribed':'cta')+ico('shareProfile','share','Поделиться профилем')+'</div></div>'+
+ tabs(options,current)+content[current]()
+}
+function subscriptionList(){
+ if(!following.size)return '<div class="profileEmpty">Вы пока ни на кого не подписаны.'+btn('people','Авторы и бренды','cta')+'</div>'
+ return [...following].map(key=>{const d=profileData(key);return '<div class="subscription">'+btn(key,(d.user?img(faces[d.id],'ava'):'<span class="ava brandMini">'+d.name+'</span>')+'<span><b>'+d.name+'</b><small>@'+d.handle+'</small></span>','row')+btn('unfollow:'+key,'Отписаться')+'</div>'}).join('')
+}
+let myPhoto=''
+const menuLines='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg>'
+function myAvatar(size,photo=myPhoto){
+ return validPhoto(photo)?'<img alt="" class="'+size+'" src="'+photo+'">':img('gallery-outfit.webp',size+' demoPortrait')
+}
+function profileBlank(symbol,title,text,action,cta){
+ return '<div class="mineEmpty">'+icon(symbol)+'<h2>'+title+'</h2><p>'+text+'</p>'+btn(action,cta,'cta')+'</div>'
+}
+function myProfile(tab){
+ if(tab==='products'){libraryTab=0;return savedPage()}
+ if(tab==='saved')return savedPage()
+ const active=['products','likes'].includes(tab)?tab:'following'
+ const sections=[['following','Подписки','Мои подписки'],['likes','Нравится','Понравившиеся посты и видео']]
+ const tabs='<div class="profileTabs mineTabs">'+sections.map(([id,title,label])=>'<button aria-label="'+label+'" data-a="'+('tab:'+id)+'" aria-pressed="'+(active===id)+'">'+title+'</button>').join('')+'</div>'
+ const unread=signedIn&&notices.unread()
+ const head='<div class="myHead mine"><div class="mineTop"><h1>'+workspace.title()+'</h1>'+btn('profileMenu',menuLines+(unread?'<i></i>':''),'menuLines','Меню профиля'+(unread?', есть непрочитанные уведомления':''))+'</div>'+
+ btn(signedIn?'settings':'accountLogin',myAvatar('avatarLarge')+'<span><b>'+esc(displayName())+'</b><small>'+(signedIn?'Изменить профиль':'Войти или создать аккаунт')+'</small></span>'+icon('forward'),'identity')+orderSummary()+
+ btn('account:saved',icon('save-on')+'<span><b>Сохранённое</b><small>Товары и публикации</small></span>'+icon('forward'),'savedShortcut')+'</div>'
+ let content
+ if(active==='following'){
+  if(following.size)content='<div class="mineFollowing">'+subscriptionList()+btn('people','Все авторы и бренды','soft')+'</div>'
+  else content='<div class="discoverMine"><h2>На кого подписаться</h2><p>Здесь появятся ваши подписки на авторов и бренды.</p>'+
+   [...new Set(recommendations.list().map(j=>posts[j][0]))].slice(0,3).map(i=>btn('author:'+i,img(faces[i],'ava')+'<span><b>'+esc(authors[i])+'</b><small>@'+peopleInfo[i][0]+'</small></span>'+icon('forward'),'row')).join('')+
+   btn('people','Все авторы и бренды','soft')+'</div>'
+ } else content=likes.size?gallery([...likes].reverse()):profileBlank('heart','Понравившиеся публикации','Здесь появятся посты и ролики, которым вы поставили лайк.','feed','Перейти в ленту')
+ return head+tabs+content
+}
+function profileMenu(){
+ const row=(a,k,t)=>btn(a,icon(k)+'<span>'+t+'</span>'+icon('forward'),'row')
+ panel('Меню профиля','<div class="mineMenu">'+row('orders','parcel','Мои заказы и возвраты')+(signedIn?notices.button():'')+
+ row('recent','clock','История просмотров')+row('interests','filter','Мои интересы')+row('insights','info','Как меняется лента')+
+ row(signedIn?'settings':'accountLogin','user',signedIn?'Изменить профиль':'Войти или создать аккаунт')+
+ (signedIn?row('switchProfile','people','Войти в другой аккаунт')+btn('logout','Выйти из аккаунта · '+currentProfile(),'soft'):'')+'</div>')
+}
+function editMine(){
+ const parent=dlg.open&&dlg.querySelector('.mineMenu')?'profileMenu':''
+ panel('Изменить профиль','<form class="editMine"><div class="photoEdit">'+myAvatar('avatarLarge')+'<div><input type="file" hidden accept="image/jpeg,image/png,image/webp"><button type="button" class="choose">Выбрать фото</button><button type="button" class="remove">Сбросить фото</button></div></div><small role="status"></small><label>Публичное имя<input type="text" placeholder="Покупатель" maxlength="32" value="'+esc(myName)+'"></label><small>Имя и фото видны в ваших комментариях. </small><button class="cta">Сохранить</button></form>'+btn('reset','Сбросить данные'),parent)
+ const form=dlg.querySelector('form'),file=form.querySelector('[type=file]'),save=form.querySelector('.cta'),remove=form.querySelector('.remove'),status=form.querySelector('[role=status]')
+ let photo=myPhoto
+ function preview(value){
+  photo=value;remove.hidden=!photo;status.textContent=''
+  form.querySelector('img').outerHTML=myAvatar('avatarLarge',photo)
+ }
+ preview(photo)
+ remove.onclick=()=>preview('')
+ form.querySelector('.choose').onclick=()=>file.click()
+ file.onchange=async()=>{
+  const f=file.files[0];file.value=''
+  if(!f)return
+  save.disabled=remove.disabled=file.disabled=true
+  status.textContent='Подготовка фото…'
+  try{
+   if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)throw Error()
+   const bitmap=await createImageBitmap(f)
+   try{
+    const edge=Math.min(bitmap.width,bitmap.height),canvas=document.createElement('canvas')
+    canvas.width=canvas.height=320
+    const ctx=canvas.getContext('2d')
+    ctx.fillStyle='white';ctx.fillRect(0,0,320,320)
+    ctx.drawImage(bitmap,(bitmap.width-edge)/2,(bitmap.height-edge)/2,edge,edge,0,0,320,320)
+    const data=canvas.toDataURL('image/jpeg',.8)
+    if(!validPhoto(data))throw Error()
+    preview(data)
+   }finally{bitmap.close()}
+  }catch{status.textContent='Выберите фото JPEG, PNG или WebP до 8 МБ.'}
+  finally{save.disabled=remove.disabled=file.disabled=false}
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(save.disabled)return
+  const previous=[myPhoto,myName]
+  myPhoto=photo;myName=form.querySelector('[type=text]').value.trim()
+  if(!storeSocial()){[myPhoto,myName]=previous;status.textContent='Не удалось сохранить. Проверьте свободное место в браузере.';return}
+  go(route,true,main.scrollTop,0)
+ }
+}
+let myName=''
+function displayName(){return myName||(signedIn?'Покупатель':'Гость')}
+function profileKey(){return route.split(':').slice(0,2).join(':')}
+function profileAction(action){
+ const [k,x,y]=action.split(':'),key=profileKey()
+ if(k==='tab'){
+  const head=main.querySelector('.profileHead,.myHead'),top=head.getBoundingClientRect().bottom-main.getBoundingClientRect().top+main.scrollTop
+  const scroll=main.scrollTop>=top-44?Math.max(0,top-(route.startsWith('account')?0:44)):0
+  go((route.startsWith('account')?'account':key)+':'+x,true,scroll,0)
+  main.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})
+ }else if(k==='follow'||k==='unfollow'){
+  const target=k==='follow'?key:x+':'+y
+  if(k==='unfollow'||following.has(target))following.delete(target);else following.add(target)
+  go(route,true,main.scrollTop,0)
+ }else if(k==='followers'){
+  const d=profileData(key)
+  const sample=authors.map((_,i)=>i).filter(i=>!d.user||i!==d.id).slice(0,3)
+  panel('Подписчики','<p>'+d.followers.toLocaleString('ru')+' '+plural(d.followers,'подписчик','подписчика','подписчиков')+'</p>'+(following.has(key)?btn('account',myAvatar('ava')+'Вы · '+esc(displayName()),'row'):'')+''+sample.map(person).join('')+btn('follow',following.has(key)?'Отписаться':'Подписаться','cta'))
+ }else if(k==='profileMenu')profileMenu()
+ else if(k==='settings')editMine()
+ else return false
+ return true
+}
+
+// Demo access belongs to the seeded account. Applications never grant permissions.
+const workspace=(()=>{
+ const roles=['author','brand'],label={author:'Блогер',brand:'Бренд'}
+ const current=()=>route.startsWith('studio:')?route.split(':')[1]:'buyer'
+ const allowed=r=>roles.includes(r)&&signedIn&&shoppingKey===baseKey&&!deskMode
+ const name=r=>r==='author'?authors[0]:r==='brand'?brands[0]:displayName()
+ const avatar=r=>r==='author'?img(faces[0],'ava'):r==='brand'?'<span class="ava brandMini">MUSE</span>':myAvatar('ava')
+ const state={buyer:{page:'account',y:0,compact:false},author:{y:0},brand:{y:0}}
+ const read=r=>personalRead('roles.'+r,{})||{}
+ const application=r=>personalRead('apply.'+r,{})||{}
+ const key=r=>'roles.'+r
+ const title=()=>btn('workspace','<span>'+(current()==='buyer'?(signedIn?'Личный профиль':'Мой профиль'):name(current()))+'</span>'+icon('down'),'wsTitle','Мои профили')
+ function picker(edit,show=false){
+  const r=current(),demo=allowed('author')
+  function row(id,action,sub,heading=name(id)){
+   const active=id===r
+   return '<button class="wsRow" data-a="'+action+'" '+(active?'aria-current="true"':'')+'>'+avatar(id)+'<span><b>'+esc(heading)+'</b><small>'+esc(sub)+'</small></span>'+(active?'<i>'+icon('check')+'</i>':icon('forward'))+'</button>'
+  }
+  let html=row('buyer','workOpen:buyer','Личный профиль')
+  if(demo||!signedIn){
+   html+=roles.map(id=>row(id,'workOpen:'+id,label[id]+'')).join('')
+   if(!signedIn)html+='<p class="wsHint">Войдите через Яндекс ID, чтобы попробовать обе роли.</p>'
+  }
+  const pendingRoles=signedIn?roles.filter(id=>application(id).sent):[]
+  if(!demo||show||edit){
+   html+='<h3>Подключить свой профиль</h3>'
+   for(const id of roles){
+    const req=signedIn?application(id):{}
+    const sub=req.sent?'На проверке':req.name||req.link||req.about?'Продолжить заявку':id==='author'?'Рекомендовать товары':'Работать с авторами'
+    html+=btn('workApply:'+id,icon(id==='brand'?'brand':'user')+'<span><b>'+(id==='brand'?'Я представляю бренд':'Я блогер')+'</b><small>'+sub+'</small></span>'+icon(id===edit?'up':'down'),'wsRow wsAdd')
+    if(edit===id)html+=fields(id,req)
+   }
+  }else{
+   html+=btn('workAdd',icon('plus')+'<span>'+(pendingRoles.length?'Заявки на проверке · '+pendingRoles.length:'Подключить свой профиль')+'</span>','wsMore')
+   html+='<p class="wsHint">Личные покупки видны только в вашем профиле.</p>'
+  }
+  panel('Мои профили','<div class="wsChoices">'+html+'</div>')
+  dlg.dataset.application=edit||''
+  if(edit)bindForm(edit)
+  rememberShoppingPage()
+ }
+ function fields(id,d){
+  if(d.sent)return '<p class="wsHint">'+esc(d.name)+' · На проверке. Заявка сохранена только на устройстве.</p>'+btn('workWithdraw:'+id,'Отозвать заявку','soft')
+  const author=id==='author'
+  return '<form class="wsForm"><label>'+(author?'Публичное имя':'Название бренда')+'<input name="alias" required maxlength="64" value="'+esc(d.name||'')+'"></label><label>'+(author?'Ссылка на ваш блог':'Сайт или каталог бренда')+'<input name="link" inputmode="url" placeholder="https://" maxlength="240" required value="'+esc(d.link||'')+'"></label><label>'+(author?'О чём ваш блог':'Ваша роль в компании')+'<input name="about" maxlength="100" required value="'+esc(d.about||'')+'"></label><small>Используйте вымышленные данные. Заявка останется в этом браузере. '+(author?'Для допуска проверяется аудитория.':'Для допуска проверяются полномочия представителя.')+'</small><p role="status"></p><button class="cta" type="submit">Подать заявку</button></form>'
+ }
+ function bindForm(id){
+  const form=dlg.querySelector('.wsForm')
+  if(!form){
+   const b=dlg.querySelector('[data-a="workWithdraw:'+id+'"]')
+   if(b)requestAnimationFrame(()=>{if(b.isConnected)dlg.scrollTop=b.offsetTop-220})
+   return
+  }
+  const {alias,link,about}=form.elements
+  if(!form.elements.alias.value&&id==='author'&&myName)alias.value=myName
+  const status=form.querySelector('[role=status]')
+  function save(sent=false){
+   if(application(id).sent){picker(id);return false}
+   const ok=personalWrite('apply.'+id,{name:alias.value.trim(),link:link.value.trim(),about:about.value.trim(),sent})
+   status.textContent=ok?'Черновик сохранён':'Не удалось сохранить'
+   return ok
+  }
+  form.oninput=()=>save()
+  form.onsubmit=e=>{
+   e.preventDefault()
+   if(!alias.value.trim()||!about.value.trim()){status.textContent='Заполните все поля';return}
+   try{
+    const url=new URL(link.value.includes('://')?link.value:'https://'+link.value)
+    if(!['https:','http:'].includes(url.protocol)||!url.hostname.includes('.')||url.username||url.password)throw Error()
+   }catch{status.textContent='Проверьте ссылку на сайт или профиль';link.focus();return}
+   if(save(true))picker(id)
+  }
+  const position=()=>{
+   if(!form.isConnected||!dlg.open||form.contains(document.activeElement))return
+   const top=form.offsetTop,room=dlg.clientHeight
+   dlg.scrollTop=Math.max(0,Math.min(top-80,Math.max(top-140,top+form.offsetHeight+23-room)))
+  }
+  requestAnimationFrame(position)
+  if(!reduced.matches)Promise.allSettled(dlg.getAnimations().map(a=>a.finished)).then(position)
+ }
+ function remember(){
+  const r=current()
+  if(r==='buyer'&&!route.startsWith('account'))return
+  const s=state[r]
+  s.y=main.scrollTop;s.compact=nav.classList.contains('compact')
+  if(r==='buyer')s.page=route
+  else s.open=[...main.querySelectorAll('details[open]')].map(el=>el.id)
+ }
+ function personal(){
+  if(current()==='buyer')return slideOut()
+  remember()
+  nav.classList.toggle('compact',!!state.buyer.compact)
+  go(state.buyer.page,true,state.buyer.y,-1)
+ }
+ function open(id){
+  if(id===current())return slideOut()
+  if(id==='buyer')return personal()
+  if(!allowed(id))return picker()
+  remember()
+  nav.classList.toggle('compact',!!state[id].compact)
+  go('studio:'+id,true,state[id].y)
+ }
+ function action(a){
+  const [k,id]=a.split(':')
+  if(k==='make'&&allowed('author')){authorDesk.action(a);return true}
+  if(k==='workspace'){picker();return true}
+  if(k==='workAdd'){picker(null,true);return true}
+  if(k==='workOpen'||k==='workApply'){
+   if(k==='workApply'&&signedIn&&dlg.open&&dlg.querySelector('.wsChoices')&&dlg.dataset.application===id){picker(null,true);return true}
+   if(!roles.includes(id)&&id!=='buyer')return true
+   if(id!=='buyer'&&!signedIn)beginAccess(a)
+   else if(k==='workApply')picker(id,true)
+   else open(id)
+   return true
+  }
+  if(k==='workWithdraw'&&signedIn&&roles.includes(id)){
+   personalWrite('apply.'+id,{...application(id),sent:false});picker(id);return true
+  }
+  if(k==='workBuy'){
+   remember()
+   nav.classList.toggle('compact',!!state.buyer.compact)
+   const last=stack.pop()
+   if(last){filter=last[4]||'';go(last[0],true,last[1],-1)}
+   else go('feed',true)
+   return true
+  }
+  if(k==='workItem'&&roles.includes(current())){
+   const info=main.querySelector('.wsSelected')
+   const item=Number(id)
+   const same=info.dataset.item===id
+   info.dataset.item=same?'':id
+   info.hidden=same
+   info.innerHTML=same?'':'<b>'+esc(goods[item][1])+'</b><small>'+esc(brands[goods[item][0]])+' · '+price(goods[item][2])+'</small>'
+   main.querySelectorAll('.wsGrid button').forEach(b=>b.setAttribute('aria-expanded',String(!same&&b.dataset.a===a)))
+   if(!same)info.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'})
+   return true
+  }
+  if(k==='workJump'){
+   jump(id);return true
+  }
+  return false
+ }
+ function home(){
+  if(current()==='author')return authorDesk.render(title())
+  const extra=authorDesk.brandPage(title());if(extra)return extra
+  const r=current(),author=r==='author',d=read(r),p=profileData(r+':0')
+  const stats=author?[[p.publications.length,'Публикации'],[p.items.length,'Товары'],[p.followers.toLocaleString('ru'),'Подписчики']]:[[p.items.length,'Товары'],[p.videos.length,'Видео'],[p.followers.toLocaleString('ru'),'Подписчики']]
+  const details=(id,text,body)=>'<details id="'+id+'" '+(state[r].open?.includes(id)?'open':'')+'><summary>'+text+icon('down')+'</summary>'+body+'</details>'
+  const note='<label>Личная заметка<textarea rows="3" maxlength="500" placeholder="Видна только в этом кабинете">'+esc(d.note||'')+'</textarea></label><small role="status">'+(d.note?'Черновик сохранён':'Заметка останется в этом браузере')+'</small>'
+  return '<div class="wsHome"><div class="wsTop"><h1>'+title()+'</h1>'+btn('workBuy','К покупкам','wsReturn')+'</div>'+
+   '<div class="wsBio">'+avatar(r)+'<div><b>'+label[r]+'</b><small>@'+esc(p.handle)+'</small></div></div>'+
+   '<div class="wsStats">'+stats.map(([v,t])=>'<div><b>'+v+'</b><small>'+t+'</small></div>').join('')+'</div>'+
+   '<div class="bzLaunch">'+btn('make:biz:sku','Мои товары'+icon('forward'))+btn('make:biz:people','Поиск блогеров'+icon('forward'))+btn('make:biz:offer','Создать предложение','cta')+'</div>'+authorDesk.brand()+
+   '<section id="wsShelf"><h2>'+(author?'Моя витрина':'Мои товары')+'</h2><div class="wsGrid">'+p.items.slice(0,3).map(i=>btn('workItem:'+i,pic(i)+'<b>'+price(goods[i][2])+'</b>','',goods[i][1])).join('')+'</div><div class="wsSelected" hidden></div></section>'+
+   details('wsNote',author?'Заметка к рекомендации':'Заметка к запросу',note)+
+   details('wsInfo','О профиле','<p>'+esc(p.bio)+'</p><small>Переписка видна только в этом браузере.</small>')+'</div>'
+ }
+ function navItems(){
+  const author=current()==='author'
+  return [['top','house','Главная'],['wsShelf','bag','Товары'],['wsNote','plus','Написать заметку'],['wsReview','inbox','Входящие'],['wsInfo','user','О профиле']]
+ }
+ function select(id){
+  for(const b of nav.children){
+   const yes=b.dataset.a==='workJump:'+id
+   b.classList.toggle('sel',yes)
+   if(yes)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')
+  }
+ }
+ function workNav(){
+  if(current()==='author')return authorDesk.bind()
+  authorDesk.brandNav()
+  const el=main.querySelector('#wsNote textarea')
+  if(el)el.oninput=()=>{
+   el.parentNode.nextElementSibling.textContent=personalWrite(key(r),{note:el.value})?'Черновик сохранён':'Не удалось сохранить'
+  }
+ }
+ function jump(id){
+  const target=id==='top'?main.querySelector('.wsHome'):document.getElementById(id)
+  if(!target)return
+  if(target.tagName==='DETAILS')target.open=true
+  if(id==='wsNote')target.querySelector('textarea').focus({preventScroll:true})
+  if(id==='top')main.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
+  else target.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
+  state[current()].tab=id;select(id)
+ }
+ function snapshot(){
+  state.author.desk=authorDesk.state()
+  remember()
+  const editing=dlg.open&&dlg.querySelector('.wsChoices')&&dlg.dataset.application
+  const login=dlg.open&&pending?.action?.startsWith('workApply:')?pending.action.split(':')[1]:null
+  return {...state,apply:editing||login||null}
+ }
+ function resume(saved){
+  if(roles.includes(saved?.apply)&&(route.startsWith('account')||route.startsWith('studio:')))action('workApply:'+saved.apply)
+ }
+ function restore(saved){
+  if(!saved)return
+  authorDesk.restore(saved.author?.desk)
+  for(const id of ['buyer',...roles])if(saved[id])Object.assign(state[id],saved[id])
+ }
+ return {title,action,allowed,personal,home,nav:workNav,snapshot,restore,resume}
+})()
+
+// One local creator, separate from the brand and from private shopping data.
+const authorDesk=(()=>{
+ const base=posts.length,assetMap=new Map(),cache=new Map(),tabs=['mine','items','create','mail','stats']
+ const samples={photo:[0,2,9],video:[5,7,6]}
+ let tab='create',kind='photo',report='reach',days=7,scope='all',q='',message='',busy=false
+ let archived=[],pending=Promise.resolve(),dbPromise
+ const empty=()=>({logs:[],requests:{},drafts:{}})
+ const data=()=>normalize(personalRead('author.v1',null)||empty())
+ const save=d=>personalWrite('author.v1',d)
+ const draft=d=>d.drafts[kind]||{sample:samples[kind][0],items:[0],caption:''}
+ const state=()=>({tab,kind,report,days,scope,q,view})
+ function restore(s){
+  if(!s)return
+  if(s.view)Object.assign(view,s.view)
+  if(tabs.includes(s.tab)||s.tab==='sample')tab=s.tab
+  if(s.kind==='video')kind=s.kind
+  if(s.report==='money')report=s.report
+  if(s.days===30)days=30
+  if(['all','pending','ready'].includes(s.scope))scope=s.scope
+  q=s.q||''
+ }
+ const getDB=()=>dbPromise??=new Promise((resolve,reject)=>{
+  const r=indexedDB.open('loreco.creator.files',1)
+  r.onupgradeneeded=()=>r.result.createObjectStore('files')
+  r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result)
+ })
+ async function fileEntry(key,value){
+  const db=await getDB()
+  return new Promise((resolve,reject)=>{
+   const t=db.transaction('files',value===undefined?'readonly':'readwrite'),s=t.objectStore('files')
+   const r=value===undefined?s.get(key):value===null?s.delete(key):s.put(value,key)
+   t.oncomplete=()=>resolve(r.result);t.onabort=()=>reject(t.error)
+  })
+ }
+ async function hydrate(key){
+  if(cache.has(key))return
+  const saved=await fileEntry(key)
+  if(!saved)return
+  const src=URL.createObjectURL(new Blob([saved.file],{type:saved.type}))
+  cache.set(key,{src,cover:saved.cover?URL.createObjectURL(new Blob([saved.cover],{type:'image/jpeg'})):src})
+ }
+ function load(){
+  if(!workspace.allowed('author'))return
+  const d=data()
+  syncPosts(d)
+  archived=d.logs.map((item,n)=>{
+   const id=base+n
+   posts[id]=[0,posts[item.sample][1],item.caption,item.items]
+   if(item.kind==='video'&&!clips.includes(id))clips.push(id)
+   return id
+  }).reverse().filter(visible)
+  const all=[...d.logs,...Object.values(d.drafts),...Object.values(d.savedPersonal||{})].filter(i=>i.file)
+  const bind=()=>d.logs.forEach((i,n)=>{
+   if(cache.has(i.file))assetMap.set(base+n,cache.get(i.file))
+   else if(i.file)assetMap.set(base+n,{cover:'',src:''})
+  })
+  bind()
+  pending=Promise.allSettled(all.map(i=>hydrate(i.file))).then(bind)
+ }
+ const status=(text)=>{const e=main.querySelector('.crStatus');if(e)e.textContent=text}
+ const iconBar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 20v-6M12 20V4M19 20V9"/></svg>'
+ const section=(cmd,label,active)=>'<button data-a="make:'+cmd+'" aria-pressed="'+active+'">'+label+'</button>'
+ const sampleURL=id=>'a/'+posts[id][1]
+ const product=i=>pic(i)+'<span><small>'+esc(brands[goods[i][0]])+'</small><b>'+esc(goods[i][1])+'</b><strong>'+price(goods[i][2])+'</strong></span>'
+ const approved=(d,i)=>Object.values(d.threads).some(x=>x.type==='offer'&&x.i===i&&['accepted','done','archive','deleted'].includes(x.phase))||Object.values(d.threads).some(t=>t.type==='sample'&&t.i===i&&t.phase==='received')||[0,1,8].includes(i)||d.requests[i]==='ready'
+ function create(d){
+  const t=draft(d),media=cache.get(t.file),video=kind==='video',url=media?.src||sampleURL(t.sample)
+  const cover=media?.cover||sampleURL(t.sample).replace('.mp4','.jpg')
+  const preview=video?'<video controls playsinline muted preload="metadata" poster="'+cover+'" src="'+url+'"></video>':'<img src="'+url+'" alt="Выбранное фото">'
+  return '<h2>Создать публикацию</h2><div class="crSeg">'+section('photo','Пост',!video)+section('video','Видео',video)+'</div>'+
+   (t.offer?'<p class="crTip">По предложению MUSE · '+esc(goods[d.threads[t.offer].i][1])+(d.savedPersonal?.[kind]?' · Личный черновик вернётся после публикации':'')+'</p>':'')+
+   '<div class="crComposer"><div class="crPreview">'+preview+'</div><div class="crEntry"><textarea aria-label="Подпись" maxlength="300" placeholder="Расскажите, чем вам понравился товар…">'+esc(t.caption)+'</textarea><small class="crCount">'+t.caption.length+' / 300</small></div></div>'+
+   '<div class="crSamples">'+samples[kind].map((id,j)=>section('sample:'+id,'<img src="'+sampleURL(id).replace('.mp4','.jpg')+'" alt="Пример '+(j+1)+'">'+(!t.file&&id===t.sample?icon('check'):''),!t.file&&id===t.sample)).join('')+
+   '<label>'+icon('plus')+(video?'Своё видео':'Своё фото')+'<input type="file" aria-label="Выбрать файл" accept="'+(video?'video/mp4,video/webm,video/quicktime':'image/jpeg,image/png,image/webp')+'"></label></div>'+
+   '<div class="crLine"><h3>Товары в '+(video?'видео':'посте')+'</h3>'+btn('make:attach','Добавить','crLink')+'</div>'+
+   t.items.map(i=>'<div class="crProduct">'+product(i)+(t.offer&&d.threads[t.offer]?.i===i?'<small>По заданию</small>':ico('make:remove:'+i,'close','Убрать '+goods[i][1]))+'</div>').join('')+
+   (t.items.length?'':'<p>Выберите хотя бы один товар.</p>')+
+   '<button class="cta" data-a="make:publish" '+(t.items.length&&!busy?'':'disabled')+'>Опубликовать '+(video?'видео':'пост')+'</button>'+
+   '<small class="crStatus" role="status">'+(busy?'Проверяем файл…':t.file&&!media?'Файл недоступен. Выберите заново.':'Файлы и черновики хранятся в браузере')+'</small>'+
+   (readNote()?'<details><summary>Моя заметка</summary><p>'+esc(readNote())+'</p></details>':'')
+ }
+ function readNote(){return personalRead('roles.author',{})?.note}
+ function results(){
+  const d=data(),t=draft(d),s=q.trim().toLowerCase().replaceAll('ё','е')
+  const items=ids.filter(i=>{
+   const ok=approved(d,i),wait=d.requests[i]==='pending'
+   return (scope==='all'||(scope==='pending'?(wait||liveSample(d,i)):ok))&&[brands[goods[i][0]],goods[i][1],shortNames[i]].join(' ').toLowerCase().replaceAll('ё','е').includes(s)
+  }).sort((a,b)=>Number(approved(d,b))-Number(approved(d,a)))
+  return items.map(i=>{
+   const ok=approved(d,i),wait=d.requests[i]==='pending',has=t.items.includes(i)
+   const required=t.offer&&d.threads[t.offer]?.i===i
+   const action=ok?(has?'unlink':'link'):wait?'withdraw':'request'
+   return '<div class="crProduct">'+product(i)+'<div class="trActions">'+(required?'<small>По заданию</small>':!ok&&!wait&&!isMuse(i)?btn('brand:'+goods[i][0],'О бренде','crSmall'):btn('make:'+action+':'+i,ok?(has?'Добавлен':'Добавить'):wait?'Отозвать':'Запросить',has&&ok?'crLinked':'crSmall'))+(goods[i][0]===0?(paused(d,i)&&!liveSample(d,i)?'<small>На паузе</small>':btn('make:sample:'+i+':order',liveSample(d,i)?'К заявке':'Образец','trText')):'')+'</div></div>'
+  }).join('')||'<p class="crBlank">'+(s?'Таких товаров нет':scope==='pending'?'Нет запросов на рассмотрении':'Здесь появятся согласованные товары')+'</p>'+btn('make:reset','Все товары','soft')
+ }
+ function catalog(d){
+  const count=requestCount(d)
+  return '<h2>Товары</h2><div class="crFind">'+icon('search')+'<input type="search" maxlength="70" value="'+esc(q)+'" aria-label="Поиск товаров" placeholder="Товар или бренд"></div><div class="crFilters">'+section('all','Все',scope==='all')+section('ready','Доступны',scope==='ready')+section('pending','Запросы'+(count?' · '+count:''),scope==='pending')+'</div>'+
+   '<p class="crTip">'+(scope==='pending'?'Активные запросы карточек и образцов.':'Добавьте вещь в '+(kind==='photo'?'пост':'видео')+' или запросите карточку. Отвечает только MUSE.')+'</p>'+
+   '<div class="crList">'+results()+'</div>'
+ }
+ // All public changes and their conversation are committed in one local snapshot.
+ const catalogIds=goods.map((_,i)=>i).filter(i=>goods[i][0]===0)
+ const fields=['Стиль','Книги','Красота','Дом']
+ const brandMenu=[['home','house','Главная'],['sku','bag','Товары'],['people','user','Блогеры'],['offer','plus','Создать'],['inbox','inbox','Входящие']]
+ const page=()=>view.page||'home'
+ const paused=(d,i)=>d.paused.includes(i)
+ const clean=s=>s.trim().toLowerCase().replaceAll('ё','е').replace(/^@/,'')
+ function brandNav(){
+  nav.dataset.studio='brand'
+  nav.setAttribute('aria-label','Разделы бренда')
+  nav.innerHTML=brandMenu.map(([k,ic,label])=>'<button data-a="make:biz:'+k+'" '+(page()===k?'class="sel" aria-current="page"':'')+'>'+icon(ic)+'<span>'+label+'</span>'+(k==='inbox'&&unread(data(),'brand')?'<i class="trDot" aria-label="Есть новые сообщения"></i>':'')+'</button>').join('')
+  bindTrio()
+ }
+ function enter(k,y=0){
+  view.page=k
+  if(k==='inbox'){view.brand='';view.brandFilter='all'}
+  go(route,true,y,1)
+ }
+ function brandPage(title){
+  if(page()==='home')return ''
+  const d=data()
+  return '<div class="wsHome creator biz"><div class="wsTop"><h1>'+title+'</h1>'+btn('workBuy','К покупкам','wsReturn')+'</div><div class="crLabel">Бренд</div>'+(
+   page()==='inbox'?brand():page()==='offer'?brief(d):
+   '<h2>'+(page()==='sku'?'Мои товары':'Поиск блогеров')+'</h2><div class="crFind">'+icon('search')+'<input id="bizSearch" type="search" maxlength="64" aria-label="Поиск" value="'+esc(view[page()+'Query']||'')+'" placeholder="'+(page()==='sku'?'Название товара':'Имя, ник или тема')+'"></div><div id="bizList">'+directory(d)+'</div>')+'</div>'
+ }
+ function directory(d){
+  const sku=page()==='sku',q=clean(view[page()+'Query']||''),filter=view[page()+'Filter']||'all'
+  const labels=sku?[['all','Все'],['on','С образцами'],['off','На паузе']]:[['all','Все'],['fav','Избранные'],['demo','С кабинетом']]
+  const tabs='<div class="crFilters">'+labels.map(([k,l])=>section('segment:'+k,l,k===filter)).join('')+'</div>'
+  const rows=sku?catalogIds.filter(i=>clean(goods[i][1]).includes(q)&&(filter==='all'||paused(d,i)===(filter==='off'))).map(i=>{
+   const off=paused(d,i),open=view.skuId===i
+   return '<article><button class="crProduct bzItem" data-a="make:expand:'+i+'" aria-expanded="'+open+'">'+product(i)+icon(open?'up':'down')+'</button><small>Образцы '+(off?'на паузе':'доступны')+'</small>'+
+   (open?'<div class="bzTools">'+dual('pause:'+i,off?'Разрешить запросы образцов':'Приостановить образцы')+dual('choose:'+i,'Подобрать блогера','cta')+dual('inspect:'+i,'Карточка покупателя','trText')+'</div>':'')+'</article>'
+  }):authors.map((a,i)=>i).filter(i=>clean([authors[i],fields[i],...peopleInfo[i].slice(0,3)].join(' ')).includes(q)&&(filter==='all'||(filter==='fav'?d.stars.includes(i):i===0))).map(i=>{
+   const fav=d.stars.includes(i)
+   return '<article><div class="bzPerson"><button data-a="make:person:'+i+'">'+img(faces[i],'ava')+'<span><b>'+esc(authors[i])+'</b><small>'+fields[i]+' · '+peopleInfo[i][1].toLocaleString('ru')+' подписчиков</small></span></button>'+btn('make:star:'+i,fav?'★':'☆',fav?'starred':'',fav?'Убрать из избранных':'В избранные')+'</div><p>'+esc(peopleInfo[i][2])+'</p>'+(i?dual('person:'+i,'Посмотреть профиль','trText'):dual('begin','Предложить сотрудничество','cta'))+'</article>'
+  })
+  return tabs+'<p class="crTip">'+(sku?'Пауза закрывает новые запросы образцов. Продажи и текущие заявки сохраняются.':'На предложения отвечает Анна. Остальных авторов можно добавить в избранное.')+'</p>'+(rows.join('')||'<p>Здесь пока пусто</p>'+dual('resetBiz','Сбросить фильтры'))
+ }
+ function brief(d){
+  const f=d.brief
+  return '<h2>Новое предложение</h2><div class="bzPerson">'+img(faces[0],'ava')+'<div><b>'+authors[0]+'</b><small>@'+peopleInfo[0][0]+'</small></div></div>'+
+   '<form id="bizForm"><label>Товар<select name="item">'+catalogIds.map(i=>'<option value="'+i+'" '+(i===f.i?'selected':'')+'>'+esc(goods[i][1])+'</option>').join('')+'</select></label>'+
+   '<label>Формат<select name="format"><option value="photo">Пост</option><option value="video" '+(f.format==='video'?'selected':'')+'>Видео</option></select></label>'+
+   '<div class="bzPair"><label>Гонорар, ₽<input name="fee" inputmode="numeric" maxlength="7" placeholder="5 000" value="'+esc(f.fee)+'"></label><label>Срок, дней<input name="days" inputmode="numeric" maxlength="2" value="'+esc(f.days)+'"></label></div>'+
+   '<label>Задача для блогера<textarea name="task" maxlength="400" rows="3" placeholder="Что показать в кадре?">'+esc(f.task)+'</textarea></label><small>Срок с момента принятия. Без договора и выплат. Образец запрашивается отдельно.</small><p role="status"></p>'+dual('invite','Отправить Анне','cta')+'</form>'
+ }
+ function readBrief(el){
+  const f=new FormData(el)
+  return {i:Number(f.get('item')),format:f.get('format'),days:f.get('days').trim(),fee:f.get('fee').replace(/\s/g,''),task:f.get('task')}
+ }
+ function bindBrand(){
+  const q=main.querySelector('#bizSearch'),form=main.querySelector('#bizForm')
+  if(q)q.oninput=()=>{view[page()+'Query']=q.value;main.querySelector('#bizList').innerHTML=directory(data())}
+  if(form){
+   form.onsubmit=e=>e.preventDefault()
+   form.oninput=()=>{const d=data();d.brief=readBrief(form);form.querySelector('p').textContent=save(d)?'':'Черновик не сохранён'}
+  }
+ }
+ function offerActions(t,b,button){
+  if(t.phase==='offered')return b?button('revoke','Отозвать предложение','trDanger'):button('agree','Принять','cta')+button('reject','Отказать с причиной','trDanger')
+  if(t.phase==='accepted'&&!b)return button('material','Создать по заданию','cta')
+  if(t.phase==='done'&&visible(t.post))return dual('view:'+t.post,'Посмотреть результат','cta')
+  return ''
+ }
+ function business(cmd,v,d){
+  const b=channel()==='brand',i=Number(v),t=d.threads[v]
+  if(['agree','reject','revoke','material'].includes(cmd)){
+   if(t?.type!=='offer'||view[channel()]!==v)return true
+   if(cmd==='material'&&!b&&t.phase==='accepted'){
+    kind=t.format
+    const old=d.drafts[kind]
+    if(old&&old.offer!==v){
+     if(old.offer){warn('Сначала завершите черновик другого предложения');return true}
+     d.savedPersonal??={};d.savedPersonal[kind]=old;delete d.drafts[kind]
+    }
+    const draftItem=d.drafts[kind]||{sample:samples[kind][0],items:[],caption:''}
+    if(!draftItem.items.includes(t.i))draftItem.items.push(t.i)
+    d.drafts[kind]={...draftItem,offer:v}
+    if(save(d))change('create')
+    return true
+   }
+   if(t.phase!=='offered'||b!==(cmd==='revoke')||cmd==='material')return true
+   const reason=main.querySelector('#trReply')?.value.trim()
+   if(cmd==='reject'&&!reason){warn('Напишите причину отказа в сообщении');main.querySelector('#trReply').focus();return true}
+   if(cmd==='agree'&&d.requests[t.i]==='pending'){
+    d.requests[t.i]='ready'
+    cardEvent(d,t.i,'ready')
+   }
+   t.phase=b?'cancelled':cmd==='agree'?'accepted':'declined'
+   if(cmd==='reject')t.authorDraft=''
+   event(t,channel(),b?'Предложение отозвано.':cmd==='agree'?'Предложение принято.':'Отказ. '+reason)
+   if(save(d))repaint()
+   return true
+  }
+  if(!b)return false
+  if(cmd==='thread'&&page()==='offer')view.page='inbox'
+  if(cmd==='biz'&&brandMenu.some(([k])=>k===v)){enter(v);return true}
+  if(cmd==='segment'||cmd==='resetBiz'){
+   if(cmd==='resetBiz')view[page()+'Query']=''
+   view[page()+'Filter']=v||'all';repaint();return true
+  }
+  if(cmd==='person'&&authors[i]){go('author:'+i);return true}
+  if(cmd==='star'&&authors[i]){d.stars=d.stars.includes(i)?d.stars.filter(j=>j!==i):[...d.stars,i];if(save(d))repaint(main.scrollTop);return true}
+  if(cmd==='begin'){enter('offer');return true}
+  if(isMuse(i)){
+   if(cmd==='inspect'){go('item:'+i);return true}
+   if(cmd==='expand'){view.skuId=view.skuId===i?null:i;repaint(main.scrollTop);return true}
+   if(cmd==='pause'){d.paused=paused(d,i)?d.paused.filter(j=>j!==i):[...d.paused,i];if(save(d))repaint(main.scrollTop);return true}
+   if(cmd==='choose'){d.brief.i=i;if(save(d)){view.peopleQuery='';view.peopleFilter='all';enter('people')}return true}
+  }
+  if(cmd!=='invite')return false
+  const form=main.querySelector('#bizForm')
+  if(!form)return true
+  const f=readBrief(form)
+  function error(field,text){form.querySelector('p').textContent=text;form.elements[field].focus();return true}
+  if(!isMuse(f.i))return error('item','Выберите товар MUSE')
+  if(!/^[1-9]\d{0,6}$/.test(f.fee))return error('fee','Укажите гонорар целым числом от 1 ₽')
+  if(!/^[1-9]\d?$/.test(f.days))return error('days','Укажите срок от 1 до 99 дней')
+  if(!f.task.trim())return error('task','Опишите задачу')
+  const previous=Object.values(d.threads).find(x=>x.type==='offer'&&x.i===f.i&&['offered','accepted'].includes(x.phase))
+  if(previous){
+   form.querySelector('p').innerHTML='Уже есть активное предложение по этому товару. '+dual('thread:'+previous.id,'Открыть диалог','trText')
+   return true
+  }
+  const offer=thread(d,'o'+d.next++,'offer',f.i,'offered')
+  Object.assign(offer,f)
+  event(offer,'brand',f.task.trim())
+  delete d.brief
+  view.page='inbox';view.brandFilter='all';showThread(d,offer.id);return true
+ }
+
+ const view={group:'published',sample:0,author:'',brand:'',edit:null,confirm:null,filter:'all',brandFilter:'all',fromY:0}
+ const channel=()=>route==='studio:brand'?'brand':'author'
+ const seeds=posts.map(p=>p[2])
+ const hidden=new Set()
+ const visible=id=>!hidden.has(id)
+ const isMuse=i=>goods[i]?.[0]===0
+ const mine=id=>posts[id]?.[0]===0
+ const dual=(key,text,c='trSoft')=>btn('make:'+key,text,c)
+ const pill=(a,label,on)=>section(a,label,on)
+ const phases={offered:'Ждёт ответа',accepted:'В работе',done:'Материал готов',pending:'На рассмотрении',approved:'Одобрено',sent:'В пути',received:'Получен',cancelled:'Отозван',declined:'Отказ',ready:'Карточка доступна',published:'В ленте',archive:'В архиве',deleted:'Удалено'}
+ const active=t=>t&&['pending','approved','sent'].includes(t.phase)
+ const liveSample=(d,i)=>Object.values(d.threads).find(t=>t.type==='sample'&&t.i===i&&active(t))
+ const unread=(d,r)=>Object.values(d.threads).some(t=>t.unread===r)
+ function normalize(d){
+  d.paused??=[];d.stars??=[];d.brief??={i:0,format:'photo',fee:'',days:'7',task:''}
+  d.edits??={};d.forms??={};d.threads??={};d.next??=1
+  if(!d.threads.welcome)d.threads.welcome={id:'welcome',type:'card',i:0,phase:'ready',at:0,lines:[['brand','Карточка голубой рубашки доступна. Если хотите снять примерку, запросите образец.']]}
+  for(const [i,status] of Object.entries(d.requests)){
+   if(!isMuse(+i))continue
+   if(status==='pending'&&approved(d,+i)){d.requests[i]='ready';cardEvent(d,+i,'ready')}
+   else if(!d.threads['c'+i])cardEvent(d,+i,status)
+  }
+  for(const t of Object.values(d.threads)){
+   if(t.type==='offer'&&t.post!=null){
+    const e=d.edits[t.post]
+    t.phase=e?.deleted?'deleted':e?.hidden?'archive':'done'
+   }
+  }
+  return d
+ }
+ function syncPosts(d){
+  hidden.clear()
+  for(let id=0;id<base;id++)if(mine(id))posts[id][2]=d.edits[id]?.caption??seeds[id]
+  for(const [id,e] of Object.entries(d.edits))if(e.hidden||e.deleted)hidden.add(+id)
+ }
+ function thread(d,id,type,i,phase){
+  const t=d.threads[id]??={id,type,i,lines:[]}
+  t.phase=phase;return t
+ }
+ function event(t,by,text){
+  t.lines.push([by,text,Date.now()]);t.at=Date.now();t.unread=by==='brand'?'author':'brand'
+ }
+ function cardEvent(d,i,phase){
+  if(!isMuse(i))return
+  const t=thread(d,'c'+i,'card',i,phase)
+  event(t,phase==='ready'?'brand':'author',phase==='ready'?'Карточка передана. Можно добавить товар в публикацию.':phase==='pending'?'Запрашиваю карточку для рекомендации.':'Запрос карточки отозван.')
+ }
+ function publishNotice(d,id,text){
+  const items=id<base?posts[id][3]:d.logs[id-base]?.items
+  if(!items?.some(isMuse))return
+  const offer=d.threads[d.logs[id-base]?.offer]
+  if(offer&&offer.post===id&&id<d.logs.length+base&&text!=='Публикация вышла в ленте')event(offer,'author',text)
+  const e=d.edits[id]
+  if(offer&&offer.post===id)offer.phase=e?.deleted?'deleted':e?.hidden?'archive':'done'
+  const t=thread(d,'p'+id,'post',items.find(isMuse),e?.deleted?'deleted':e?.hidden?'archive':'published')
+  t.post=id;event(t,'author',text)
+ }
+ function library(d){
+  const group=view.group
+  const list=[...d.logs.map((_,i)=>base+i).reverse(),...feedOrder.filter(mine)].filter(id=>!d.edits[id]?.deleted&&(group==='archive')===hidden.has(id))
+  let html='<h2>Мои публикации</h2><div class="crFilters trFilters">'+[['published','В ленте'],['drafts','Черновики'],['archive','Архив']].map(([k,t])=>pill('group:'+k,t,k===group)).join('')+'</div>'
+  if(group==='drafts'){
+   const drafts=['photo','video'].filter(k=>d.drafts[k])
+   return html+(drafts.map(k=>{
+    const v=d.drafts[k]
+    return '<div class="trRow">'+(cache.has(v.file)?'<img class="photo" alt="" src="'+cache.get(v.file).cover+'">':scene(v.sample))+'<div><b>'+(k==='photo'?'Пост':'Видео')+'</b><p>'+esc(v.caption||'Без подписи')+'</p>'+dual('draft:'+k,'Продолжить','trText')+'</div></div>'
+   }).join('')||'<p>Здесь появятся ваши незавершённые посты и видео.</p>'+dual('create','Создать публикацию','cta'))
+  }
+  return html+(list.map(id=>{
+   const clip=isClip(id),text=posts[id][2],m=posts[id][3].some(isMuse),arch=hidden.has(id)
+   const open=view.edit===id,editing=view.confirm===id
+   return '<article class="trPost"><div class="trRow"><button class="trOpen" data-a="make:'+(arch?'manage':'view')+':'+id+'">'+scene(id)+'<span><small>'+(clip?'Видео':'Пост')+' · '+quantity(posts[id][3].length)+'</small><span class="trExcerpt">'+esc(text)+'</span></span></button>'+ico('make:manage:'+id,open?'up':'more','Действия с публикацией '+id)+'</div>'+
+    (open?'<div class="trTools">'+(arch?
+      dual('restore:'+id,'Вернуть в ленту')+(id>=base?dual('destroy:'+id,editing?'Подтвердить удаление':'Удалить','trDanger'):''):
+      '<label>Подпись<textarea id="trCaption" maxlength="300">'+esc(text)+'</textarea></label>'+dual('revise:'+id,'Сохранить','cta')+dual('archive:'+id,'В архив')+(m?dual('discuss:'+id,'Обсудить с MUSE','trText'):'')+dual('view:'+id,'Посмотреть','trText'))+'<small role="status">'+(editing?'Файл и подпись будут удалены с устройства.':'')+'</small></div>':'')+'</article>'
+  }).join('')||'<p>Здесь появятся публикации, которые вы уберёте из ленты.</p>')
+ }
+ function sampleForm(d){
+  const i=view.sample,f=d.forms[i]||{},hasSize=!!purchase.sizeOf(i)
+  return '<div class="trTitle">'+ico('make:toItems','back',view.sampleFrom==='mail'?'Назад к переписке':'Назад к товарам')+'<h2>Запрос образца</h2></div><div class="crProduct">'+product(i)+'</div>'+
+   '<form id="trForm"><h3>Размер</h3><div class="trSizes">'+(hasSize?purchase.sizes.map(s=>'<label><input type="radio" name="fit" value="'+s+'" '+(f.fit===s?'checked ':'')+(!stock(i,s)?'disabled':'')+'><span>'+s+'</span></label>').join(''):'Один размер')+'</div>'+
+   '<h3>Что планируете снять?</h3><div class="trSizes">'+[['photo','Пост'],['video','Видео']].map(([v,label])=>'<label><input type="radio" name="format" value="'+v+'" '+((f.format||kind)===v?'checked':'')+'><span>'+label+'</span></label>').join('')+'</div>'+
+   '<label>Пункт выдачи<select name="place">'+points.map((t,n)=>'<option value="'+n+'" '+(f.place===n?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+
+   '<label>Сообщение MUSE<textarea name="note" rows="2" maxlength="320" placeholder="Например, покажу посадку рубашки">'+esc(f.note||'')+'</textarea></label><small>Образец не отправляется. Запрос не обязывает публиковать материал.</small><p role="status"></p>'+dual('submitSample:'+i,'Отправить запрос','cta')+'</form>'
+ }
+ function formValue(form){
+  const v=new FormData(form)
+  return {fit:v.get('fit')||'',format:v.get('format'),place:Number(v.get('place')),note:String(v.get('note')||'').trim()}
+ }
+ function caption(t){return (t.type==='offer'?'Предложение':t.type==='post'?'Публикация':t.type==='sample'?'Образец':'Карточка')+' · '+goods[t.i][1]}
+ const keyFilter=r=>r==='brand'?'brandFilter':'filter'
+ function inbox(d,r='author'){
+  const filter=view[keyFilter(r)],all=Object.values(d.threads).filter(t=>isMuse(t.i)).sort((a,b)=>b.at-a.at)
+  const opened=all.find(t=>t.id===view[r])
+  if(opened)return threadBody(opened,r)
+  const rows=all.filter(t=>filter==='all'||(filter==='new'?t.unread===r:filter===t.type))
+  return '<h2>Входящие</h2><div class="crFilters trFilters bzFilters">'+[['all','Все'],['new','Новые'],['sample','Образцы'],['post','Посты'],['offer','Предложения']].map(([k,n])=>pill('filter:'+k,n,filter===k)).join('')+'</div>'+
+   (rows.map(t=>'<button class="trMail" data-a="make:thread:'+t.id+'">'+pic(t.i)+'<span><b>'+(t.unread===r?'<i></i>':'')+esc(caption(t))+'</b><small>'+(r==='brand'?'Анна':'MUSE')+' · '+phases[t.phase]+'</small><span>'+esc(t.lines.at(-1)[1])+'</span></span>'+icon('forward')+'</button>').join('')||'<p>Здесь пока нет сообщений.</p>'+dual('filter:all','Все сообщения')) 
+ }
+ function threadBody(t,r){
+  const b=r==='brand',k=t.id,s=t.phase,sample=t.type==='sample'
+  const button=(cmd,text,style='trSoft')=>dual(cmd+':'+k,text,style)
+  let controls=t.type==='offer'?offerActions(t,b,button):''
+  if(s==='pending'&&b)controls+=(sample?button('accept','Одобрить образец','cta'):dual('approve:'+t.i,'Передать карточку','cta'))+button('decline','Отказать с причиной','trDanger')
+  if(!b&&(s==='pending'||s==='approved'))controls+=button('cancelThread','Отозвать запрос','trDanger')
+  if(b&&s==='approved')controls+=button('ship','Отметить отправку','cta')
+  if(!b&&s==='sent')controls+=button('receive','Подтвердить получение','cta')
+  if(!b&&['received','ready'].includes(s))controls+=button('compose','Создать с товаром','cta')
+  if(!b&&sample&&['declined','cancelled'].includes(s)&&(!paused(data(),t.i)||liveSample(data(),t.i)))controls+=dual('sample:'+t.i+':order','Запросить снова')
+  if(!b&&t.type==='card'&&t.i===0){
+   const state=data(),live=liveSample(state,t.i)
+   controls+=live?dual('thread:'+live.id,'К заявке на образец'):paused(state,t.i)?'<small>Выдача образцов на паузе</small>':dual('sample:0:order','Запросить образец')
+  }
+  if(t.type==='post'&&s==='published')controls+=dual('view:'+t.post,'Открыть публикацию','cta')
+  return '<div class="trTitle">'+ico('make:threads','back','Ко всем сообщениям')+'<h2>'+(b?'Анна Миронова':'MUSE')+'</h2></div>'+
+   '<div class="trSubject">'+pic(t.i)+'<div><b>'+esc(caption(t))+'</b><small>'+phases[s]+'</small></div></div>'+
+   (t.type==='offer'?'<p class="bzTerms">'+(t.format==='video'?'Видео':'Пост')+' · '+price(+t.fee)+' · '+t.days+' дн.</p><small>С принятия · Без выплат</small>':'')+
+   (sample?'<p>'+esc(t.fit||'Один размер')+' · '+(t.format==='video'?'Видео':'Пост')+' · '+esc(points[t.place])+'</p>':'')+
+   '<div class="trHistory">'+t.lines.map(([actor,txt,time])=>'<div class="'+(actor===r?'own':'')+'"><small>'+(actor===r?'Вы':actor==='brand'?'MUSE':'Анна')+(time?' · '+new Date(time).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+'</small><p>'+esc(txt)+'</p></div>').join('')+'</div>'+
+   (s==='deleted'?'':'<div class="trReply"><textarea aria-label="Сообщение" id="trReply" maxlength="400" rows="1" placeholder="Написать сообщение">'+esc(t[r+'Draft']||'')+'</textarea>'+ico('make:send:'+k,'up','Отправить сообщение')+'</div>')+'<small role="status"></small><div class="trControls">'+controls+'</div>'
+ }
+ function brand(){return '<section id="wsReview" class="creator trInbox">'+inbox(data(),'brand')+'</section>'}
+ function bindTrio(){
+  bindBrand()
+  const currentData=data(),opened=currentData.threads[view[channel()]];if(main.querySelector('.trHistory')&&opened?.unread===channel()){opened.unread='';save(currentData)}
+  const form=main.querySelector('#trForm'),reply=main.querySelector('#trReply'),r=channel(),key=view[r]
+  if(form){
+   form.onsubmit=e=>e.preventDefault()
+   form.oninput=()=>{const d=data();d.forms[view.sample]=formValue(form);form.querySelector('[role=status]').textContent=save(d)?'':'Не удалось сохранить'}
+  }
+  if(reply)reply.oninput=()=>{
+   const d=data(),t=d.threads[key]
+   if(t){t[r+'Draft']=reply.value;if(!save(d))warn('Не удалось сохранить')}
+  }
+ }
+ function warn(text){
+  const s=main.querySelector('#trForm [role=status],.trReply + small,.trTools [role=status]')
+  if(s)s.textContent=text
+ }
+ function repaint(y=0){
+  go(route,true,y,0)
+  if(channel()==='brand')requestAnimationFrame(()=>main.querySelector('#wsReview')?.scrollIntoView({block:'start'}))
+ }
+ function showThread(d,id){
+  const r=channel(),t=d.threads[id]
+  if(!t)return
+  if(t.unread===r)t.unread=''
+  if(!save(d))return
+  view[r]=id
+  if(r==='author'){tab='mail';message=''}
+  repaint()
+ }
+ function brandBack(){if(page()!=='home'&&!(page()==='inbox'&&view.brand)){enter('home');return true}if(!view.brand)return false;view.brand='';repaint();return true}
+ function closeView(){
+  if(tab==='mail'&&view.author){view.author='';redraw(0);return true}
+  if(tab==='sample'){tab=view.sampleFrom==='mail'?'mail':'items';redraw(view.fromY,-1);return true}
+  if(tab==='mine'&&view.edit!==null){view.edit=view.confirm=null;redraw();return true}
+  return false
+ }
+ function handle(a,cmd,v,d){
+  const i=Number(v),r=channel(),b=r==='brand',t=d.threads[v]
+  if(business(cmd,v,d))return true
+  if(cmd==='filter'){view[keyFilter(r)]=v;view[r]='';repaint();return true}
+  if(cmd==='threads'){view[r]='';repaint();return true}
+  if(cmd==='thread'&&t){showThread(d,v);return true}
+  if(cmd==='view'&&visible(i)&&mine(i)){go((isClip(i)?'video:':'post:')+i);return true}
+  if(['send','decline','accept','ship','receive','cancelThread','compose'].includes(cmd)){
+   if(!t||view[r]!==v||t.phase==='deleted')return true
+   const note=main.querySelector('#trReply')?.value.trim()
+   if(cmd==='send'||cmd==='decline'){
+    if(!note){warn(cmd==='send'?'Напишите сообщение':'Укажите причину отказа в сообщении');main.querySelector('#trReply')?.focus();return true}
+    if(cmd==='decline'){
+     if(!b||t.phase!=='pending')return true
+     t.phase='declined'
+     if(t.type==='card')delete d.requests[t.i]
+    }
+    t[r+'Draft']='';event(t,r,(cmd==='decline'?'Отказ. ':'')+note)
+   }else if(!b&&cmd==='cancelThread'&&['pending','approved'].includes(t.phase)){
+    t.phase='cancelled';if(t.type==='card')delete d.requests[t.i]
+    event(t,r,'Запрос отозван.')
+   }else if(cmd==='compose'&&!b&&['ready','received'].includes(t.phase)){
+    kind=t.format||kind
+    const dr=draft(d)
+    if(!d.drafts[kind])dr.items=[t.i]
+    else if(!dr.items.includes(t.i))dr.items.push(t.i)
+    d.drafts[kind]=dr
+    if(save(d))change('create')
+    return true
+   }else if(t.type==='sample'){
+    if(cmd==='accept'&&b&&t.phase==='pending'){t.phase='approved';event(t,r,'Образец одобрен.')}
+    else if(cmd==='ship'&&b&&t.phase==='approved'){t.phase='sent';event(t,r,'Образец отправлен.')}
+    else if(cmd==='receive'&&!b&&t.phase==='sent'){
+     t.phase='received';event(t,r,'Образец получен.')
+     if(d.requests[t.i]==='pending'){d.requests[t.i]='ready';cardEvent(d,t.i,'ready')}
+    }else return true
+   }else return true
+   if(save(d)){repaint();requestAnimationFrame(()=>main.querySelector('.trHistory')?.lastElementChild?.scrollIntoView({block:'center'}))}
+   return true
+  }
+  if(b)return false
+  if(tabs.includes(cmd)){view.edit=view.confirm=null;if(cmd==='mail')view.author='';return false}
+  if(cmd==='sample'&&a.endsWith(':order')&&isMuse(i)){
+   const current=liveSample(d,i)
+   if(current)showThread(d,current.id)
+   else if(paused(d,i)){message='Образцы временно недоступны';redraw(0)}
+   else{view.sample=i;view.fromY=main.scrollTop;view.sampleFrom=tab;change('sample')}
+   return true
+  }
+  if(cmd==='toItems'){closeView();return true}
+  if(cmd==='submitSample'&&tab==='sample'&&i===view.sample&&isMuse(i)){
+   const f=formValue(main.querySelector('#trForm')),current=liveSample(d,i)
+   if(current){showThread(d,current.id);return true}
+   if(paused(d,i)){warn('Бренд приостановил выдачу образцов');return true}
+   if(purchase.sizeOf(i)&&(!purchase.sizes.includes(f.fit)||!stock(i,f.fit))){warn('Выберите доступный размер');main.querySelector('#trForm input:enabled').focus();return true}
+   const req=thread(d,'s'+d.next++,'sample',i,'pending')
+   Object.assign(req,f);event(req,r,f.note||'Запрашиваю образец для съёмки.')
+   delete d.forms[i];view.filter='all';showThread(d,req.id);return true
+  }
+  if(tab!=='mine')return false
+  if(cmd==='group'){view.group=v;view.edit=view.confirm=null;redraw(0);return true}
+  if(cmd==='draft'&&d.drafts[v]){kind=v;change('create');return true}
+  if(!mine(i)||d.edits[i]?.deleted)return false
+  if(cmd==='manage'){view.edit=view.edit===i?null:i;view.confirm=null;redraw();return true}
+  if(view.edit!==i)return false
+  const edit=d.edits[i]??={}
+  let notice,file
+  if(cmd==='discuss'){
+   if(!d.threads['p'+i])publishNotice(d,i,'Хочу обсудить публикацию.')
+   showThread(d,'p'+i);return true
+  }
+  if(cmd==='revise'){
+   const text=main.querySelector('#trCaption')?.value.trim()
+   if(!text){warn('Добавьте подпись');return true}
+   if(i<base)edit.caption=text
+   else d.logs[i-base].caption=text
+   notice='Подпись обновлена'
+  }else if(cmd==='archive'||cmd==='restore'){
+   edit.hidden=cmd==='archive';notice=edit.hidden?'Публикация в архиве':'Публикация возвращена в ленту'
+  }else if(cmd==='destroy'&&i>=base&&edit.hidden){
+   if(view.confirm!==i){view.confirm=i;redraw();return true}
+   edit.deleted=true;const log=d.logs[i-base];file=log.file;delete log.file;log.caption=''
+   notice='Публикация удалена'
+  }else return false
+  publishNotice(d,i,notice)
+  if(save(d)){if(file){assetMap.delete(i);discard(file)}load();view.edit=view.confirm=null;message=notice;redraw(0)}
+  return true
+ }
+ function requestCount(d){return ids.filter(i=>liveSample(d,i)||d.requests[i]==='pending').length}
+ window.addEventListener('storage',e=>{
+  if(e.key!==shoppingKey+'.author.v1'||!workspace.allowed('author'))return
+  load()
+  if(route==='studio:brand'||route==='studio:author'&&['mail','mine','items'].includes(tab)){
+   if(!main.querySelector('input:focus,textarea:focus,#trCaption'))go(route,true,main.scrollTop,0)
+  }
+ })
+
+ function stats(d){
+  const cash=report==='money',long=days===30
+  const rows=[[0,'Голубая рубашка',12840,642,8,420],[5,'За пионами',9210,508,5,275],[2,'Белая футболка',4760,168,2,175],[7,'Коралловый пион',3940,92,1,95]]
+  if(long)rows.push([9,'Рубашка на лето',16020,761,10,550])
+  const fmt=n=>n.toLocaleString('ru'),total=k=>rows.reduce((a,r)=>a+r[k],0)
+  const lastWeek=[2200,3570,2810,4760,6010,4200,7200]
+  const bars=long?[420,520,580,630,645,480,450,650,510,840,980,610,890,910,530,660,840,1070,920,570,660,835,820,...lastWeek]:lastWeek
+
+  const date=n=>new Date(Date.now()-n*86400000).toLocaleDateString('ru',{day:'numeric',month:'short'})
+  return '<h2>Статистика</h2><div class="crSeg">'+section('reach','Аналитика',!cash)+section('money','Доход',cash)+'</div>'+
+   '<div class="crLine"><div class="crFilters">'+section('7','7 дней',!long)+section('30','30 дней',long)+'</div><small>Пример данных</small></div>'+
+   (cash?'<div class="crBalance"><span>Начислено за период</span><b>'+price(total(5)-95)+'</b><div>Ожидает зачисления <strong>'+price(95)+'</strong></div></div><h3>Начисления</h3>':
+   '<div class="crGraph"><small>Просмотры</small><b>'+fmt(total(2))+'</b><div aria-hidden="true">'+bars.map(h=>'<i style="height:'+Math.round(100*h/Math.max(...bars))+'%"></i>').join('')+'</div><footer><span>'+date(days-1)+'</span><span>Сегодня</span></footer></div><div class="crNumbers"><div><b>'+fmt(total(3))+'</b>Переходы к товарам</div><div><b>'+total(4)+'</b>Покупки</div></div><h3>По публикациям</h3>')+
+   rows.map(([id,n,v,clicks,sold,sum])=>'<details class="crReport"><summary>'+ (cash?pic(id===5?0:posts[id][3][0]):scene(id))+'<span><b>'+n+'</b><small>'+(isClip(id)?'Видео':'Пост')+(cash?(id===7?' · Ожидается':' · Начислено'):' · '+sold+' '+plural(sold,'покупка','покупки','покупок'))+'</small></span><strong>'+(cash?price(sum):fmt(v))+'</strong>'+icon('down')+'</summary><p>'+ (cash?(id===7?'Ожидается подтверждение покупки. Сумма не входит в начисления.':id===0?'Комиссия от бренда — 600 ₽<br>Ваша доля в примере — 70% · 420 ₽':'Вознаграждение за период · '+price(sum)):'Просмотры — '+fmt(v)+'<br>Переходы к товарам — '+fmt(clicks)+'<br>Покупки — '+sold)+'</p></details>').join('')+
+   '<p class="crTip">Новые публикации и заказы в расчёт не входят.</p>'
+ }
+ function render(title){
+  return '<div class="wsHome creator"><div class="wsTop"><h1>'+title+'</h1>'+btn('workBuy','К покупкам','wsReturn')+'</div><div class="crLabel">Блогер</div>'+
+   (message?'<div class="crMessage" role="status">'+esc(message)+(message.startsWith('Опубликовано')?btn('make:show','В ленту','crLink'):'')+'</div>':'')+
+   ({mine:library,mail:inbox,sample:sampleForm,create,items:catalog,stats}[tab])(data())+'</div>'
+ }
+ function bind(){
+  authorDesk.bindTrio();nav.dataset.studio='author'
+  nav.setAttribute('aria-label','Разделы блогера')
+  nav.innerHTML=tabs.map((id,j)=>'<button data-a="make:'+id+'" '+((tab==='sample'?'items':tab)===id?'class="sel" aria-current="page"':'')+'>'+[icon('content'),icon('bag'),icon('plus'),icon('inbox'),iconBar][j]+'<span>'+['Контент','Товары','Создать','Входящие','Отчёты'][j]+'</span>'+(id==='mail'&&unread(data(),'author')?'<i class="trDot" aria-label="Есть новые сообщения"></i>':'')+'</button>').join('')
+  const field=main.querySelector('.creator .crEntry textarea')
+  if(field){
+   field.oninput=()=>{
+    const d=data(),t=draft(d)
+    d.drafts[kind]={...t,caption:field.value}
+    main.querySelector('.crCount').textContent=field.value.length+' / 300'
+    status(save(d)?'Черновик сохранён на устройстве':'Не удалось сохранить черновик')
+   }
+   main.querySelector('input[type=file]').onchange=async e=>{
+    const file=e.target.files[0]
+    if(!file||busy)return
+    const owner=shoppingKey
+    e.target.value=''
+    const type=kind
+    busy=true
+    main.querySelector('[data-a="make:publish"]').disabled=true
+    status('Проверяем файл…')
+    try{
+     const blob=await validate(file,type)
+     const k=crypto.randomUUID()
+     await fileEntry(k,{file:await file.arrayBuffer(),type:file.type,cover:blob?await blob.arrayBuffer():null})
+     await hydrate(k)
+     if(owner!==shoppingKey||!workspace.allowed('author')){discard(k);return}
+     const d=data(),previous=d.drafts[type]?.file
+     d.drafts[type]={...(d.drafts[type]||{sample:samples[type][0],items:[0],caption:''}),file:k}
+     if(!save(d))throw Error()
+     if(previous)discard(previous)
+     busy=false
+     if(route==='studio:author'&&tab==='create')redraw()
+    }catch(e){
+     busy=false
+     if(route==='studio:author'&&tab==='create'){
+      main.querySelector('[data-a="make:publish"]').disabled=!draft(data()).items.length
+      status(e.message.startsWith('Выберите')?e.message:'Не удалось открыть файл. Попробуйте другой.')
+     }
+    }
+   }
+  }
+  const search=main.querySelector('.crFind input')
+  if(search)search.oninput=()=>{q=search.value;main.querySelector('.crList').innerHTML=results();rememberShoppingPage()}
+ }
+ function clear(){
+  if(!workspace.allowed('author'))return
+  try{indexedDB.deleteDatabase('loreco.creator.files')}catch{}
+ }
+ function discard(k){
+  if(!k||data().logs.some(l=>l.file===k))return
+  const media=cache.get(k)
+  if(media){URL.revokeObjectURL(media.src);URL.revokeObjectURL(media.cover);cache.delete(k)}
+  fileEntry(k,null).catch(()=>{})
+ }
+ async function validate(file,type){
+  const movie=type==='video'
+  if(file.size>40*1024*1024||!(movie?/^video\/(mp4|webm|quicktime)$/:/^image\/(png|jpeg|webp)$/).test(file.type))throw Error('Выберите '+(movie?'видео MP4, MOV или WebM':'фото JPG, PNG или WebP')+' до 40 МБ.')
+  const url=URL.createObjectURL(file)
+  try{
+   if(!movie){const im=new Image();im.src=url;await im.decode();return null}
+   const v=document.createElement('video')
+   v.muted=true;v.playsInline=true
+   await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(reject,10000)
+    v.onloadeddata=()=>{clearTimeout(timeout);resolve()}
+    v.onerror=()=>{clearTimeout(timeout);reject()}
+    v.src=url;v.load()
+   })
+   const canvas=document.createElement('canvas')
+   canvas.width=400;canvas.height=Math.min(1100,400*v.videoHeight/v.videoWidth)
+   canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height)
+   return await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85))
+  }finally{URL.revokeObjectURL(url)}
+ }
+ function redraw(y=main.scrollTop,dir=0){
+  go('studio:author',true,y,dir)
+ }
+ function change(to){
+  message='';tab=to;redraw(0,1)
+ }
+ function action(a){
+  const [,cmd,value]=a.split(':'),i=Number(value),d=data(),t=draft(d)
+  if(handle(a,cmd,value,d))return
+  if(cmd==='approve'&&route==='studio:brand'&&goods[i]?.[0]===0&&d.requests[i]==='pending'){
+   d.requests[i]='ready';cardEvent(d,i,'ready')
+   if(save(d))go(route,true,main.scrollTop,0)
+   return
+  }
+  if(route!=='studio:author')return
+  message=''
+  if(tabs.includes(cmd))return change(cmd)
+  if(cmd==='show'){message='';go('feed',true);return}
+  if(cmd==='photo'||cmd==='video'){kind=cmd;return redraw(0)}
+  if(cmd==='money'||cmd==='reach'){report=cmd;return redraw(0)}
+  if(cmd==='7'||cmd==='30'){days=+cmd;return redraw(0)}
+  if(['ready','all','pending','reset','attach'].includes(cmd)){
+   q='';scope=cmd==='reset'?'all':cmd==='attach'?'ready':cmd
+   return change('items')
+  }
+  if(cmd==='request'||cmd==='withdraw'){
+   if(!goods[i]||approved(d,i)||cmd==='request'&&!isMuse(i))return
+   if(cmd==='request')d.requests[i]='pending'
+   else delete d.requests[i]
+   cardEvent(d,i,cmd==='request'?'pending':'cancelled')
+   if(save(d)){
+    const el=main.querySelector('.crList')
+    el.innerHTML=results()
+    el.querySelector('[data-a="make:'+(cmd==='request'?'withdraw':'request')+':'+i+'"]')?.focus({preventScroll:true})
+    const control=main.querySelector('[data-a="make:pending"]')
+    const count=requestCount(d)
+    control.textContent='Запросы'+(count?' · '+count:'')
+    main.querySelector('.crTip').textContent=cmd==='request'?'Запрос на карточку сохранён. Отменить можно в «Запросах».':'Запрос отозван.'
+   }
+   return
+  }
+  if(cmd==='publish'){
+   if(busy||!t.items.length||t.items.some(j=>!approved(d,j)))return
+   if(t.file&&!cache.has(t.file))return status('Выберите файл заново')
+   if(!t.caption.trim()){main.querySelector('textarea').focus();return status('Добавьте подпись к публикации')}
+   const offer=d.threads[t.offer]
+   if(offer){
+    if(offer.phase!=='accepted'||!t.items.includes(offer.i))return status('Верните товар из предложения в публикацию')
+    offer.post=base+d.logs.length;offer.phase='done';event(offer,'author','Материал опубликован.')
+   }
+   d.logs.push({...t,kind,caption:t.caption.trim()})
+   publishNotice(d,base+d.logs.length-1,'Публикация вышла в ленте')
+   delete d.drafts[kind]
+   if(d.savedPersonal?.[kind]){d.drafts[kind]=d.savedPersonal[kind];delete d.savedPersonal[kind]}
+   if(!save(d))return
+   load();message='Видно только вам';redraw(0);return
+  }
+  if(cmd==='sample'&&!busy&&samples[kind].includes(i)){
+   const previous=t.file
+   if(!t.offer&&!previous&&t.items.join(',')===posts[t.sample][3].filter(j=>approved(d,j)).join(','))t.items=posts[i][3].filter(j=>approved(d,j))
+   delete t.file;t.sample=i
+   d.drafts[kind]=t
+   if(save(d)){discard(previous);redraw()}
+   return
+  }
+  if(!goods[i])return
+  if(cmd==='link'&&approved(d,i)&&!t.items.includes(i))t.items.push(i)
+  else if((cmd==='remove'||cmd==='unlink')&&(!t.offer||d.threads[t.offer]?.i!==i))t.items=t.items.filter(j=>j!==i)
+  else return
+  d.drafts[kind]=t
+  if(save(d)){
+   if(cmd==='link')return change('create')
+   redraw()
+  }
+ }
+ return {brandPage,brandNav,bindTrio,brandBack,state,restore,load,clear,ready:()=>pending,render,action,bind,brand,local:id=>id>=base,asset:id=>assetMap.get(id),visible,list:original=>[...archived,...original.filter(visible)],back:()=>{if(closeView())return true;if(tab==='create')return false;change('create');return true}}
+})()
+
+;
+// В тематических группах храним идентификаторы товаров, а не индексы постов.
+const categories=[
+ ['clothes','Одежда',0,[0,2,4,5,6,7,8,9,13,14,17,20,21,23,24,27,29]],
+ ['home','Для дома',26,[10,11,18,26]],
+ ['beauty','Косметика и уход',19,[12,19,25]],
+ ['bags','Сумки',1,[1,15,22]],
+ ['jewelry','Украшения',28,[3,16,28]]
+]
+const tasteSteps=[
+ ['Что вам интересно?','Выберите категории для рекомендаций. Покажем их первыми в ленте и каталоге.',categories.map(([id,title])=>[id,title])],
+ ['Что хочется находить?','Будем чаще показывать вещи, макияж и интерьеры в выбранном стиле.',[
+  ['minimal','Минимализм','Чистые линии, спокойные тона',['e7e5df','a7a39e','252527']],
+  ['romance','Романтика','Пастель, цветы, мягкие формы',['f5dcd9','d8b6cc','be9cc0']],
+  ['nature','Природный стиль','Лён, дерево, тёплые оттенки',['e8d8b9','b28d66','757c54']],
+  ['bright','Яркие акценты','Контрасты, насыщенные цвета',['fa9d32','da3958','4657bd']]]],
+ ['Что важно при выборе?','Так мы поймём, какие товары предлагать вам в первую очередь.',[
+  ['price','Цена','Выгодные предложения','filter'],['reviews','Отзывы покупателей','Вещи с высокими оценками','star'],
+  ['authors','Советы блогеров','Находки нескольких авторов','people'],['new','Новые поступления','Последние коллекции брендов','plus']]]
+]
+const preferencesKey='loreco.demo.interests.v2'
+let preferences=null,tasteStep=0,showSurvey=new URLSearchParams(location.search).has('survey')
+function validAnswers(value){
+ return tasteSteps.map(([, ,options],i)=>options.map(([id])=>id).filter(id=>Array.isArray(value?.[i])&&value[i].includes(id)))
+}
+try{
+ const legacy='loreco.demo.interests.v1'
+ if(location.search.includes('reset=')){
+  localStorage.removeItem(legacy);localStorage.removeItem(preferencesKey)
+ }
+ const read=JSON.parse(localStorage.getItem(preferencesKey))
+ if(Array.isArray(read))preferences=validAnswers(read)
+ else{
+  const old=JSON.parse(localStorage.getItem(legacy))
+  if(Array.isArray(old))preferences=validAnswers([old])
+ }
+}catch{}
+let tasteDraft=validAnswers(preferences).map(a=>new Set(a))
+let feedPreview=null
+function interestPage(){
+ if(tasteStep===3){
+  feedPreview=recommendations.rank(validAnswers(tasteDraft.map(s=>[...s])))
+  return '<div class="welcome ready">'+ico('back','back','Назад','readyBack')+
+   '<div class="readyMessage" role="status"><span aria-hidden="true">'+icon('check')+'</span><h1>Ваша лента готова</h1></div>'+
+   '<footer>'+btn('finishInterests','Перейти к ленте','cta')+'</footer></div>'
+ }
+ const [title,hint,options]=tasteSteps[tasteStep],chosen=tasteDraft[tasteStep]
+ const visual={clothes:0,beauty:1,home:2,bags:3,jewelry:4,minimal:5,romance:6,nature:7,bright:8}
+ const ordered=tasteStep?options:[0,2,1,3,4].map(i=>options[i])
+ const rows=ordered.map(([id,label,desc,art])=>{
+  const asset=visual[id]
+  const image='<span class="art" aria-hidden="true" style="--x:'+(asset%3*50)+'%;--y:'+(Math.floor(asset/3)*50)+'%"></span>'
+  return '<button data-a="topic:'+id+'" aria-pressed="'+chosen.has(id)+'" class="choice '+id+'">'+
+   (tasteStep===2?icon(art):image)+
+   '<span class="choiceLabel"><b>'+label+'</b>'+(desc?'<small>'+desc+'</small>':'')+'</span><span class="tick">'+icon('check')+'</span></button>'
+ }).join('')
+ return '<div class="welcome step'+tasteStep+'"><div class="welcomeHead">'+
+  (tasteStep||stack.length?ico('back','back','Назад'):'')+'<span>'+(tasteStep+1)+' из 3</span>'+btn('skipInterests','Пропустить')+'</div>'+
+  '<div class="tasteProgress" aria-hidden="true">'+tasteSteps.map((_,i)=>'<i class="'+(i<=tasteStep?'filled':'')+'"></i>').join('')+'</div>'+
+  '<h1>'+title+'</h1><p>'+hint+'</p><small>Можно выбрать несколько вариантов</small>'+
+  '<div class="tasteCards">'+rows+'</div><footer><button data-a="finishInterests" class="cta" '+(chosen.size?'':'disabled')+'>'+(tasteStep===2?'Показать мою ленту':'Далее')+'</button>'+
+  (preferences?.some(step=>step.length)&&!tasteStep?btn('resetInterests','Сбросить интересы'):'')+'</footer></div>'
+}
+function moveTaste(delta){
+ tasteStep+=delta
+ go('interests',true,0,delta)
+}
+function preferenceAction(a,b){
+ const [key,id]=a.split(':')
+ if(key==='interests'){
+  tasteDraft=validAnswers(preferences).map(a=>new Set(a))
+  tasteStep=0;go('interests');return true
+ }
+ if(route!=='interests')return false
+ const chosen=tasteDraft[tasteStep]
+ if(key==='topic'){
+  if(chosen.has(id))chosen.delete(id);else chosen.add(id)
+  b.setAttribute('aria-pressed',chosen.has(id))
+  main.querySelector('.cta').disabled=!chosen.size
+  return true
+ }
+ if(!['finishInterests','skipInterests','resetInterests'].includes(key))return false
+ if(key==='finishInterests'){
+  if(tasteStep<3&&!chosen.size)return true
+  if(tasteStep<3){moveTaste(1);return true}
+ }
+ if(key==='finishInterests')preferences=validAnswers(tasteDraft.map(s=>[...s]))
+ else if(key==='resetInterests'||!preferences)preferences=validAnswers([])
+ try{localStorage.setItem(preferencesKey,JSON.stringify(preferences))}catch{}
+ recommendations.refresh(tasteStep===3?feedPreview:null)
+ tasteStep=0;stack=[];go('feed',true)
+ return true
+}
+
+// Ручные метки публикаций, включая вторичные стили. Номера соответствуют posts в data.js.
+const looks={
+ minimal:[0,2,3,4,6,9,10,11,13,16,17,18,21,24,25],
+ romance:[1,5,7,8,12,17,19,20,22],
+ nature:[2,6,8,10,12,13,14,20,23,24,25],
+ bright:[5,7,15,19,22]
+}
+// Новизна товара и время публикации — разные сигналы. У новых позиций демокаталога 14–29 нет даты.
+const newDemoGoods=new Set(goods.map((_,i)=>i).filter(i=>i>=14))
+function prioritize(list,goodsFor,answers=preferences){
+ if(!answers?.some(a=>a.length))return list
+ const [topics,styles,criteria]=answers
+ const stream=list===feedOrder
+ const represented=goods.map((_,i)=>posts.flatMap((p,j)=>p[3].includes(i)?[j]:[]))
+ const categoryOf=goods.map((_,i)=>categories.find(c=>c[3].includes(i)))
+ const scores=goods.map((item,i)=>{
+  const similar=categoryOf[i][3].filter(n=>shortNames[n]===shortNames[i])
+  const prices=(similar.length>1?similar:categoryOf[i][3]).map(n=>goods[n][2])
+  const low=Math.min(...prices),high=Math.max(...prices)
+  const signals={
+   price:high===low?0:(high-item[2])/(high-low),
+   reviews:i===0?4.5/5:0, // Единственная карточка с отзывами в текущей версии
+   authors:Math.max(0,Math.min(1,(new Set(represented[i].map(j=>posts[j][0])).size-1)/2)),
+   new:Number(newDemoGoods.has(i))
+  }
+  return criteria.reduce((sum,k)=>sum+signals[k],0)
+ })
+ function score(id,cat){
+  const items=goodsFor(id).filter(i=>!cat||categoryOf[i]===cat)
+  if(!items.length)return -1
+  // Кофейный ролик с футболкой в кадре не должен открывать ленту одежды.
+  const secondary=stream&&cat&&categoryOf[posts[id][3][0]]!==cat
+  const match=styles.filter(k=>stream?looks[k].includes(id):items.some(i=>represented[i].some(j=>looks[k].includes(j)))).length
+  return (match?4+match*.2:0)+Math.max(...items.map(i=>scores[i]))+ (secondary?0:1.2)
+ }
+ const result=[],remaining=new Set(list)
+ const ranks=new Map()
+ // Первый круг даёт каждой выбранной теме место даже при неравном числе публикаций.
+ function take(cat){
+  if(!ranks.has(cat))ranks.set(cat,new Map(list.map(n=>[n,score(n,cat)])))
+  let best=-Infinity,pick
+  for(const id of remaining){
+   let value=ranks.get(cat).get(id)
+   if(value<0)continue
+   const last=result.at(-1)
+   if(last!==undefined){
+    if(stream&&posts[id][0]===posts[last][0])value-=.35
+    if(goods[goodsFor(last)[0]][0]===goods[goodsFor(id)[0]][0])value-=.18
+    if(stream&&posts[id][3].some(i=>posts[last][3].includes(i)))value-=.4
+   }
+   if(value>best){best=value;pick=id}
+  }
+  if(pick===undefined)return false
+  remaining.delete(pick);result.push(pick);return true
+ }
+ const selected=categories.filter(c=>topics.includes(c[0]))
+ while(remaining.size){
+  let added=false
+  for(const cat of selected)if(take(cat))added=true
+  if(!added)break
+ }
+ while(remaining.size&&take(null)){}
+ return result
+}
+
+// Локальный демопрофиль одной вкладки. Ввод паролей и сетевой вход отключены.
+let signedIn=false,pending=null
+const socialKey='loreco.social.tab.v1'
+const drafts=new Map()
+const intent={quickHeart:'Сохранить товар',clipFollow:'Подписаться',workOpen:'Войти',workApply:'Подключить профиль',watch:'Уведомления о товаре',orders:'Мои заказы',noteLike:'Оценить комментарий',favorite:'Сохранить товар',like:'Поставить лайк',save:'Сохранить публикацию',follow:'Подписаться',checkout:'Оформить заказ',comment:'Добавить комментарий',accountLogin:'Войти в профиль'}
+// Старые отметки сохраняются только для совместимости.
+let previousReposts=[]
+function storeSocial(){
+ try{
+  (signedIn?localStorage:sessionStorage).setItem(signedIn?shoppingKey+'.social':socialKey,JSON.stringify({libraryVersion:1,signedIn,myName,myPhoto,comments,replyTo,commentLikes:[...commentLikes],replyTarget:[...replyTarget],drafts:[...drafts],
+   likes:[...likes],reposts:previousReposts,saved:[...saved],following:[...following],bookmarks:[...bookmarks]}))
+  return true
+ }catch{return false}
+}
+function restoreSocial(){
+ try{
+  const url=new URL(location.href)
+  if(url.searchParams.has('reset')){
+   sessionStorage.removeItem(socialKey)
+   url.searchParams.delete('reset')
+   history.replaceState(null,'',url)
+   return
+  }
+  const data=JSON.parse(signedIn?localStorage.getItem(shoppingKey+'.social'):sessionStorage.getItem(socialKey))
+  previousReposts=Array.isArray(data?.reposts)?data.reposts:[]
+  if(!data){if(signedIn){restoreFolders();storeSocial()}return}
+  if(!signedIn&&data.signedIn)return
+  myPhoto=validPhoto(data.myPhoto)?data.myPhoto:''
+  myName=data.myName||''
+  comments=data.comments||{}
+  Object.assign(replyTo,data.replyTo||{})
+  for(const code of data.commentLikes||[])commentLikes.add(code)
+  for(const [id,value] of data.replyTarget||[])replyTarget.set(id,value)
+  for(const [id,value] of data.drafts||[])drafts.set(id,value)
+  for(const [key,set] of Object.entries({likes,saved,following,bookmarks}))for(const v of data[key]||[])set.add(v)
+  if(signedIn&&!data.libraryVersion){restoreFolders();storeSocial()}
+ }catch{}
+}
+function beginAccess(action){
+ pending={action,route,y:main.scrollTop}
+ askLogin()
+}
+function askLogin(){
+ const kind=pending.action.split(':')[0]
+ const reason={quickHeart:'Товар появится в сохранённых.',clipFollow:'После входа автор появится в ваших подписках.',workOpen:'Выберите Яндекс ID для входа в кабинеты Анны и MUSE. Другие способы входа открывают обычный профиль.',workApply:'После входа продолжим подключение '+(pending.action.endsWith(':brand')?'бренда':'блогера')+'. Покупки останутся в вашем аккаунте.',watch:'Войдите, чтобы отслеживать цену и наличие товара.',orders:'Войдите, чтобы видеть покупки и возвраты своего профиля.',
+  noteLike:'После входа вернём вас к комментарию и поставим лайк.',
+  like:'После входа лайк появится здесь и в разделе «Нравится».',
+  save:'После входа публикация появится в сохранённых.',
+  favorite:'Товар появится в сохранённых.',
+  follow:kind==='follow'?'После входа вы подпишетесь на '+profileData(profileKey()).name+'.':'',
+  comment:'Черновик сохранён. После входа проверьте текст и подтвердите публикацию.',
+  checkout:'Ваша корзина сохранится. После входа откроется оформление.',
+  accountLogin:'Войдите, чтобы сохранять публикации и подписываться на авторов.'
+ }
+ panel(kind==='workApply'?(pending.action.endsWith(':brand')?'Подключить бренд':'Стать блогером'):intent[kind],'<div class="login"><p>'+esc(reason[kind])+'</p>'+btn('mail','Продолжить с почтой','cta')+'<div class="choiceDivider">или через</div><div class="providers">'+['Яндекс ID','Т‑ID','Сбер ID'].map((title,i)=>btn('provider:'+i,'<i aria-hidden="true">'+['Я','Т',icon('check')][i]+'</i>'+title)).join('')+'</div><small>Вход на этом устройстве без подключения к внешним сервисам.</small>'+btn('close',kind==='comment'?'Вернуться к черновику':kind==='favorite'?'Продолжить без сохранения':'Отмена')+'</div>')
+}
+function dismissPanel(){
+ const task=pending
+ pending=null
+ if(task?.route===route&&task.action.startsWith('quickHeart:')){
+   const [,id,added]=task.action.split(':')
+   return sheetProduct(+id,!!+added)
+  }
+  if(task?.route===route&&/^(comment|noteLike):/.test(task.action)){
+  thread(+task.action.split(':')[1],task.action.startsWith('comment:'))
+  return
+ }
+ slideOut()
+}
+function accessAction(a){
+ const [k,n]=a.split(':')
+ if(k==='provider'||k==='loginBack'||k==='mail'||k==='existing'){
+  if(signedIn||!pending||pending.route!==route||!dlg.open)return true
+  if(k==='loginBack')askLogin()
+  else if(k!=='provider')mailPage(k==='existing')
+  else if(['0','1','2'].includes(n))completeLogin(n)
+  return true
+ }
+ if(!signedIn&&Object.hasOwn(intent,k)){beginAccess(a);return true}
+ return false
+}
+
+;
+// Покупатель. Не меняем старый стенд v2 и не отправляем данные наружу.
+const chosen=new Set(),bookmarks=new Set(),angles=new Map()
+const points=['Москва, ул. Лесная, 7','Москва, ул. Лесная, 15','Москва, ул. Чаянова, 8']
+let point=0,candidate=0,origin=null,source=null,customer='',phone='+7 ••• •••-00-00'
+const lineSources=new Map()
+const pair=(a,b,c='')=>'<div class="pair '+c+'"><span>'+a+'</span><span>'+b+'</span></div>'
+const topBar=(title='',more='')=>'<header class="buyTop">'+ico('back','back','Назад')+'<b>'+title+'</b>'+more+'</header>'
+const foot=body=>'<footer>'+body+'</footer>'
+const color=i=>spec[i][0]
+const variant=l=>[color(l.id),l.size,l.quantity+' шт.'].filter(Boolean).join(' · ')
+const optionNow=i=>purchase.lines().find(l=>l.id===i&&l.size===purchase.sizeOf(i))
+const ready=i=>!purchase.sizeOf(i)||chosen.has(i)
+function dimensions(i,s){
+ const j=purchase.sizes.indexOf(s)-2
+ return [2,7,13,21,23,29].includes(i)?[['Талия',74+j*4],['Бёдра',98+j*4]]:[['По спинке',(i===0?74:68)+j*2],['Ширина',(i===0?56:52)+j*2]]
+}
+const measure=(i,s)=>dimensions(i,s).map(([name,value])=>name+' '+value+' см').join(' · ')
+function countBadge(count){
+ return count?'<i class="countBadge" aria-hidden="true">'+(count>99?'99+':count)+'</i>':''
+}
+function syncCartBadge(){
+ for(const button of dev.querySelectorAll('nav [data-a="cart"],.basketIcon')){
+  button.dataset.total=String(purchase.count())
+  button.querySelector('.countBadge')?.remove()
+  button.insertAdjacentHTML('beforeend',countBadge(purchase.count()))
+  button.setAttribute('aria-label',copy.cart+', '+quantity(purchase.count()))
+ }
+}
+function itemPhotos(i){
+ const link=feedOrder.find(j=>!isClip(j)&&posts[j][3].includes(i))
+ return [pic(i),...(i===0?[img('folded.jpg')]:i===1?[img('inside.jpg')]:[]),scene(link)]
+}
+function sizesFor(i,quick=false){
+ if(!purchase.sizeOf(i))return ''
+ return '<div class="choices">'+purchase.sizes.map(s=>{
+ const active=chosen.has(i)&&purchase.sizeOf(i)===s
+ return '<button class="'+(active?'sel':'')+'" aria-pressed="'+active+'" data-a="'+(quick?'pick:'+i+':':'size:')+s+'" '+(!stock(i,s)?'disabled aria-label="'+s+' нет в наличии"':'')+'>'+s+'</button>'
+ }).join('')+'</div>'
+}
+function addButton(i,quick=false){
+ if(!stock(i,purchase.sizeOf(i))&&(ready(i)||!purchase.sizes.some(s=>stock(i,s))))return '<button class="cta" disabled>Нет в наличии</button>'
+ const present=ready(i)&&optionNow(i)
+ return '<button class="cta" data-a="'+(present?'cart':'add:'+i)+'" '+(!ready(i)&&quick?'disabled':'')+'>'+(!ready(i)?(quick?'Выберите размер':'Выбрать размер'):present?'Перейти в корзину':copy.add+' · '+price(goods[i][2]))+'</button>'
+}
+const productTabs=new Map()
+function productMark(i){
+ const on=bookmarks.has(i)
+ return ico('favorite:'+i,on?'save-on':'save',on?'Убрать товар из сохранённого':'Сохранить товар',on?'active':'').replace('<button','<button aria-pressed="'+on+'"')
+}
+function productPage(i){
+ const [b,name,unit]=goods[i],photos=itemPhotos(i),index=angles.get(i)||0
+ const review=bloggerReviews(i)[0]
+ if(!review)return topBar('О товаре')+'<p>Товар пока недоступен</p>'
+ const {author}=review
+ const label=btn('brand:'+b,'<span aria-hidden="true" class="ava brandMini">'+brands[b]+'</span>'+brands[b],'maker')
+ return topBar('О товаре',productMark(i)+btn('cart',icon('cart')+countBadge(purchase.count()),'basketIcon','Корзина, '+quantity(purchase.count())))+
+ '<div class="buyBody productBody"><div class="gallery">'+btn('large:'+i,photos[index],'heroPic','Увеличить фото')+(index?ico('angle:-1','back','Предыдущее фото'):'')+(index<photos.length-1?ico('angle:1','forward','Следующее фото'):'')+'</div>'+
+ '<div class="photoDots" role="group" aria-label="Фото товара">'+photos.map((_,n)=>'<button data-a="angle:'+(n-index)+'" aria-label="Фото '+(n+1)+' из '+photos.length+'" aria-current="'+(n===index)+'"></button>').join('')+'</div>'+
+ pair(label,color(i),'brandLine')+'<h1>'+name+'</h1>'+pair('<b>'+price(unit)+'</b>',btn('bloggers:'+i,img(faces[author],'ava')+'Отзывы блогеров','creatorReviews'),'unit')+
+ (purchase.sizeOf(i)?pair('<b>Размер</b>',btn('measures:'+i,'Размерная сетка'))+sizesFor(i)+'<small class="measure">'+(ready(i)?measure(i,purchase.sizeOf(i)):'Выберите размер, чтобы увидеть мерки')+'</small>':'')+
+ '<div class="itemSections">'+itemSections(i)+'</div>'+foot(addButton(i))+'</div>'
+}
+function similarGoods(i){
+ const group=categories.find(c=>c[3].includes(i))[3].filter(j=>j!==i)
+ const alike=group.filter(j=>shortNames[i]===shortNames[j])
+ return grid(alike.length?alike:group)
+}
+function itemSections(i){
+ const names=['Описание','Характеристики','Отзывы покупателей','Похожие товары','Размерная сетка','Доставка и возврат']
+ const order=purchase.sizeOf(i)?[1,0,4,3]:[1,0,3]
+ if(reviewsFor(i).length>=buyerThreshold)order.push(2)
+ order.push(5)
+ const t=order.includes(productTabs.get(i))?productTabs.get(i):1
+ productTabs.set(i,t)
+ const links=feedOrder.filter(j=>posts[j][3].includes(i)&&authorDesk.visible(j))
+ const tabs=order.map(j=>'<button data-a="details:'+i+':'+j+'" aria-pressed="'+(t===j)+'" aria-controls="itemContent">'+names[j]+'</button>').join('')
+ const body=[
+ ()=>(i!==0?'<p>'+spec[i][2]+'. '+spec[i][3]+'.</p>':'')+(i===0?'<h2>Как сидит</h2><p>Свободный крой и спущенное плечо. Спинка длиннее переда, а закруглённый низ удобно носить навыпуск.</p><div class="parts"><img src="a/folded.jpg" alt="Воротник рубашки"><div><b>Детали</b><p>Отложной воротник, нагрудный карман и манжеты на пуговицах.</p></div></div><button class="annaNote" data-a="author:0"><img class="ava" src="a/purchase-post-v1.jpg" alt=""><span><b>Анна о рубашке</b><small>Взяла M, чтобы носить поверх майки.</small></span></button>':'')+(links.length?'<h2>У блогеров</h2>'+links.map(postLink).join(''):''),
+ ()=>pair('Материал',spec[i][1])+pair('Особенности',spec[i][2])+pair('Бренд',brands[goods[i][0]])+(color(i)?pair('Цвет',color(i)):'')+(i===0?pair('Состав','100% хлопок')+pair('Крой','Свободный')+pair('Рукав','Длинный')+pair('Застёжка','Пуговицы'):''),
+ ()=>productReviews(i),
+ ()=>similarGoods(i),
+ ()=>sizeChart(i),
+ ()=>'<p>Доставка в пункт выдачи бесплатна. Дата и адрес появятся при оформлении.</p><p>После отметки о получении откройте «Мои заказы» и выберите «Оформить возврат» у нужной вещи.</p>'
+ ][t]()
+ return '<div class="itemTabs" role="group" aria-label="О товаре">'+tabs+'</div><section class="specs" id="itemContent" aria-label="'+names[t]+'">'+body+'</section><div class="itemTools">'+btn('questions:'+i+':'+t,feedback()['q:'+i]?'Мой вопрос · Черновик':'Вопросы о товаре')+btn('watch:'+i,'Уведомления о товаре')+'</div>'
+}
+function positionTabs(tabs,smooth=false){
+ const active=tabs.querySelector('[aria-pressed=true]')
+ const edges=()=>{
+  tabs.classList.toggle('moreLeft',tabs.scrollLeft>2)
+  tabs.classList.toggle('moreRight',tabs.scrollLeft+tabs.clientWidth<tabs.scrollWidth-2)
+ }
+ tabs.onscroll=edges
+ requestAnimationFrame(edges)
+ tabs.scrollTo({left:active.offsetLeft-(tabs.clientWidth-active.offsetWidth)/2,behavior:smooth&&!reduced.matches?'smooth':'instant'})
+}
+function bindSections(i){
+ const el=main.querySelector('.itemSections')
+ positionTabs(el.querySelector('.itemTabs'))
+ let drag,block=false
+ el.onpointerdown=e=>{
+  block=false
+  if(!e.isPrimary||e.button!==0)return
+  const tabs=e.target.closest('.itemTabs')
+  if(tabs&&e.pointerType!=='mouse')return
+  if(!tabs&&!e.target.closest('.specs'))return
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,tabs,left:tabs?.scrollLeft}
+ }
+ el.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const x=e.clientX-drag.x,y=e.clientY-drag.y
+  if(!block&&Math.abs(y)>8&&Math.abs(y)>Math.abs(x)){drag=null;return}
+  if(!block&&Math.abs(x)>9&&Math.abs(x)>Math.abs(y)*1.4){
+   block=true;el.setPointerCapture(e.pointerId)
+  }
+  if(block&&drag.tabs)drag.tabs.scrollLeft=drag.left-x
+ }
+ el.onpointercancel=()=>{drag=null;block=false}
+ el.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const {x,tabs}=drag;drag=null
+  const dx=e.clientX-x
+  if(!block||tabs||Math.abs(dx)<44)return
+  const buttons=[...el.querySelectorAll('.itemTabs button')]
+  const next=buttons[buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')-Math.sign(dx)]
+  if(next)details(i,+next.dataset.a.split(':')[2])
+ }
+ el.addEventListener('click',e=>{if(block&&e.detail){block=false;e.preventDefault();e.stopPropagation()}},true)
+ el.onkeydown=e=>{
+  if(!e.target.closest('.itemTabs'))return
+  const target=e.key==='ArrowRight'?e.target.nextElementSibling:e.key==='ArrowLeft'?e.target.previousElementSibling:null
+  if(target){e.preventDefault();target.click()}
+ }
+}
+function sizeChart(i){
+ const labels=dimensions(i,'M').map(([name])=>'<th scope="col">'+name+'</th>').join('')
+ const rows=purchase.sizes.map(s=>{
+  const available=stock(i,s),selected=ready(i)&&purchase.sizeOf(i)===s
+  return '<tr class="'+(selected?'picked':'')+'"><th scope="row">'+s+'</th>'+dimensions(i,s).map(([,value])=>'<td>'+value+'</td>').join('')+'<td><button data-a="size:'+s+'" aria-label="Размер '+s+(available?'':' нет в наличии')+'" aria-pressed="'+selected+'" '+(available?'':'disabled')+'>'+(available?selected?'Выбран':'Выбрать':'Нет в наличии')+'</button></td></tr>'
+ }).join('')
+ return '<table class="sizeChart"><caption>Мерки изделия, см</caption><thead><tr><th scope="col">Размер</th>'+labels+'<th scope="col">Выбор</th></tr></thead><tbody>'+rows+'</tbody></table><small>Сравните с похожей вещью, разложив её на ровной поверхности. Мерки примерные.</small>'
+}
+function details(i,t){
+ if(dlg.open){go(route,true,main.scrollTop,0)}
+ const el=main.querySelector('.itemSections')
+ if(!el)return
+ productTabs.set(i,t)
+ const left=el.querySelector('.itemTabs').scrollLeft
+ const oldIndex=[...el.querySelectorAll('.itemTabs button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')
+ el.innerHTML=itemSections(i)
+ const tabs=el.querySelector('.itemTabs')
+ tabs.scrollLeft=left
+ positionTabs(tabs,true)
+ const direction=Math.sign([...tabs.children].indexOf(tabs.querySelector('[aria-pressed=true]'))-oldIndex)
+ if(!reduced.matches&&direction)el.querySelector('.specs').animate([{opacity:.45,transform:'translateX('+direction*12+'px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'})
+ const active=el.querySelector('[aria-pressed=true]')
+ active.focus({preventScroll:true})
+ const space=main.querySelector('footer').getBoundingClientRect().top-el.querySelector('.specs').getBoundingClientRect().top
+ if(space<Math.min(285,el.querySelector('.specs').offsetHeight))el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+ else if(active.getBoundingClientRect().top<main.querySelector('.buyTop').getBoundingClientRect().bottom)el.scrollIntoView({block:'start'})
+}
+function quickHeart(i,added){
+  const on=bookmarks.has(i)
+  return ico('quickHeart:'+i+':'+Number(added),on?'save-on':'save',on?'Убрать товар из сохранённого':'Сохранить товар','quickHeart'+(on?' active':'')).replace('<button','<button aria-pressed="'+on+'"')
+ }
+ function sheetProduct(i,added=false){
+ const [b,name,unit]=goods[i]
+ panel(added?'<span class="addedMark">'+icon('check')+'Добавлено в корзину</span>':shortNames[i]+((route.startsWith('video:')||sheetClip)?' из ролика':''),'<div class="quick">'+btn('item:'+i,pic(i),'sample','О товаре')+'<div><div class="quickBrand">'+brand(b)+quickHeart(i,added)+'</div><b>'+name+'</b><h2>'+price(unit)+'</h2></div></div>'+pair('<b>'+(purchase.sizeOf(i)?i?'Размер':'Размер рубашки':'')+'</b>',btn('item:'+i,'О товаре'+icon('forward'),'quickAbout'))+sizesFor(i,true)+addButton(i,true))
+}
+let removedLine=null
+function cartRows(lines){
+ const rows=lines.map(l=>lineItem(l,true))
+ if(removedLine){
+  const {line,index}=removedLine
+  rows.splice(index,0,'<div class="cartUndo"><span role="status">Удалено из корзины<br><b>'+esc(goods[line.id][1])+'</b><br>'+esc(variant(line))+'</span>'+btn('undoLine','Вернуть')+'</div>')
+ }
+ return rows.join('')
+}
+function lineItem(l,edit=false){
+ const {id,key,quantity:q,unit,size}=l,[b,name]=goods[id],label=name+' · '+variant(l)
+ return '<section class="purchaseRow '+(edit?'editing':'')+'">'+btn('viewLine:'+key,pic(id),'thumb',name)+'<div><small>'+brands[b]+'</small>'+btn('viewLine:'+key,name,'lineName')+'<small>'+(edit?[color(id),size,!stock(id,size)?'Нет в наличии':''].filter(Boolean).join(' · '):variant(l))+'</small><b>'+price(unit*q)+'</b>'+
+ (edit?'<div class="stepper">'+ico('minus:'+key,'minus','Убавить · '+label)+q+ico('plus:'+key,'plus','Прибавить · '+label)+'</div>':'')+'</div>'+(edit?ico('remove:'+key,'close','Удалить '+label):'')+'</section>'
+}
+function address(a,dates=deliveryDates(purchase.lines())){return '<b>Пункт выдачи Ozon</b><span>'+a+'</span><small>'+dates+' · Бесплатно</small>'}
+function returnText(s){return s?.id!=null?isClip(s.id)?'Вернуться к ролику':'Вернуться к посту':'Вернуться в ленту'}
+function checkoutPage(k,i){
+ const order=k==='success'?purchase.find(i):null,lines=order?.items||purchase.lines(),total=purchase.total(lines),sum=price(total)
+ const body=lines.map(l=>lineItem(l)).join('')
+ if(order)return '<div class="buyBody done"><div class="seal">'+icon('check')+'</div><h1>Заказ оформлен</h1><small>'+orderName(order)+'</small><div class="delivery"><h2>Доставка '+deliveryDates(order.items,order.created,order.split)+'</h2><b>Пункт выдачи Ozon</b><p>'+order.address+'</p><small>Ежедневно с 9:00 до 21:00</small></div>'+btn('receipt:'+i,'Открыть заказ в профиле '+icon('forward'),'receiptLink')+body+pair('СБП · Без списания','<b>'+sum+'</b>')+foot(btn('resume',returnText(order.source),'cta'))+'</div>'
+ if(k==='cart'||!lines.length)return '<div class="buyBody cartBody">'+pair('<h1>Корзина</h1>',quantity(purchase.count()),'cartTitle')+cartRows(lines)+(lines.length?(origin?btn('resume',img(faces[posts[origin.id][0]],'ava')+'<span><b>'+authors[posts[origin.id][0]]+'</b><small>'+returnText(origin)+'</small></span>'+icon('forward'),'row origin'):'')+foot(pair('Товары · '+purchase.count()+' шт.',sum)+pair('Доставка','При оформлении')+pair('Итого',sum,'due')+btn('checkout','Оформить заказ','cta')):'<h2>'+copy.empty+'</h2>'+btn('catalog','В каталог','cta'))+'</div>'
+ return topBar('Оформление заказа')+'<div class="buyBody">'+body+'<h2>Доставка</h2>'+(new Set(lines.map(l=>goods[l.id][0])).size>1?'<p>Товары разных брендов придут отдельными посылками в один пункт выдачи.</p>':'')+btn('pickup',icon('pin')+'<div>'+address(points[point])+'</div>'+icon('forward'),'delivery')+'<h2>Получатель</h2>'+btn('recipient',(esc(customer)||'Укажите имя')+'<small>'+esc(phone)+'</small>','contact')+'<h2>Оплата</h2><button class="payment" data-a="paymentOptions">СБП <small>'+(simulate==='reject'?'Отказ банка':simulate==='sold'?'Нет в наличии':'Без списания денег')+'</small>'+icon('forward')+'</button>'+foot(pair('Доставка','Бесплатно')+pair('Итого',sum,'due')+btn('order',!recipientData(customer,phone).errors.length?'Оплатить · '+sum+'':'Указать получателя','cta'))+'</div>'
+}
+function pickupPage(){
+ return topBar('Пункт выдачи')+'<div class="map"><span>Лесная ул.</span><span>ул. Чаянова</span><span>Белорусская</span><small>Схема</small><i class="here"></i>'+points.map((a,j)=>btn('point:'+j,icon('parcel'),candidate===j?'pin selected':'pin',a)).join('')+'<label class="streetSearch">'+icon('search')+'<input id="street"  type="search" placeholder="Поиск по улице или дому" aria-label="Найти пункт" value="'+points[candidate]+'"></label><div id="matches"></div></div><div class="pickBody">'+address(points[candidate])+'<small class="hours">'+icon('clock')+'Ежедневно с 9:00 до 21:00</small>'+btn('confirmPoint','Выбрать этот пункт','cta')+'</div>'
+}
+function bindBuy(k,i){
+ if(k==='pickup'){
+ const input=$('#street')
+ const results=$('#matches'),confirm=main.querySelector('[data-a="confirmPoint"]')
+ const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-я0-9a-z]+/g,' ').trim()
+ input.onfocus=()=>input.select()
+ input.onkeydown=e=>{if(e.key==='Enter')results.querySelector('button')?.click()}
+ input.oninput=()=>{
+  const words=normalize(input.value).split(' ')
+  confirm.disabled=true
+  results.innerHTML=points.map((a,j)=>words.every(w=>normalize(a).includes(w))?btn('point:'+j,a):'').join('')||'<p role="status">Пункт не найден</p>'+btn('allPoints','Показать все пункты')
+ }
+ }
+ if(k==='item'){
+ bindSections(i)
+ const hero=$('.gallery .heroPic'),last=itemPhotos(i).length-1,index=angles.get(i)||0
+ let drag=null,skipClick=false
+ hero.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  skipClick=false
+  drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,dx:0}
+  hero.setPointerCapture(e.pointerId)
+ }
+ hero.ondragstart=e=>e.preventDefault()
+ hero.onpointermove=e=>{
+  if(e.pointerId!==drag?.pointer)return
+  const dx=e.clientX-drag.x
+  if(!drag.dx&&(Math.abs(dx)<6||Math.abs(dx)<Math.abs(e.clientY-drag.y)))return
+  const edge=dx>0?index===0:index===last
+  drag.dx=dx
+  if(!reduced.matches)hero.style.transform='translateX('+Math.tanh(dx/160)*(edge?16:76)+'px)'
+ }
+ hero.onpointerup=hero.onpointercancel=e=>{
+  if(e.pointerId!==drag?.pointer)return
+  const {dx}=drag;drag=null
+  if(!dx)return
+  skipClick=true
+  const dir=-Math.sign(dx)
+  if(e.type==='pointerup'&&Math.abs(dx)>35&&index+dir>=0&&index+dir<=last){
+   buyAction('angle:'+dir)
+   return
+  }
+  const from=hero.style.transform
+  hero.style.transform=''
+  if(from&&!reduced.matches)hero.animate([{transform:from},{transform:'none'}],{duration:165,easing:'ease-out'})
+ }
+ // Only consume the compatibility click generated by this drag.
+ hero.onclick=e=>{if(skipClick&&e.detail){skipClick=false;e.stopPropagation()}}
+ }
+}
+function buyAction(a,b){
+ const [k,v,z]=a.split(':'),i=+v,id=+route.split(':')[1]
+ const repaint=()=>{
+ const focused=main.contains(document.activeElement)?document.activeElement.dataset.a:null
+ go(route,true,main.scrollTop,0)
+ if(focused)main.querySelector('[data-a="'+CSS.escape(focused)+'"]')?.focus({preventScroll:true})
+ }
+ const select=(n,s)=>{if(!stock(n,s))return;purchase.select(n,s);chosen.add(n)}
+ switch(k){
+ case 'quickHeart':{
+   if(bookmarks.has(i))bookmarks.delete(i);else bookmarks.add(i)
+   const heart=dlg.querySelector('.quickHeart')
+   if(heart){
+    const focused=heart===document.activeElement
+    heart.outerHTML=quickHeart(i,!!+z)
+    if(focused)dlg.querySelector('.quickHeart').focus({preventScroll:true})
+   }
+   const full=main.querySelector('[data-a="favorite:'+i+'"]')
+   if(full)full.outerHTML=productMark(i)
+   break
+  }
+  case 'favorite': if(bookmarks.has(i))bookmarks.delete(i);else bookmarks.add(i);repaint();socialNotice(bookmarks.has(i)?'Товар сохранён':'Товар убран из сохранённого',bookmarks.has(i)?'library:0':'','Открыть');break
+ case 'angle':{const j=(angles.get(id)||0)+i;if(j>=0&&j<itemPhotos(id).length){angles.set(id,j);repaint();animate($('.gallery .heroPic'),i)}break}
+ case 'large':panel(goods[i][1],'<div class="magnify">'+btn('enlarge',itemPhotos(i)[angles.get(i)||0],'','Изменить масштаб')+'</div>');break
+ case 'enlarge':{const box=b.parentNode;box.classList.toggle('enlarged');box.scrollLeft=(box.scrollWidth-box.clientWidth)/2;box.scrollTop=(box.scrollHeight-box.clientHeight)/2;break}
+ case 'bloggers':showBloggers(i);break
+ case 'details':details(i,+z);break
+ case 'measures':if(purchase.sizeOf(i))details(i,4);break
+ case 'size':{
+ const inChart=b?.closest?.('.sizeChart')
+ select(id,v);repaint()
+ if(inChart)main.querySelector('.sizeChart [aria-pressed=true]')?.focus({preventScroll:true})
+ }
+ if(!reduced.matches)main.querySelector('.measure').animate([{opacity:.3},{opacity:1}],{duration:160})
+ break
+ case 'quick':sheetProduct(i);break
+ case 'pick':select(i,z);if(route.startsWith('item:')){
+ const box=main.querySelector('.choices')
+ box.outerHTML=sizesFor(i)
+ main.querySelector('.measure').textContent=measure(i,z)
+ main.querySelector('footer').innerHTML=addButton(i)
+ }
+ sheetProduct(i,!!optionNow(i));dlg.querySelector('.sel')?.focus({preventScroll:true});break
+ case 'add':
+ if(!ready(i)){main.querySelector('.choices button:enabled')?.focus();main.querySelector('.choices').scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});break}
+ if(!stock(i,purchase.sizeOf(i)))break
+ if(!optionNow(i)){purchase.add(i);origin=source&&posts[source.id][3].includes(i)?source:null;lineSources.set(optionNow(i).key,origin)}
+ if(dlg.open||route.startsWith('video:')){sheetProduct(i,true);syncCartBadge()}
+ else{repaint();sheetProduct(i,true)}
+ break
+ case 'cart':{
+ const last=stack.map(s=>s[0]).lastIndexOf('cart')
+ if(last>=0&&['checkout','item'].includes(route.split(':')[0])&&stack.slice(last+1).every(s=>/^(checkout|item:)/.test(s[0]))){const pos=stack[last][1];stack.length=last;go('cart',true,pos,-1)}
+ else go('cart')
+ break}
+ case 'viewLine':{const [n,s]=v.split('-');if(s)select(+n,s);go('item:'+n);break}
+ case 'minus':case 'plus':case 'remove':{
+ const line=purchase.lines().find(l=>l.key===v)
+ if(!line)break
+ if(k==='remove'||k==='minus'&&line.quantity===1)panel('Убрать товар из корзины?','<p><b>'+esc(goods[line.id][1])+'</b><br>'+esc(variant(line))+' · '+price(line.unit*line.quantity)+'</p>'+btn('deleteLine:'+v,'Убрать','cta')+btn('close','Оставить','soft'))
+ else if(k==='plus'&&line.quantity>=stock(line.id,line.size)){
+ if(checkStock())panel('Лимит для этого товара','<p>Доступно 5 шт. этого варианта. Вы уже добавили их в корзину.</p>'+btn('close','Понятно','cta'))
+ }else{purchase.change(v,k==='plus'?1:-1);repaint()}break}
+ case 'deleteLine':{
+ const lines=purchase.lines(),index=lines.findIndex(l=>l.key===v)
+ if(index<0||!dlg.open||!dlg.contains(b))break
+ const line={...lines[index]}
+ removedLine={line,index,source:lineSources.get(v),origin}
+ for(let j=0;j<line.quantity;j++)purchase.change(v,-1)
+ lineSources.delete(v);origin=[...lineSources.values()].reverse().find(Boolean)||null
+ repaint()
+ main.querySelector('[data-a=undoLine]')?.focus()
+ break}
+ case 'undoLine':{
+ if(!removedLine||route!=='cart')break
+ const {line,source:ref,origin:previous}=removedLine
+ removedLine=null
+ if(purchase.lines().some(l=>l.key===line.key))break
+ if(line.size){purchase.select(line.id,line.size);chosen.add(line.id)}
+ for(let j=0;j<line.quantity;j++)purchase.add(line.id)
+ lineSources.set(line.key,ref);origin=previous
+ writeShopping();repaint()
+ main.querySelector('[data-a="viewLine:'+line.key+'"]')?.focus()
+ break}
+ case 'pickup':candidate=point;go('pickup');break
+ case 'point':candidate=i;repaint();if(!reduced.matches)main.querySelector('.pickBody').animate([{transform:'translateY(10px)',opacity:.5},{transform:'none',opacity:1}],{duration:200});break
+ case 'allPoints':$('#street').value='';$('#street').oninput();break
+ case 'confirmPoint':if(!points[candidate]||main.querySelector('[data-a="confirmPoint"]').disabled)break;point=candidate;back();break
+ case 'recipient':recipientPanel();break
+ case 'receipt':if(!route.startsWith('success:'))return false;go(a,true);break
+ case 'paymentOptions':paymentOptions();break
+ case 'scenario':simulate=v==='ok'?'':v;repaint();break
+ case 'checkout':if(!purchase.count()||!checkStock())break;return false
+ case 'replaceSize':case 'reduceQty':{
+ const line=purchase.lines().find(l=>l.key===v)
+ if(!line)break
+ const n=line.id,size=k==='replaceSize'?z:line.size,qty=Math.min(line.quantity,stock(n,size))
+ if(!qty||size&&!purchase.sizes.includes(size)||size!==line.size&&purchase.lines().some(l=>l.id===n&&l.size===size))break
+ const ref=lineSources.get(v)
+ for(let j=line.quantity;j>0;j--)purchase.change(v,-1)
+ lineSources.delete(v);if(size)select(n,size)
+ for(let j=0;j<qty;j++)purchase.add(n)
+ lineSources.set(n+'-'+size,ref);writeShopping();repaint();break}
+ case 'order':placeOrder();break
+ case 'resume':{const s=route.startsWith('success:')?purchase.find(id).source:origin;stack=s?.stack.slice()||[];go(s?.route||'feed',true,s?.y||0,-1);break}
+ default:return false
+ }
+ return true
+}
+
+// В демо остатки и отказ банка моделируются только в текущей вкладке.
+let unavailable=new Set(),simulate='',paying=false
+try{unavailable=new Set(JSON.parse(sessionStorage.getItem('demo.unavailable')||'[]'))}catch{}
+function stock(id,size){
+ return id===0&&size==='XL'&&!watchData.stock.includes('0-XL')||unavailable.has(id+'-'+size)?0:5
+}
+function checkStock(){
+ const line=purchase.lines().find(l=>l.quantity>stock(l.id,l.size))
+ if(!line)return true
+ const {id,key,size}=line,limit=stock(id,size)
+ const alternatives=size&&!limit?purchase.sizes.filter(s=>stock(id,s)&&!purchase.lines().some(l=>l.key===id+'-'+s)):[]
+ panel(limit?'Осталось '+limit+' шт.':size?'Размер '+size+' закончился':'Товар закончился',
+ '<p>'+esc(goods[id][1])+(size?' · '+size:'')+'</p>'+
+ (limit?btn('reduceQty:'+key,'Оставить '+limit+' шт.','cta'):
+ (alternatives.length?'<p>Заменить размер в корзине</p><div class="choices">'+alternatives.map(s=>btn('replaceSize:'+key+':'+s,s)).join('')+'</div>':'')+
+ btn('remove:'+key,'Убрать из корзины','soft'))+btn('cart','К корзине','soft'))
+ return false
+}
+function recipientData(name,tel){
+ const customer=name.trim().replace(/\s+/g,' ')
+ const number=tel.trim().replace(/[ ()-]/g,'').replace(/^(\+7|7|8)(?=\d{10}$)/,'')
+ const errors=[]
+ if(!/^[\p{L}]+(?:[- ’'][\p{L}]+)*$/u.test(customer)||customer.replace(/[- ’']/g,'').length<2||customer.length>32)errors[0]='Введите имя буквами, например Анна-Мария'
+ if(!/^\+?[0-9 ()-]+$/.test(tel.trim())||!/^\d{10}$/.test(number)||/^(\d)\1+$/.test(number))errors[1]='Введите 10 цифр номера после +7'
+ return {customer,phone:number.replace(/^(\d{3})(\d{3})(\d{2})(\d{2})$/,'+7 $1 $2-$3-$4'),errors}
+}
+function recipientPanel(){
+ panel('Получатель','<form novalidate autocomplete="off"><small>Укажите вымышленные данные. Они сохранятся в этом браузере.</small><label>Имя получателя<input required maxlength="32" aria-describedby="nameError" placeholder="Например, Саша" value="'+esc(customer)+'"></label><small class="problem" id="nameError" role="alert"></small><label>Телефон<input type="tel" required maxlength="24" aria-describedby="telError" placeholder="+7 900 000-00-01" value="'+esc(phone.includes('•')?'':phone)+'"></label><small class="problem" id="telError" role="alert"></small><button class="cta">Сохранить</button></form>')
+ const form=dlg.querySelector('form'),inputs=[...form.querySelectorAll('input')]
+ function message(el,error){
+  el.setAttribute('aria-invalid',String(!!error))
+  document.getElementById(el.getAttribute('aria-describedby')).textContent=error||''
+ }
+ form.oninput=e=>message(e.target,'')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const data=recipientData(...inputs.map(el=>el.value))
+  inputs.forEach((el,i)=>message(el,data.errors[i]))
+  if(data.errors.length)return inputs.find((el,i)=>data.errors[i]).focus()
+  customer=data.customer;phone=data.phone;writeShopping()
+  go(route,true,main.scrollTop,0)
+  main.querySelector('[data-a="recipient"]').focus({preventScroll:true})
+ }
+ inputs[0].focus()
+}
+function paymentOptions(){
+ panel('Оплата по СБП','<p>Без списания денег. Выберите, что произойдёт при следующей попытке оплаты.</p>'+
+ btn('scenario:ok','Успешная оплата','soft')+btn('scenario:reject','Банк отклонит оплату','soft')+
+ btn('scenario:sold','Первый товар закончится','soft'))
+}
+function placeOrder(){
+ if(paying||route!=='checkout'||!signedIn||!purchase.count())return
+ if(!checkStock())return
+ if(recipientData(customer,phone).errors.length)return recipientPanel()
+ if(!points[point])return buyAction('pickup')
+ if(dlg.open)go('checkout',true,main.scrollTop,0)
+ const button=main.querySelector('[data-a="order"]'),expected=shoppingSnapshot
+ paying=true;button.disabled=true;button.textContent='Проверяем заказ…'
+ function commit(){
+  if(route!=='checkout'||!button.isConnected||dlg.open)return
+  const raw=localStorage.getItem(shoppingKey)
+  if(raw!==expected||shoppingSnapshot!==expected){
+   readShopping(raw);returnToReview('cart')
+   return panel('Данные изменились','<p>Проверьте корзину и данные доставки перед оплатой.</p>'+btn('close','Понятно','cta'))
+  }
+  const mode=simulate;simulate=''
+  if(mode==='sold'){
+   unavailable.add(purchase.lines()[0].key)
+   try{sessionStorage.setItem('demo.unavailable',JSON.stringify([...unavailable]))}catch{}
+   buyAction('cart');checkStock();return
+  }
+  if(mode==='reject'){
+   go(route,true,main.scrollTop,0)
+   return panel('Оплата не прошла','<p>Банк отклонил платёж. Деньги не списаны. Товары и данные доставки сохранены.</p>'+btn('order','Повторить · '+price(purchase.total(purchase.lines())),'cta')+btn('close','Вернуться к оформлению','soft'))
+  }
+  if(!checkStock())return
+  const o=purchase.submit()
+  if(!o)return
+  Object.assign(o,{created:Date.now(),split:true,address:points[point],customer,phone,source:origin})
+  origin=null;lineSources.clear()
+  if(!writeShopping()){
+   readShopping(raw)
+   throw Error('storage')
+  }
+  stack=[['feed',0],['account',0],['orders',0]]
+  go('success:'+o.id,true)
+ }
+ const task=navigator.locks?navigator.locks.request(shoppingKey,commit):Promise.resolve().then(commit)
+ task.catch(()=>{
+  if(route!=='checkout')return
+  go(route,true,main.scrollTop,0)
+  panel('Не удалось сохранить заказ','<p>Проверьте доступ к хранилищу браузера. Деньги не списаны.</p>'+btn('close','К оформлению','cta'))
+ }).finally(()=>{
+  paying=false
+  if(button.isConnected){button.disabled=false;button.textContent='Оплатить · '+price(purchase.total(purchase.lines()))+''}
+ })
+}
+
+;
+// Локальные панели поверх приложения. Панель не меняет историю основных экранов.
+let returnFocus=null,dragSheet=null
+let sheetExit=null
+function stopSheetExit(){
+ if(!sheetExit)return
+ sheetExit.cancel()
+ sheetExit=null
+ dlg.classList.remove('leaving')
+}
+function slideOut(){
+ if(!dlg.open||sheetExit)return
+ if(reduced.matches){dlg.close();return}
+ const remaining=dev.getBoundingClientRect().bottom-dlg.getBoundingClientRect().top
+ dragSheet=null
+ for(const animation of dlg.getAnimations())animation.cancel()
+ const height=dlg.offsetHeight
+ dlg.style.translate=''
+ dlg.classList.add('leaving');fitReelVideo()
+ const start=Math.max(0,height-remaining)
+ const motion=dlg.animate([{transform:'translateY('+start+'px)'},{transform:'translateY(100%)'}],
+  {duration:Math.max(80,175*(1-start/height)),easing:'cubic-bezier(.36,0,.78,.45)',fill:'forwards'})
+ sheetExit=motion
+ motion.onfinish=()=>{
+  if(sheetExit!==motion)return
+  dlg.close()
+  stopSheetExit()
+ }
+}
+function panel(title,body,parent=''){
+ dev.querySelector('.socialNotice')?.remove()
+ stopSheetExit()
+ const wasOpen=dlg.open
+ const previous=wasOpen?dev.getBoundingClientRect().bottom-dlg.getBoundingClientRect().top:0
+ dragSheet=null;dlg.style.translate=''
+ for(const a of dlg.getAnimations())a.cancel()
+ if(!wasOpen){
+  returnFocus=document.activeElement
+  main.inert=nav.inert=true
+ }
+ dlg.dataset.parent=parent
+ dlg.setAttribute('aria-labelledby','sheetTitle')
+ dlg.setAttribute('aria-modal','true')
+ dlg.innerHTML='<div class="sheetHead '+(parent?'nested':'')+'"><div class="grip"></div>'+
+ (parent?ico(parent,'back','Назад'):'')+'<h2 id="sheetTitle" tabindex="-1">'+title+'</h2>'+ico('close','close','Закрыть')+'</div><div class="sheetContent">'+body+'</div>'
+ if(!wasOpen){
+  // Сначала браузер устанавливает фокус, затем запускаем движение панели.
+  dlg.show();rememberShoppingPage()
+  if(!reduced.matches)dlg.animate([{transform:'translate3d(0,100%,0)'},{transform:'translate3d(0,0,0)'}],{duration:238,easing:'cubic-bezier(.22,.72,.25,1)'})
+ }
+ fitReelVideo();dlg.scrollTop=0
+ dlg.querySelector('h2').focus({preventScroll:true})
+ if(wasOpen&&!reduced.matches){
+  const height=dlg.offsetHeight
+  if(previous>0&&Math.abs(height-previous)>2){
+   dlg.animate([{height:previous+'px'},{height:height+'px'}],{id:'sheet-height',duration:185,easing:'cubic-bezier(.22,.72,.25,1)'})
+  }
+  dlg.querySelector('.sheetContent').animate([{opacity:.78},{opacity:1}],{duration:125,easing:'ease-out'})
+ }
+}
+function initSheets(){
+ dlg.onclose=()=>{
+  if(dlg.open)return
+  dragSheet=null;dlg.style.translate=''
+  stopSheetExit()
+  main.inert=nav.inert=false
+  if(returnFocus?.isConnected&&returnFocus!==document.body)returnFocus.focus({preventScroll:true})
+  returnFocus=null
+ }
+ dlg.onkeydown=e=>{
+  if(e.key!=='Tab')return
+  const nodes=[...dlg.querySelectorAll('button:enabled,input,select,textarea,a[href]')].filter(n=>n.getClientRects().length)
+  if(!nodes.length)return
+  const i=nodes.indexOf(document.activeElement)
+  if(i<0||(!i&&e.shiftKey)||(!e.shiftKey&&i===nodes.length-1)){
+   e.preventDefault();nodes[e.shiftKey?nodes.length-1:0].focus()
+  }
+ }
+ dlg.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||!e.target.closest('.sheetHead')||e.target.closest('button'))return
+  if(sheetExit)return
+  dragSheet={pointer:e.pointerId,y:e.clientY,dy:0,time:e.timeStamp,speed:0,base:null}
+  dlg.setPointerCapture(e.pointerId)
+ }
+ dlg.onpointermove=e=>{
+  if(e.pointerId!==dragSheet?.pointer)return
+  const d=dragSheet,dy=e.clientY-d.y
+  if(d.base===null){
+   if(Math.abs(dy)<4)return
+   const visible=dev.getBoundingClientRect().bottom-dlg.getBoundingClientRect().top
+   for(const a of dlg.getAnimations())a.cancel()
+   d.base=dlg.offsetHeight-visible
+  }
+  const dt=e.timeStamp-d.time
+  if(dt>0)d.speed=(dy-d.dy)/dt
+  d.dy=dy;d.time=e.timeStamp
+  dlg.style.translate='0 '+Math.max(0,d.base+dy)+'px'
+ }
+ dlg.onpointerup=dlg.onpointercancel=e=>{
+  if(e.pointerId!==dragSheet?.pointer)return
+  const {dy,base,time,speed}=dragSheet;dragSheet=null
+  if(base===null)return
+  const offset=Math.max(0,base+dy)
+  const flick=dy>28&&speed>.6&&e.timeStamp-time<90
+  if(e.type==='pointerup'&&(flick||dy>Math.min(90,dlg.offsetHeight*.24))){
+   dismissPanel()
+   dlg.style.translate=''
+   return
+  }
+  dlg.style.translate=''
+  if(!reduced.matches&&offset)dlg.animate([{translate:'0 '+offset+'px'},{translate:'0 0'}],{duration:165,easing:'cubic-bezier(.2,.75,.3,1)'})
+ }
+}
+const concealed=new Set()
+function copyMenuLink(id,button){
+ const value=location.origin+location.pathname+'#'+(isClip(id)?'video:':'post:')+id
+ if(!navigator.clipboard)return shareLink(value.split('#')[1],'more:'+id)
+ navigator.clipboard.writeText(value).then(()=>{
+  if(button.isConnected)button.innerHTML=icon('check')+'Ссылка скопирована'
+ },()=>{if(button.isConnected&&dlg.open)shareLink(value.split('#')[1],'more:'+id)})
+}
+function hiddenNotice(id,reel=false){
+ return '<div class="hiddenNotice">'+(reel?ico('back','back','Назад'):'')+'<b>'+(isClip(id)?'Ролик скрыт':'Публикация скрыта')+'</b>'+btn('undoHide:'+id,'Отменить','soft')+'</div>'
+}
+const reasons=['Вводит в заблуждение','Спам','Неуместный контент','Другая причина']
+function adMenu(id){
+ const jump=(key,text)=>btn(key+':'+id,text+icon('forward'),key==='whyAd'?'sheetJump highlighted':'sheetJump')
+ const line=(key,text,symbol,style='')=>btn(key+':'+id,icon(symbol)+text,'sheetLink '+style)
+ panel('Реклама от блогера.<br>Рекомендация','<div class="actionMenu">'+jump('advertiser','Сведения о рекламодателе')+jump('whyAd','Почему здесь пометка «Реклама»?')+
+ btn('author:'+posts[id][0],icon('user')+authors[posts[id][0]],'sheetLink')+line('save',saved.has(id)?'Убрать из сохранённых':'Сохранить',saved.has(id)?'save-on':'save')+
+ (authorDesk.local(id)?'<small>Публикация видна только в этом браузере.</small>':line('copyPost','Скопировать ссылку','share'))+line('hidePost','Не интересно','minus')+line('report','Пожаловаться','flag','warn')+'</div>')
+}
+function shareLink(key,parent=''){
+ const url=location.origin+location.pathname+'#'+key
+ panel(key.startsWith('author')||key.startsWith('brand')?'Поделиться профилем':'Поделиться','<div class="copyBox"><small>'+(location.hostname==='studio.loreco.ru'?'Ссылка':'Ссылка')+'</small><input readonly aria-label="Ссылка для отправки" value="'+esc(url)+'">'+btn('copy','Скопировать ссылку','cta')+'<small role="status"></small></div>',parent)
+}
+async function copyValue(button){
+ const box=button.closest('.copyBox'),field=box.querySelector('input'),status=box.querySelector('[role=status]')
+ try{await navigator.clipboard.writeText(field.value);button.textContent='Скопировано';status.textContent='Готово'}
+ catch{field.focus();field.select();status.textContent='Текст выделен. Скопируйте его вручную.'}
+}
+function sheetAction(action,b){
+ const [key,num,j]=action.split(':'),id=+num,menu='more:'+id
+ switch(key){
+ case 'more':adMenu(id);break
+ case 'advertiser':{
+  const code='DEMO7x4K2nP'+(id?'-'+id:'')
+  panel('Сведения о рекламодателе','<div class="copyBox"><small>Реклама от блогера</small><h3>Пример рекламодателя</h3><p>ИНН 0000000000</p><label>Идентификатор рекламы<input readonly value="'+code+'"></label>'+btn('copy','Скопировать erid','cta')+'<small role="status">Реквизиты и erid вымышлены</small></div>',menu)
+  break}
+ case 'whyAd':
+  panel('О рекомендации','<section class="sheetText"><h3>Почему здесь пометка «Реклама»?</h3><p>Автор показывает товар в рамках рекламной рекомендации.</p><h3>Кто выбирает товар?</h3><p>Автор сам выбирает вещи и может отказаться от публикации.</p><h3>Что получает автор?</h3><p>При покупке по рекомендации автор может получить часть комиссии LORECO за подтверждённую покупку.</p>'+btn('offer:'+id,'Оферта для блогеров · проект'+icon('forward'),key==='whyAd'?'sheetJump highlighted':'sheetJump')+'</section>',menu);break
+ case 'offer':
+  panel('Оферта для блогеров','<section class="sheetText"><h3>Проект условий</h3><p>Условия ещё не вступили в силу.</p><h3>1. Выбор товара</h3><p>Автор решает, о каких товарах рассказать. Бренд и LORECO не могут требовать положительную оценку.</p><h3>2. Личное мнение</h3><p>Автор делится своим опытом и сообщает о подарках, оплате и других условиях сотрудничества.</p><h3>3. Вознаграждение</h3><p>Порядок расчёта, статус покупки и основания для отмены указываются в условиях договора с автором.</p></section>','whyAd:'+id);break
+ case 'report':
+  panel('Пожаловаться','<p>Что случилось?</p>'+reasons.map((r,n)=>btn('reason:'+id+':'+n,r,'soft')).join(''),menu);break
+ case 'reason':
+  panel('Жалоба','<section class="sheetText"><h3>'+reasons[j]+'</h3><p>Причина выбрана. Жалоба не отправлена.</p>'+btn('report:'+id,'Изменить причину','soft')+btn('close','Закрыть','cta')+'</section>','report:'+id);break
+ case 'hidePost':case 'undoHide':{
+  const hidden=key==='hidePost'
+  if(hidden)concealed.add(id);else concealed.delete(id)
+  const entry=main.querySelector('[data-post="'+id+'"]')
+  const offset=entry?entry.getBoundingClientRect().top-main.getBoundingClientRect().top:0
+  go(route,true,main.scrollTop,0)
+  if(!route.startsWith('video:')){
+   const el=main.querySelector('[data-post="'+id+'"]')
+   if(el)main.scrollTop+=el.getBoundingClientRect().top-main.getBoundingClientRect().top-Math.max(52,offset)
+  }
+  break}
+ case 'copyPost':copyMenuLink(id,b);break
+ case 'share':shareLink((isClip(id)?'video:':'post:')+id,dlg.querySelector('.actionMenu')&&dlg.open?menu:'');break
+ case 'shareProfile':shareLink(profileKey());break
+ case 'copy':copyValue(b);break
+ default:return false
+ }
+ return true
+}
+
+;
+// Данные демомагазина привязаны к текущему браузеру на локальном стенде.
+let shoppingKey='loreco.demo.shopping.v1.guest'
+let shoppingSnapshot=null,storageWarning=false
+function warnStorage(){
+ if(storageWarning)return
+ storageWarning=true
+ const msg=document.createElement('div')
+ msg.className='storageWarning';msg.setAttribute('role','alert')
+ msg.textContent='Не удалось сохранить покупки. Данные могут пропасть после закрытия вкладки.'
+ msg.appendChild(Object.assign(document.createElement('button'),{textContent:'Понятно',onclick:()=>msg.remove()}))
+ dev.append(msg)
+}
+// После нового запуска используем ссылку на конкретную публикацию без прежнего стека экранов.
+function restoredSource(id){
+ if(!Number.isInteger(id)||!posts[id])return null
+ return {id,route:(isClip(id)?'video:':'post:')+id,y:0,stack:[['feed',0]]}
+}
+function readShopping(raw){
+ const data=raw===null?{}:JSON.parse(raw)
+ if(!data||typeof data!=='object')throw Error('Invalid demo state')
+ const text=(value,length)=>typeof value==='string'?value.slice(0,length):''
+ const orders=(Array.isArray(data.orders)?data.orders:[]).filter(Boolean).map(o=>({
+  id:o.id,items:o.items,address:points.includes(o.address)?o.address:undefined,
+  customer:text(o.customer,32),phone:text(o.phone,18)
+ }))
+ purchase.restore({orders,cart:data.cart})
+ for(const o of purchase.orders){
+  o.source=restoredSource(data.origins?.[o.id])
+  const saved=data.orders.find(row=>row?.id===o.id)
+  if(saved.split===true)o.split=true
+  if(Number.isSafeInteger(saved.created))o.created=saved.created
+  if(Array.isArray(saved.activity))o.activity=saved.activity
+ }
+ chosen.clear();lineSources.clear();origin=null
+ for(const line of purchase.lines()){
+  if(line.size)chosen.add(line.id)
+  const ref=restoredSource(data.sources?.[line.key])
+  lineSources.set(line.key,ref)
+  if(ref)origin=ref
+ }
+ if(Array.isArray(data.selected))for(const pair of data.selected){
+  if(!Array.isArray(pair))continue
+  const [id,size]=pair
+  if(!Number.isInteger(id)||!goods[id]||!purchase.sizeOf(id)||!purchase.sizes.includes(size)||!stock(id,size))continue
+  chosen.add(id);purchase.select(id,size)
+ }
+ point=Number.isInteger(data.point)&&points[data.point]?data.point:0
+ candidate=point
+ customer=text(data.customer,32);phone=text(data.phone,18)||'+7 ••• •••-00-00'
+ shoppingSnapshot=raw
+}
+function writeShopping(){
+ const snapshot=JSON.stringify({
+  cart:purchase.lines(),orders:purchase.orders.map(({id,items,address,customer,phone,created,split,activity})=>({id,items,address,customer,phone,created,split,activity})),
+  selected:[...chosen].map(id=>[id,purchase.sizeOf(id)]),point,customer,phone,
+  sources:Object.fromEntries([...lineSources].map(([key,s])=>[key,s?.id])),
+  origins:Object.fromEntries(purchase.orders.map(o=>[o.id,o.source?.id]))
+ })
+ if(snapshot===shoppingSnapshot)return true
+ try{localStorage.setItem(shoppingKey,snapshot);shoppingSnapshot=snapshot;return true}
+ catch{warnStorage()}
+}
+function initShopping(){
+ try{readShopping(localStorage.getItem(shoppingKey))}catch{warnStorage()}
+ window.addEventListener('storage',e=>{
+  if(e.key!==shoppingKey&&e.key!==null)return
+  try{
+   const raw=localStorage.getItem(shoppingKey)
+   if(raw===shoppingSnapshot)return
+   const oldOrder=route.startsWith('receipt:')?JSON.stringify(purchase.find(+route.split(':')[1])?.activity):null
+   const before=[customer,phone,point].join();const cartBefore=JSON.stringify(purchase.lines())
+   const sizesInTab=[...chosen].map(id=>[id,purchase.sizeOf(id)])
+   readShopping(raw)
+   if(raw)for(const [id,size] of sizesInTab){purchase.select(id,size);chosen.add(id)}
+   if(!icons)return
+   const [k,n]=route.split(':')
+   if(dlg.open&&dlg.querySelector('.notice')){notices.show();return}
+   if(k==='cart'&&cartBefore!==JSON.stringify(purchase.lines())){
+    removedLine=null
+    const interrupted=dlg.open
+    go('cart',true,main.scrollTop,0)
+    if(interrupted)panel('Корзина изменилась','<p>В другой вкладке изменили товары или количество. Проверьте корзину перед продолжением.</p>'+btn('close','К корзине','cta'))
+    return
+   }
+   if(k==='receipt'&&dlg.open&&purchase.find(+n)){
+    if(oldOrder===JSON.stringify(purchase.find(+n)?.activity))return
+    go(route,true,main.scrollTop,0)
+    panel('Данные обновились','<p>Проверьте статус заказа перед продолжением.</p>'+btn('close','К заказу','cta'))
+    return
+   }
+   if((k==='success'||k==='receipt')&&!purchase.find(+n))return go('orders',true)
+   if((k==='checkout'||k==='pickup')&&cartBefore!==JSON.stringify(purchase.lines())){
+    returnToReview('cart')
+    panel('Корзина изменилась','<p>В другой вкладке изменили состав корзины. Проверьте товары и сумму перед оформлением.</p>'+btn('close','К корзине','cta'))
+    return
+   }
+   if((k==='checkout'||k==='pickup')&&before!==[customer,phone,point].join()){
+    returnToReview('checkout')
+    panel('Доставка изменилась','<p>В другой вкладке изменили данные доставки. Проверьте адрес и получателя.</p>'+btn('close','Понятно','cta'))
+    return
+   }
+   if((k==='checkout'||k==='pickup')&&!dlg.open)return go(route,true,main.scrollTop,0)
+   if(['cart','account','orders','receipt','item','desk'].includes(k)&&!dlg.open)go(route,true,main.scrollTop,0)
+   else syncCartBadge()
+  }catch{warnStorage()}
+ })
+}
+// Исключаем повторное открытие устаревшего оформления по кнопке «Назад».
+function returnToReview(target){
+ const previous=stack.map(entry=>entry[0]).lastIndexOf(target)
+ if(previous>=0)stack.length=previous
+ go(target,true)
+}
+
+;
+// Состав разделов задаёт общий справочник categories из опроса.
+const categoryAliases={
+ clothes:['одежда','одежды','одежду','гардероб','вещи','вещь'],
+ home:['дом','дома','для дома','товары для дома','интерьер','кухня','для кухни','посуда','посуды'],
+ beauty:['косметика','косметики','косметику','косметика и уход','уход','уходовая косметика','уход за руками','для рук','красота','гигиена','для ванной'],
+ bags:['сумки','сумка','сумку','сумок'],
+ jewelry:['украшения','украшение','украшений','бижутерия','браслеты','браслет']
+}
+const wordVariants={
+ рубашки:'рубашка',рубашку:'рубашка',рубашек:'рубашка',футболки:'футболка',куртки:'куртка',
+ юбки:'юбка',юбку:'юбка',джинсов:'джинсы',чашки:'чашка',кружки:'кружка',мыла:'мыло',
+ футболку:'футболка',футболок:'футболка',куртку:'куртка',курток:'куртка',сумки:'сумка',сумку:'сумка',сумок:'сумка',
+ юбок:'юбка',браслеты:'браслет',браслетов:'браслет',чашку:'чашка',кружку:'кружка',кофейники:'кофейник',
+ хлопка:'хлопок',хлопковая:'хлопок',хлопковую:'хлопок',хлопковые:'хлопок',льна:'лен',льняная:'лен',льняные:'лен',льняную:'лен',
+ кожаная:'кожа',кожаную:'кожа',кожаные:'кожа',кожи:'кожа',замши:'замша',вискозы:'вискоза',керамики:'керамика',
+ кофеварка:'кофейник',черная:'черн',черный:'черн',голубая:'голуб',голубой:'голуб'
+}
+function searchText(value){
+ return value.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g,' ').trim()
+}
+function sectionMatch(q){
+ if(!q)return []
+ if(q==='кофейная посуда')return ['home']
+ if(q==='аксессуары'||q==='аксессуар')return ['bags','jewelry']
+ return categories.filter(([key,name])=>[name.toLowerCase(),...categoryAliases[key]].some(t=>t===q||q.length>=3&&t.startsWith(q))).map(c=>c[0])
+}
+function sizeToken(t){
+ return ({'м':'M','хс':'XS','хs':'XS','xс':'XS','хl':'XL','хл':'XL','л':'L'})[t]||t.toUpperCase()
+}
+function querySizes(q){
+ const words=q.split(' ').map(sizeToken)
+ return purchase.sizes.filter(size=>words.includes(size))
+}
+function searchMatches(i,q,keys){
+ if(!q&&filter.trim())return false
+ const sizes=querySizes(q)
+ if(sizes.length&&(!purchase.sizeOf(i)||!sizes.some(s=>stock(i,s))))return false
+ const [b,name]=goods[i]
+ const group=categories.find(c=>c[3].includes(i))
+ if(keys.length)return keys.includes(group?.[0])
+ const attributes=searchText([name,brands[b],brandInfo[b][0],color(i),spec[i][1],shortNames[i],group?.[1],...(categoryAliases[group?.[0]]||[])].join(' '))
+ const words=q.split(' ').filter(t=>!(q.includes(' ')&&t==='из')&&!sizes.includes(sizeToken(t))&&!(sizes.length&&t==='размер'))
+ return words.every(t=>{
+  if(Object.hasOwn(wordVariants,t))return attributes.includes(wordVariants[t])
+  const stem=t.replace(/^(бел|черн|голуб|молочн|син|сер|бежев|коричнев|оливков|лимонн|лавандов|розов|золотист|серебрист|сиренев|янтарн|прозрачн|натуральн|графитов)(ая|яя|ую|юю|ые|ие|ое|ее|ый|ий|ой)$/, '$1')
+  if(stem!==t)return searchText(color(i)).replace(/(ый|ий|ой)$/,'')===stem||(stem==='графитов'&&color(i)==='Графит')||searchText(name).split(' ').includes(t)
+  return attributes.includes(stem)
+ })
+}
+function results(){
+ const q=searchText(filter)
+ const arr=matching(refinement)
+ const people=q&&!querySizes(q).length&&Object.keys(refinement).every(k=>k==='sort')?authors.map((a,i)=>q.split(' ').every(t=>searchText(a+' '+peopleInfo[i][0]).includes(t))?person(i):'').join('')+brands.map((a,i)=>searchText(a+' '+brandInfo[i][0]).includes(q)?'<div class="pad">'+brand(i)+'</div>':'').join(''):''
+ if(!arr.length&&!people&&Object.keys(refinement).length&&matching({}).length)
+  return refineBar()+'<div class="emptyCatalog"><h2>Нет подходящих товаров</h2><p>Измените фильтры или сбросьте их, чтобы увидеть все варианты.</p>'+btn('unfilter','Сбросить фильтры','soft')+'</div>'
+ if(!arr.length&&!people)return refineBar()+'<div class="emptyCatalog"><h2>Ничего не найдено</h2><p>Попробуйте другое название или выберите категорию.</p>'+btn('clearSearch',Object.keys(refinement).length?'Сбросить поиск и фильтры':'Очистить поиск','soft')+'</div>'
+ const count=arr.length&&(q||Object.keys(refinement).length)?'<small class="matchCount">'+quantity(arr.length)+'</small>':''
+ return refineBar()+people+count+(arr.length?grid(arr,true):'')
+}
+function categoryStrip(){
+ return '<div class="strip categories" aria-label="Категории">'+categories.map(([key,name])=>btn('category:'+key,name)).join('')+'</div>'
+}
+function updateSearch(render=true){
+ const search=$('#q')
+ if(search)search.placeholder=search.clientWidth<330?'Товар, бренд или автор':'Товар, категория, бренд или автор'
+ const keys=sectionMatch(searchText(filter))
+ for(const button of main.querySelectorAll('.categories button')){
+  const on=keys.includes(button.dataset.a.split(':')[1])
+  button.setAttribute('aria-pressed',on);button.classList.toggle('sel',on)
+ }
+ if(render){
+  $('#results').innerHTML=results()
+  main.scrollTop=0
+ }
+ rememberShoppingPage()
+}
+function catalogAction(k,key,b){
+ if(k!=='category'&&k!=='clearSearch')return false
+ if(k==='clearSearch')refinement={}
+ filter=k==='category'&&b.getAttribute('aria-pressed')!=='true'?categories.find(c=>c[0]===key)[1]:''
+ $('#q').value=filter
+ updateSearch()
+ if(k==='clearSearch')$('#q').focus()
+ return true
+}
+
+function selectCatalogSize(i){
+ if(!purchase.sizeOf(i))return
+ const sizes=querySizes(searchText(filter))
+ const size=refinement.size||(sizes.length===1?sizes[0]:'')
+ if(!size||!stock(i,size))return
+ purchase.select(i,size)
+ chosen.add(i)
+ writeShopping()
+}
+
+;
+// Локальная модель одной вкладки. Храним только краткую сводку по публикации.
+const recommendations=(()=>{
+ const key='loreco.feed.attention.v1'
+ const seen=new Map()
+ const traits=posts.map(([author,,,products],id)=>({
+  author,products,brands:[...new Set(products.map(i=>goods[i][0]))],
+  topics:categories.filter(c=>products.some(n=>c[3].includes(n))).map(c=>c[0]),
+  styles:Object.keys(looks).filter(k=>looks[k].includes(id)),video:isClip(id)
+ }))
+ try{
+  if(new URLSearchParams(location.search).has('reset'))sessionStorage.removeItem(key)
+  for(const [i,v] of JSON.parse(sessionStorage.getItem(key)||'[]')){
+   if(Number.isInteger(i)&&posts[i]&&[1,2].includes(v?.level)&&Number.isFinite(v.time))seen.set(i,v)
+  }
+ }catch{}
+ function persist(){try{sessionStorage.setItem(key,JSON.stringify([...seen]))}catch{}}
+ let snapshot=null,active=null
+ function observe(){
+  if(document.hidden||main.hidden||main.inert||dlg.open||mode!=='app'||!dev.classList.contains('mediaPage')){
+   active=null;return
+  }
+  const bounds=main.getBoundingClientRect(),reel=route.startsWith('video:')
+  let focus=null,fraction=.59
+  for(const el of main.querySelectorAll(reel?'.slide[aria-hidden="false"] video':'.entry .mediaBox')){
+   const rect=el.getBoundingClientRect()
+   const height=Math.min(rect.bottom,bounds.bottom-(reel?0:60))-Math.max(rect.top,bounds.top+(reel?0:48))
+   const part=height/Math.max(1,Math.min(rect.height,bounds.height-(reel?0:108)))
+   if(part>fraction){fraction=part;focus=el}
+  }
+  if(!focus){active=null;return}
+  const id=+focus.closest('[data-post]').dataset.post
+  const video=reel?focus:focus.querySelector('video'),photo=focus.querySelector('img.photo')
+  if(video?(video.paused||video.seeking||video.readyState<2):!photo?.naturalWidth){active=null;return}
+  const now=performance.now()
+  if(active?.el!==focus||now-active.at>750){
+   active={el:focus,at:now,position:video?.currentTime,seconds:0,level:0};return
+  }
+  const dt=(now-active.at)/1000
+  active.at=now
+  if(video){
+   let diff=video.currentTime-active.position
+   if(diff<0&&video.loop)diff+=video.duration
+   active.position=video.currentTime
+   if(!(diff>0&&diff<dt*1.8+.15))return
+   active.seconds+=Math.min(dt,diff)
+  }else active.seconds+=dt
+  const long=video?Math.max(3,Math.min(12,video.duration*.7)):8
+  const level=active.seconds>=long?2:active.seconds>=(video?2:3)?1:0
+  if(level<=active.level)return
+  active.level=level
+  logView((isClip(id)?'video:':'post:')+id)
+  const prior=seen.get(id)
+  seen.set(id,{level:Math.max(level,prior?.level||0),time:Date.now()})
+  persist()
+ }
+ document.addEventListener('visibilitychange',()=>{active=null})
+ window.addEventListener('pagehide',()=>{active=null})
+
+ const overlap=(a,b)=>a.some(x=>b.includes(x))
+ function affinity(a,b){
+  return (a.author===b.author?1.5:0)+(overlap(a.products,b.products)?1.6:0)+
+   (overlap(a.brands,b.brands)?1:0)+(overlap(a.topics,b.topics)?1.4:0)+
+   (overlap(a.styles,b.styles)?.65:0)+(a.video===b.video?.35:0)
+ }
+ function rank(answers=preferences){
+  const base=prioritize(feedOrder,j=>posts[j][3],answers)
+  if(!(seen.size||likes.size||saved.size||following.size||concealed.size))return base
+  const now=Date.now()
+  const signals=traits.map((_,i)=>{
+   if(concealed.has(i))return -1
+   const view=seen.get(i)
+   const weight=view?view.level*.48*Math.pow(.5,Math.max(0,now-view.time)/86400000):0
+   return weight+Number(likes.has(i))*1.4+Number(saved.has(i))*2.1
+  })
+  const scores=traits.map((t,id)=>{
+   if(concealed.has(id))return -100
+   const pos=base.indexOf(id)
+   const prior=4/(1+pos/6)+(answers?.[0].some(k=>t.topics.includes(k))?1.6:0)
+   const author=following.has('author:'+t.author),brand=t.brands.some(b=>following.has('brand:'+b))
+   let related=0
+   signals.forEach((weight,j)=>{if(j!==id&&weight)related+=weight*affinity(t,traits[j])})
+   const recent=seen.get(id)
+   const repeat=recent&&now-recent.time<1800000?3:0
+   return prior+Number(author)*6+Number(brand)*5+8*Math.tanh(related/9)-repeat-(likes.has(id)||saved.has(id)?2:0)
+  })
+  const order=[],pool=new Set(base)
+  while(pool.size){
+   let pick,best=-Infinity
+   for(const id of pool){
+    const last=traits[order.at(-1)],t=traits[id]
+    let score=scores[id]
+    if(last){
+     if(t.author===last.author)score-=3
+     if(overlap(t.products,last.products))score-=3
+     if(overlap(t.brands,last.brands))score-=1
+    }
+    if(score>best){best=score;pick=id}
+   }
+   order.push(pick);pool.delete(pick)
+  }
+  return order
+ }
+ function explain(){
+  const viewed=[...seen.keys()],movies=viewed.filter(isClip).length
+  const next=rank().find(id=>!concealed.has(id))
+  const names=[...following].map(code=>profileData(code).name).map(esc)
+  panel('Как меняется лента','<section class="sheetText"><h3>В этой вкладке</h3><p>Просмотрено постов — '+(viewed.length-movies)+' · Роликов — '+movies+'<br>Лайков — '+likes.size+' · Сохранений — '+saved.size+'</p>'+
+   (names.length?'<p>Подписки · '+names.join(', ')+'</p>':'')+
+   '<p>Чем дольше вы смотрите публикацию, тем чаще предлагаем похожие. Лайки и сохранения влияют сильнее. Подписки дают приоритет авторам и брендам.</p>'+
+   (next===undefined?'':'<h3>После обновления первой будет публикация</h3><p>'+esc(authors[posts[next][0]])+' · '+esc(posts[next][2])+'</p>')+
+   '</section>'+btn('feed','Обновить ленту','cta')+(seen.size?btn('forgetViews','Очистить историю просмотров','soft'):''))
+ }
+ return {
+  rank,explain,start:()=>setInterval(observe,250),
+  list:()=>snapshot??(snapshot=rank()),
+  refresh:(order=null)=>{snapshot=order;active=null},
+  forget:(silent=false)=>{personalWrite('recent',[]);seen.clear();persist();active=null;if(!silent)explain()}
+ }
+})()
+
+;
+function arrival(time,index=0){
+ const date=new Date(time||Date.now())
+ date.setDate(date.getDate()+2+index)
+ return date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})
+}
+function deliveryDates(items,time,split=true){
+ const count=split?new Set(items.map(l=>goods[l.id][0])).size:1
+ return count<=1?arrival(time):arrival(time)+' — '+arrival(time,count-1)
+}
+// Одна строка принадлежит одной посылке. Полученные и отменённые единицы не пересекаются.
+function deliveryBook(o){
+ const packs=[],lines=o.items.map((l,i)=>{
+  const brand=o.split?goods[l.id][0]:-1
+  let p=packs.find(x=>x.brand===brand)
+  if(!p){p={brand,index:packs.length,rows:[],ready:false};packs.push(p)}
+  const r={i,l,p,taken:l.status==='transit'?0:l.quantity,voided:0,paid:0,
+   get left(){return l.quantity-this.taken-this.voided}}
+  p.rows.push(r);return r
+ })
+ const due=()=>lines.reduce((n,r)=>n+(r.voided-r.paid)*r.l.unit,0)
+ const paid=()=>lines.reduce((n,r)=>n+r.paid*r.l.unit,0)
+ const title=p=>packs.length>1?'Посылка '+(p.index+1)+' · '+brands[p.brand]:'Заказ'
+ const status=rows=>{
+  if(rows.some(r=>r.left))return rows.some(r=>r.left&&r.p.ready)?'ready':'transit'
+  if(rows.some(r=>r.taken))return 'received'
+  return rows.some(r=>r.voided>r.paid)?'cancel':'paid'
+ }
+ function apply({type,index:i,qty}){
+  const p=packs[i],r=lines[i]
+  switch(type){
+   case 'delay':
+    if(!p||p.ready||p.delayed||!p.rows.some(r=>r.left))return
+    p.delayed=true;return title(p)+' · Новый срок '+arrival(o.created,i+1)
+   case 'ready':
+    if(!p||p.ready||!p.rows.some(r=>r.left))return
+    p.ready=true;return title(p)+' · Можно забирать'
+   case 'received':
+    if(!p?.ready||!p.rows.some(r=>r.left))return
+    for(const row of p.rows)row.taken+=row.left
+    return title(p)+' · Получено'
+   case 'take':case 'void':
+    if(!r||!Number.isInteger(qty)||qty<1||qty>r.left||type==='take'&&!r.p.ready)return
+    if(type==='take')r.taken+=qty
+    else r.voided+=qty
+    return (type==='take'?'Получено':'Отменено')+' · '+goods[r.l.id][1]+' · '+qty+' шт. · '+price(qty*r.l.unit)
+   case 'cancel':
+    if(lines.some(r=>r.taken)||!lines.some(r=>r.left))return
+    for(const row of lines)row.voided+=row.left
+    return 'Заказ отменён'
+   case 'paid':{
+    const sum=due()
+    if(!sum)return
+    for(const row of lines)row.paid=row.voided
+    return 'Возврат за отмену · '+price(sum)}
+  }
+ }
+ return {packs,lines,due,paid,status,title,apply}
+}
+
+;
+const deskMode=false
+const notices=(()=>{
+ const key=()=>shoppingKey===baseKey?'loreco.demo.read.v1':shoppingKey+'.read'
+ function read(){
+  try{const rows=JSON.parse(localStorage.getItem(key()));return Array.isArray(rows)?new Set(rows):new Set()}catch{return new Set()}
+ }
+ function rows(){
+  const seen=read()
+  return purchase.orders.flatMap(o=>afterSales.journal(o).events.map((e,n)=>{
+   const token=[o.id,o.created||0,n,e.time||0].join('-')
+   return {...e,token,id:o.id,unread:!seen.has(token)}
+  }).reverse()).concat(watchData.events.map(e=>({...e,unread:!seen.has(e.token)}))).sort((a,b)=>(b.time||0)-(a.time||0))
+ }
+ function button(){
+  const n=rows().filter(e=>e.unread).length
+  return btn('notices','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 2 4 0"/></svg><span>Уведомления</span>'+(n?'<b>'+n+'</b>':icon('forward')),'notify')
+ }
+ function show(){
+  const list=rows()
+  panel('Уведомления',(list.some(e=>e.unread)?btn('notices:all','Прочитать все','soft'):'')+
+   (list.map(e=>btn('notices:'+e.id+':'+e.token,'<small>'+(typeof e.id==='string'?'Товар':'Заказ № '+e.id)+(e.time?' · '+new Date(e.time).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+'</small>'+esc(e.text),'notice'+(e.unread?' fresh':''))).join('')||'<p>Здесь появятся изменения по заказам, ответы поддержки и новости товаров, которые вы отслеживаете.</p>'))
+ }
+ function handle(a){
+  const [,id,token]=a.split(':')
+  if(!id)return show()
+  const list=rows()
+  if(token&&!list.some(e=>e.token===token&&String(e.id)===id))return show()
+  try{localStorage.setItem(key(),JSON.stringify(list.filter(e=>!e.unread||id==='all'||e.token===token).map(e=>e.token)))}catch{warnStorage()}
+  if(id==='all'){go(route,true,main.scrollTop,0);show()}
+  else if(id.startsWith('item')){
+   const row=list.find(e=>e.token===token),i=Number(id.slice(4))
+   if(row?.size&&stock(i,row.size)){purchase.select(i,row.size);chosen.add(i);writeShopping()}
+   source=null;go('item:'+i)
+  }
+  else if(purchase.find(+id))go('receipt:'+id)
+  else go('orders',true)
+ }
+ window.addEventListener('storage',e=>{
+  if(e.key===key()&&icons){
+   if(dlg.open&&dlg.querySelector('.notice'))show()
+   else if(!dlg.open&&['orders','account'].includes(route))go(route,true,main.scrollTop,0)
+  }
+ })
+ return {button,handle,show,unread:()=>rows().some(e=>e.unread),get key(){return key()}}
+})()
+function deskList(){
+ const tickets=purchase.orders.flatMap(o=>afterSales.journal(o).tickets.map((t,i)=>({o,t,i}))).sort((a,b)=>Number(b.t.open)-Number(a.t.open))
+ return topBar('Поддержка')+'<div class="buyBody parcels"><small>Локальные обращения в этом браузере</small>'+
+ (tickets.map(({o,t,i})=>btn('operator:'+o.id+':'+i,'<small>Заказ № '+o.id+' · Обращение № '+(i+1)+'</small>'+esc(t.subject)+'<small>'+(t.open?'Нужен ответ':'Есть ответ')+'</small>','notice'+(t.open?' fresh':''))).join('')||'<p>Пока нет обращений</p>')+'</div>'
+}
+const validPhoto=s=>typeof s==='string'&&s.length<=170000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(s)
+function photoStrip(images){
+ return '<div class="evidence">'+images.filter(validPhoto).map((src,i)=>'<button type="button" class="enlargePhoto" aria-label="Открыть фото '+(i+1)+'"><img src="'+src+'" alt="Фото к обращению"></button>').join('')+'</div>'
+}
+function enablePhotos(root){
+ root.addEventListener('click',e=>{
+  const button=e.target.closest('.enlargePhoto')
+  if(!button)return
+  const open=button.classList.toggle('expandedPhoto')
+  button.setAttribute('aria-label',open?'Свернуть фото':'Открыть фото')
+ })
+}
+function attachPhotos(root,images,save){
+ const area=root.querySelector('.attach')
+ if(!area)return
+ const input=area.querySelector('input'),output=area.querySelector('section'),status=area.querySelector('small'),send=root.querySelector('.cta')
+ function paint(){
+  output.innerHTML=photoStrip(images)
+  output.querySelectorAll('.enlargePhoto').forEach((b,i)=>{
+   const wrap=document.createElement('div')
+   b.replaceWith(wrap);wrap.append(b)
+   const remove=document.createElement('button')
+   remove.type='button';remove.textContent='Убрать';remove.setAttribute('aria-label','Убрать фото '+(i+1))
+   remove.onclick=()=>{images.splice(i,1);paint();save()}
+   wrap.append(remove)
+  })
+  input.disabled=images.length>=3
+  area.querySelector('label').hidden=input.disabled
+  status.textContent=images.length?'Прикреплено '+images.length+' из 3':'До 3 фото · JPEG, PNG или WebP · до 8 МБ каждое'
+ }
+ paint()
+ input.onchange=async()=>{
+  const files=[...input.files];input.value=''
+  if(!files.length)return
+  if(files.length+images.length>3){status.textContent='Можно прикрепить не больше трёх фото';return}
+  send.disabled=true;input.disabled=true;status.textContent='Подготовка фото…'
+  const batch=[]
+  try{
+   for(const f of files){
+    if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024)throw Error()
+    const bitmap=await createImageBitmap(f)
+    try{
+     const ratio=Math.min(1,800/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas')
+     canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio))
+     const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height)
+     let data
+     for(const q of [.78,.55,.35,.2]){data=canvas.toDataURL('image/jpeg',q);if(validPhoto(data))break}
+     if(!validPhoto(data))throw Error()
+     batch.push(data)
+    }finally{bitmap.close()}
+   }
+   if(root.isConnected){images.push(...batch);paint();save()}
+  }catch{status.textContent='Фото не добавлены. Выберите JPEG, PNG или WebP до 8 МБ.'}
+  finally{input.disabled=images.length>=3;send.disabled=false}
+ }
+}
+
+;
+// Журнал хранится внутри заказа. Суммы и доступное количество вычисляются из его исходных строк.
+const afterSales=(()=>{
+ const reasons=['Не подошёл размер','Не подошёл товар','Есть повреждение','Пришёл другой товар']
+ const topics=['Где посылка?','Проблема при получении','Не пришли деньги','Другой вопрос']
+ const labels={transit:'В пути',ready:'Можно забирать',received:'Получено',cancel:'Заказ отменён',paid:'Деньги возвращены',request:'Заявка на проверке',approved:'Возврат одобрен',sent:'Товар на проверке',rejected:'В возврате отказано',pending:'Деньги в пути',dispute:'Решение оспорено'}
+ const date=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+ const validText=(s,min=1)=>typeof s==='string'&&s.trim().length>=min&&s.length<=500
+ const ref=(o,i)=>'LR '+o.id+'–'+(i+1)
+ function journal(o){
+  const book=deliveryBook(o)
+  const claims=[],tickets=[],events=[{text:'Заказ оформлен · '+price(o.total),time:o.created}]
+  const delivered=l=>book.lines[o.items.indexOf(l)].taken>0
+  const remaining=i=>book.lines[i].taken-claims.filter(c=>c.line===i).reduce((n,c)=>n+c.qty,0)
+  o.items.forEach((l,line)=>{
+   if(['requested','refunded'].includes(l.status))claims.push({steps:[[l.status==='refunded'?'credit':'request',null]],line,qty:l.quantity,stage:l.status==='refunded'?'paid':'request',reason:'Заявка из предыдущей версии'})
+  })
+  function apply(e){
+   if(!e||!Number.isSafeInteger(e.time)||e.time<0||e.time>8640000000000000)return false
+   const {type,index:i,qty,value,note}=e
+   if(!Number.isSafeInteger(i)||i<0)return false
+   const c=claims[i],l=o.items[i],t=tickets[i]
+   let text=''
+   switch(type){
+    case 'delay':case 'ready':case 'received':case 'cancel':case 'paid':case 'take':case 'void':
+     text=book.apply(e);if(!text)return false;break
+    case 'request':
+     if(!l||!delivered(l)||!Number.isInteger(qty)||qty<1||qty>remaining(i)||!reasons.includes(value))return false
+     claims.push({steps:[[type,e.time]],line:i,qty,stage:type,reason:value})
+     text=ref(o,claims.length-1)+' · '+goods[l.id][1]+' · '+qty+' шт. · '+value;break
+    case 'approved':case 'sent':case 'rejected':case 'pending':case 'credit':{
+     const from={approved:['request'],sent:['approved'],rejected:['request','sent'],pending:['sent'],credit:['pending']}
+     if(!c||!from[type].includes(c.stage))return false
+     if(type==='sent')c.handed=true
+     c.steps.push([type,e.time])
+     c.stage=type==='credit'?'paid':type
+     text=ref(o,i)+' · '+labels[c.stage]+' · '+price(o.items[c.line].unit*c.qty);break}
+    case 'ask':case 'dispute':
+     if(!validText(note,3)||type==='ask'&&!topics.includes(value)||type==='dispute'&&c?.stage!=='rejected')return false
+     if(type==='dispute'){c.steps.push([type,e.time]);c.stage=type}
+     tickets.push({subject:type==='ask'?value:'Спор по '+ref(o,i),claim:type==='dispute'?i:null,messages:[note],photos:[e.photos],open:true})
+     text='Обращение №'+tickets.length+' · '+tickets.at(-1).subject;break
+    case 'follow':
+     if(!t||!validText(note,3))return false
+     t.photos[t.messages.length]=e.photos;t.messages.push(note);t.open=true;text='Дополнение к обращению №'+(i+1);break
+    case 'reply':
+     if(!t?.open)return false
+     t.open=false
+     if(t.claim!==null&&claims[t.claim].stage==='dispute'){
+      claims[t.claim].steps.push(['reply',e.time])
+      claims[t.claim].stage=claims[t.claim].handed?'pending':'approved'
+      t.messages.push(claims[t.claim].handed?'После повторной проверки деньги направлены в банк. Проверьте зачисление в заявке.':'Повторная проверка завершена. Возврат одобрен. Откройте заявку в заказе, чтобы узнать, как передать товар.')
+     }else t.messages.push(['Проверьте последний статус и адрес в разделе «Отследить заказ». Если посылки нет в пункте, дополните обращение.','Попросите сотрудника сверить состав заказа и укажите в ответе, какой товар отсутствует или повреждён.','Проверьте сумму и статус по каждой заявке в заказе. Если статус «Деньги возвращены», а зачисления нет, дополните обращение.','Уточните, с каким товаром возникла проблема и что произошло. Не указывайте платёжные данные.'][topics.indexOf(t.subject)]||'Решение по спору доступно в заказе.')
+     const answer=t.messages.pop();t.messages.push({answer:validText(note,3)?note:answer});text='Ответ поддержки · №'+(i+1);break
+    default:return false
+   }
+   const pack=['delay','ready','received'].includes(type)?i:['take','void'].includes(type)?book.lines[i].p.index:null
+   events.push({text,time:e.time,pack});return true
+  }
+  for(const event of o.activity||[])apply(event)
+  const shipping=book.status(book.lines)
+  const refund=()=>book.paid()+claims.reduce((sum,c)=>sum+(c.stage==='paid'?o.items[c.line].unit*c.qty:0),0)
+  const title=()=>shipping==='cancel'?'Заказ отменён':refund()===o.total?'Деньги возвращены':shipping!=='received'?(book.lines.some(r=>r.taken)?'Частично получен':book.lines.some(r=>r.voided)?'Частично отменён':labels[shipping]):claims.some(c=>!['paid','rejected'].includes(c.stage))?'Идёт возврат':refund()?'Частичный возврат':claims.length?'В возврате отказано':'Заказ получен'
+  return {shipping,book,claims,tickets,events,remaining,delivered,apply,refund,title}
+ }
+ const action=(key,title,cls='soft')=>btn('after:'+key,title,cls)
+ function list(){
+  return topBar('Мои заказы')+'<div class="buyBody parcels">'+notices.button()+(purchase.orders.map(o=>{
+   const j=journal(o)
+   return btn('receipt:'+o.id,'<small>'+orderName(o)+(o.created?' · '+date(o.created):'')+'</small><strong>'+j.title()+icon('forward')+'</strong>'+listDates(o,j)+'<span class="products">'+o.items.slice(0,4).map(l=>pic(l.id)).join('')+'</span>'+pair(quantity(o.items.reduce((n,l)=>n+l.quantity,0)),'<b>'+price(o.total)+'</b>')+(j.refund()?'<small>Возвращено '+price(j.refund())+'</small>':''),'parcel')
+  }).join('')||'<h2>Пока нет заказов</h2><p>Вход через '+currentProfile()+'. Если вы уже покупали здесь, выберите тот же способ входа, что и при оформлении.</p>'+btn('catalog','В каталог','cta')+btn('switchProfile','Войти в другой аккаунт','soft'))+'</div>'
+ }
+ function detail(o){
+  if(!o)return list()
+  const j=journal(o),state=j.shipping,refund=j.refund(),cancelled=['cancel','paid'].includes(state)
+  const open=['transit','ready'].includes(state)
+  const banner=(note,value)=>'<div class="amount"><small>'+note+'</small><strong>'+value+'</strong></div>'
+  const book=j.book
+  const eta=p=>arrival(o.created,p.index+(p.delayed?1:0))
+  const shipping=open?'<div class="delivery">'+icon('pin')+'<div>'+address(esc(o.address||points[0]),book.packs.length>1?'Сроки по посылкам ниже':state==='ready'?'Готово к выдаче':eta(book.packs[0]))+'<small>Ежедневно с 9:00 до 21:00</small></div></div>':''
+  const lines=book.packs.map(p=>{
+   const status=book.status(p.rows),suffix=p.index?':'+p.index:''
+   const returned=p.rows.every(r=>!r.left&&r.voided===r.paid&&j.claims.filter(c=>c.line===r.i&&c.stage==='paid').reduce((n,c)=>n+c.qty,0)===r.taken)
+   const subtitle=returned?'Деньги возвращены':status==='received'&&p.rows.some(r=>r.voided)?'Получено частично':labels[status]
+   const title=book.packs.length>1?'<h2>'+book.title(p)+'</h2><small>'+subtitle+(status==='transit'?' · '+eta(p):'')+'</small>':''
+   const controls=['transit','ready'].includes(status)?action('track'+suffix,book.packs.length>1?'Отследить посылку':'Отследить заказ','cta')+(status==='ready'?action('pickup'+suffix,'Как получить'):''):''
+   return title+controls+p.rows.map(({l,i,taken,voided,left})=>'<section class="parcelLine">'+btn('item:'+l.id,pic(l.id)+'<span>'+esc(goods[l.id][1])+'<small>'+variant(l)+'</small></span><b>'+price(l.quantity*l.unit)+'</b>','ordered')+
+    (voided||taken&&left?'<small>'+[taken?'Получено '+taken:'',voided?'Отменено '+voided:'',left?'Осталось '+left:''].filter(Boolean).join(' · ')+'</small>':'')+
+    (left&&(book.lines.length>1||l.quantity>1)?(p.ready?action('take:'+i,'Получить отдельно'):'')+action('void:'+i,'Отменить позицию','quiet'):'')+
+    j.claims.map((c,n)=>c.line===i?action('claim:'+n,'<span>'+ref(o,n)+' · '+c.qty+' шт.</span><b>'+labels[c.stage]+'</b>'+icon('forward'),'claimRow'):'').join('')+
+    (taken?reviewLink(o,i):'')+
+    (j.remaining(i)?action('return:'+i,'Вернуть товар'+(j.remaining(i)<l.quantity?' · доступно '+j.remaining(i)+' шт.':'')):'')+'</section>').join('')
+  }).join('')
+  return topBar(orderName(o))+'<div class="buyBody parcels"><h1>'+j.title()+'</h1>'+
+   (refund||cancelled?banner(state==='cancel'?'К возврату по СБП':'Возвращено из '+price(o.total),price(state==='cancel'?book.due():refund)):'')+
+   shipping+(book.due()?action('bank','Проверить зачисление · '+price(book.due()),'cta'):'')+
+   lines+pair('Оплачено по СБП','<b>'+price(o.total)+'</b>')+
+   (refund?pair('После возврата','<b>'+price(o.total-refund)+'</b>'):'')+
+   (!open&&o.address?'<small>'+esc(o.address)+'</small>':'')+
+   (!cancelled&&(o.customer||o.phone)?'<small>'+esc([o.customer,o.phone].filter(Boolean).join(' · '))+'</small>':'')+
+   action('history','История заказа')+j.tickets.map((t,n)=>action('ticket:'+n,'<span>Обращение №'+(n+1)+'</span><b>'+(t.open?'На рассмотрении':'Есть ответ')+'</b>'+icon('forward'),'claimRow')).join('')+
+   action('help','Связаться с поддержкой')+(open&&!o.items.some(j.delivered)?action('cancel','Отменить заказ','quiet'):'')+'</div>'
+ }
+ const drafts=new Map()
+ let busy=false
+ function handle(a,b){
+  const [,k,num='0',type]=a.split(':'),i=Number(num),id=Number(route.split(':')[1]),o=purchase.find(id)
+  if(busy||!o||!route.startsWith('receipt:'))return
+  const j=journal(o),l=o.items[i],c=j.claims[i],t=j.tickets[i]
+  const command=(event,title,cls='cta')=>action('do:'+i+':'+event,title,cls)
+  const demo='<small>Без списания и зачисления денег</small>'
+  const draftKey=event=>[o.id,o.created,event,i].join(':')
+  function show(title,body){
+   panel(title,'<div class="parcelSheet">'+body+'</div>')
+   const root=dlg.querySelector('.parcelSheet')
+   enablePhotos(root)
+   const input=dlg.querySelector('textarea')
+   if(!input)return
+   const key=draftKey(dlg.querySelector('.cta').dataset.a.split(':').pop())
+   const select=dlg.querySelector('select')
+   const draft=drafts.get(key)
+   if(draft){input.value=draft.text;if(select)select.value=draft.topic}
+   root.photos=draft?.photos?.slice()||[]
+   input.oninput=()=>drafts.set(key,{text:input.value,topic:select?.value,photos:root.photos})
+   attachPhotos(root,root.photos,input.oninput)
+   if(select)select.onchange=input.oninput
+  }
+  if(k==='do'){
+   const form=dlg.querySelector('.parcelSheet')
+   if(!b||!form?.contains(b))return
+   const note=form.querySelector('textarea')?.value.trim()
+   if(note!==undefined&&!validText(note,3)){
+    form.querySelector('[role=alert]').textContent='Опишите ситуацию хотя бы в трёх символах'
+    form.querySelector('textarea').focus();return
+   }
+   const e={type,index:i,time:Date.now(),qty:Number(form.querySelector('[name=qty]')?.value||1),value:form.querySelector('[name=reason]')?.value,note,photos:form.photos?.slice()}
+   const expected=shoppingSnapshot
+   function refresh(){go('receipt:'+id,true,main.scrollTop,0)}
+   function commit(){
+    if(!b.isConnected||!dlg.open||purchase.find(id)!==o||route!=='receipt:'+id)return
+    const raw=localStorage.getItem(shoppingKey)
+    if(raw!==expected){
+     readShopping(raw);refresh();show('Статус изменился','<p>Проверьте актуальные данные перед повтором.</p>'+action('done','Понятно'));return
+    }
+    if(!j.apply(e))return
+    o.activity=[...(o.activity||[]),e]
+    if(!writeShopping()){o.activity.pop();throw Error('storage')}
+    drafts.delete(draftKey(type))
+    refresh();busy=false
+    if(['request','approved','sent','pending','rejected','credit'].includes(type))handle('after:claim:'+(type==='request'?j.claims.length-1:i))
+    else if(['ask','follow','dispute','reply'].includes(type))handle('after:ticket:'+(['ask','dispute'].includes(type)?j.tickets.length-1:i))
+    else main.scrollTop=0
+   }
+   busy=true;b.disabled=true
+   const task=navigator.locks?navigator.locks.request(shoppingKey,commit):Promise.resolve().then(commit)
+   task.catch(()=>{
+    if(b.isConnected){form.querySelector('[role=alert]')?.remove();const msg=document.createElement('p');msg.setAttribute('role','alert');msg.textContent='Изменение не сохранено. Проверьте хранилище браузера и повторите.';b.before(msg)}
+   }).finally(()=>{busy=false;b.disabled=false})
+   return
+  }
+  const options=values=>'<label>Причина<select name="reason">'+values.map(v=>'<option>'+v+'</option>').join('')+'</select></label>'
+  const message='<label>Сообщение<textarea maxlength="500" placeholder="Что произошло?"></textarea></label><small>Без личных и платёжных данных. Видно только на этом устройстве.</small><div class="attach"><section></section><label>Прикрепить фото<input type="file" multiple accept="image/jpeg,image/png,image/webp"></label><small role="status"></small></div><small role="alert"></small>'
+  const history=only=>'<ol>'+j.events.filter((e,n)=>only===undefined||!n||e.pack===only).reverse().map(e=>'<li>'+esc(e.text)+(e.time?'<small>'+date(e.time)+'</small>':'')+'</li>').join('')+'</ol>'
+  const pack=j.book.packs[i]
+  switch(k){
+   case 'done':dismissPanel();break
+   case 'history':show('История заказа',history()+action('done','К заказу'));break
+   case 'track':show(j.book.title(pack)+' · '+labels[j.book.status(pack.rows)],'<p>'+esc(o.address||points[0])+(pack.ready?'':' · '+arrival(o.created,i+(pack.delayed?1:0)))+'</p>'+history(i)+(!pack.ready?demo+command('ready','Проверить статус')+(pack.delayed||j.book.packs.length===1?'':command('delay','Задержка на день','soft')):action('pickup:'+i,'Как получить','cta')));break
+   case 'pickup':show('Получение заказа','<p>Сообщите сотруднику номер заказа '+id+' в пункте по адресу '+esc(o.address||points[0])+'. Проверьте товары и размеры.</p>'+pack.rows.filter(r=>r.left).map(r=>pair(esc(goods[r.l.id][1])+' '+r.l.size,r.left+' шт.')).join('')+'<p>Если забрали часть, выберите «Получить отдельно» у нужного товара в заказе.</p>'+command('received','Получить всё из посылки')+action('help','Проблема с выдачей'));break
+   case 'cancel':show('Отменить заказ?','<p>Отменятся все оставшиеся товары. Всего к возврату по СБП '+price(o.total-j.book.paid())+'. Отмену нельзя будет отозвать.</p>'+command('cancel','Да, отменить заказ')+action('done','Оставить заказ'));break
+   case 'bank':show('Деньги в пути','<p>Возврат по СБП · '+price(j.book.due())+'</p>'+demo+command('paid','Проверить зачисление')+action('help','Деньги не пришли'));break
+   case 'void':case 'take':{
+    const max=j.book.lines[i].left
+    if(!max)return
+    const cancel=k==='void'
+    show(cancel?'Отменить позицию?':'Получить отдельно', '<p>'+esc(goods[l.id][1])+' '+l.size+'</p>'+
+     (max>1?'<label>Количество<input name="qty" type="number" min="1" max="'+max+'" value="1" inputmode="numeric"></label>':'')+
+     '<p role="status"></p><small>'+(cancel?'После подтверждения отмену нельзя отозвать.':'Подтвердите только те товары, которые забрали.')+'</small>'+command(k,cancel?'Подтвердить отмену':'Подтвердить получение')+action('done','Назад'))
+    const input=dlg.querySelector('[name=qty]')
+    function update(){
+     const n=input?Number(input.value):1,ok=Number.isInteger(n)&&n>=1&&n<=max
+     dlg.querySelector('[role=status]').textContent=ok?(cancel?'К возврату · ':'Сумма · ')+price(l.unit*n):'Укажите от 1 до '+max+' шт.'
+     dlg.querySelector('.cta').disabled=!ok
+    }
+    if(input)input.oninput=update
+    update();break}
+   case 'return':{
+    if(!l||!j.remaining(i))return
+    const max=j.remaining(i)
+    show('Вернуть товар','<p>'+esc(goods[l.id][1])+' · '+variant(l)+'</p>'+options(l.size?reasons:reasons.slice(1))+
+    (max>1?'<label>Количество<input type="number" name="qty" min="1" max="'+max+'" value="1" inputmode="numeric"></label>':'')+
+    '<p role="status">К возврату · '+price(l.unit)+'</p>'+command('request','Отправить заявку')+action('done','Назад'))
+    const input=dlg.querySelector('[name=qty]')
+    if(input)input.oninput=()=>{
+     const n=Number(input.value),ok=Number.isInteger(n)&&n>0&&n<=max
+     dlg.querySelector('[role=status]').textContent=ok?'К возврату · '+price(n*l.unit):'Укажите от 1 до '+max+' шт.'
+     dlg.querySelector('.cta').disabled=!ok
+    };break}
+   case 'claim':{
+    if(!c)return
+    const line=o.items[c.line]
+    const last=c.steps.at(-1)[1],days={request:2,approved:7,sent:3,pending:5,dispute:3}[c.stage]
+    const due=last+days*86400000
+    const progress='<ol class="claimSteps">'+c.steps.map(([stage,time])=>'<li>'+({credit:'Деньги возвращены',reply:'Поддержка ответила'}[stage]||labels[stage])+(time?'<small>'+date(time)+'</small>':'')+'</li>').join('')+'</ol>'+
+     (days&&last?'<p>'+(Date.now()>due?'Срок прошёл':c.stage==='approved'?'Передайте товар до':'Следующее обновление до')+' '+date(due)+'</p>':'')
+
+    const body={
+     request:demo+command('approved','Проверить решение')+command('rejected','Получить отказ','soft'),
+     approved:'<p>Упакуйте товар и передайте в пункт выдачи по адресу '+esc(o.address||points[0])+'. Назовите номер заявки и сохраните квитанцию.</p>'+command('sent','Я передал товар'),
+     sent:demo+command('pending','Проверить решение')+command('rejected','Получить отказ','soft'),
+     pending:demo+command('credit','Проверить зачисление'),
+     paid:'<p>Возврат по СБП завершён.</p>',
+     rejected:'<p>Не удалось сверить артикул с заказом. Если вы не согласны, опишите ситуацию поддержке.</p>'+action('appeal:'+i,'Оспорить решение','cta'),
+     dispute:action('ticket:'+j.tickets.findIndex(x=>x.claim===i),'Открыть спор','cta')
+    }
+    show(labels[c.stage],'<small>'+ref(o,i)+'</small><p>'+esc(goods[line.id][1])+' · '+c.qty+' шт. · '+price(c.qty*line.unit)+'</p><p>'+esc(c.reason)+'</p>'+progress+body[c.stage]+(days?action('help','Помощь с возвратом'):'')+action('done','К заказу'));break}
+   case 'help':show('Помощь с заказом',options(topics)+message+command('ask','Создать обращение'));break
+   case 'appeal':show('Оспорить решение','<p>'+ref(o,i)+'</p>'+message+command('dispute','Отправить на пересмотр'));break
+   case 'ticket':
+    if(!t)return
+    show('Обращение №'+(i+1),'<b>'+esc(t.subject)+'</b>'+t.messages.map((m,n)=>'<p><small>'+(typeof m==='string'?'Вы':'Поддержка')+'</small>'+esc(typeof m==='string'?m:m.answer)+'</p>'+(Array.isArray(t.photos[n])?photoStrip(t.photos[n]):'')).join('')+
+    (deskMode?(t.open?'<label>Ответ поддержки<textarea maxlength="500"></textarea></label><small role="alert"></small>'+(t.claim!==null?'<small>При ответе спор будет одобрен.</small>':'')+command('reply','Ответить локально'):''):(t.open?demo+command('reply','Проверить ответ'):action('follow:'+i,'Дополнить обращение')))+
+    (t.claim!==null?action('claim:'+t.claim,'К заявке'):'')+action('done','К заказу'));break
+   case 'follow':show('Дополнить обращение',message+command('follow','Отправить'));break
+  }
+ }
+ return {journal,list,detail,handle}
+})()
+
+;
+const baseKey='loreco.demo.shopping.v1',sessionKey='loreco.profile.v2'
+function accountKey(id){return id==='0'?baseKey:baseKey+'.'+(id||'guest')}
+function initMember(){
+ try{
+  if(new URLSearchParams(location.search).has('reset'))localStorage.removeItem(sessionKey)
+  const id=deskMode?'0':localStorage.getItem(sessionKey)
+  signedIn=!!id
+  shoppingKey=accountKey(id)
+  if(!deskMode)addEventListener('storage',e=>{
+   if((e.key===sessionKey||e.key===null)&&shoppingKey!==accountKey(localStorage.getItem(sessionKey)))location.reload()
+  })
+ }catch{warnStorage()}
+}
+function signIn(id){
+ const guest=shoppingKey,previous=shoppingSnapshot,lines=purchase.lines(),sources=new Map(lineSources),startOrigin=origin
+ const sizes=[...chosen].map(i=>[i,purchase.sizeOf(i)])
+ try{
+  const key=accountKey(id),raw=localStorage.getItem(key)
+  if(lines.length&&localStorage.getItem(guest)!==previous)throw Error()
+  const recent=personalRead('recent',[])
+  shoppingKey=key
+  restoreWatch()
+  readShopping(raw)
+  for(const l of lines){
+   purchase.select(l.id,l.size)
+   for(let j=0;j<l.quantity;j++)purchase.add(l.id)
+   if(sources.get(l.key))lineSources.set(l.key,sources.get(l.key))
+  }
+  for(const [i,s] of sizes){chosen.add(i);purchase.select(i,s)}
+  if(startOrigin)origin=startOrigin
+  shoppingKey=key
+  localStorage.setItem(sessionKey,id)
+  if(!writeShopping())throw Error()
+  if(recent.length&&personalWrite('recent',[...new Set([...recent,...personalRead('recent',[])])].slice(0,60)))localStorage.removeItem(guest+'.recent')
+  localStorage.removeItem(guest)
+  signedIn=true
+  authorDesk.load()
+  const unsent=new Map(drafts)
+  restoreSocial()
+  unsent.forEach((v,k)=>drafts.set(k,v))
+  storeSocial()
+  return true
+ }catch{
+  shoppingKey=guest;restoreWatch();readShopping(previous);localStorage.removeItem(sessionKey);warnStorage();return false
+ }
+}
+function mailPage(existing){
+ panel(existing?'Войти':'Создать аккаунт','<form class="login" autocomplete="off"><p>Не используйте настоящую почту или пароль от других сервисов.</p><label>Электронная почта<input type="email" required maxlength="90" placeholder="name@example.com"></label><label>Пароль<input type="password" required minlength="8" maxlength="80" autocomplete="new-password" placeholder="От 8 символов"></label><small role="alert"></small><button class="cta" data-a="provider:mail" type="submit">'+(existing?'Войти и продолжить':'Создать аккаунт и продолжить')+'</button></form>'+btn(existing?'mail':'existing',existing?'Создать аккаунт':'Уже есть аккаунт? Войти')+btn('demoTerms:'+Number(existing),'Как хранятся данные','soft'),'loginBack')
+ const form=dlg.querySelector('form')
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const [email,password]=form.querySelectorAll('input'),err=form.querySelector('small'),submit=form.querySelector('button')
+  if(submit.disabled)return
+  submit.disabled=true
+  try{
+   const bytes=s=>new TextEncoder().encode(s),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')
+   const id=hex(await crypto.subtle.digest('SHA-256',bytes(email.value.trim().toLowerCase())))
+   const key='loreco.mail.'+id,record=JSON.parse(localStorage.getItem(key))
+   const salt=record?.salt||crypto.randomUUID()
+   const material=await crypto.subtle.importKey('raw',bytes(password.value),'PBKDF2',false,['deriveBits'])
+   const hash=hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(salt),iterations:210000,hash:'SHA-256'},material,256))
+   if(!form.isConnected||!dlg.open||!pending)return
+   if(existing&&record?.hash!==hash)err.textContent='Проверьте почту и пароль.'
+   else if(!existing&&localStorage.getItem(key))err.textContent='Профиль уже создан. Выберите вход.'
+   else{
+    if(!existing)localStorage.setItem(key,JSON.stringify({salt,hash}))
+    completeLogin(id)
+   }
+  }catch{err.textContent='Не удалось открыть профиль. Проверьте доступ к хранилищу браузера.'}
+  finally{submit.disabled=false}
+ }
+}
+function completeLogin(id){
+ const {action,y}=pending
+ const guestCount=purchase.count()
+ if(!signIn(id))return
+ pending=null
+ syncCartBadge()
+ syncClips()
+ if(action==='checkout'&&purchase.count()!==guestCount){
+  removedLine=null
+  go('cart',true,y,0)
+  if(checkStock())panel('Корзины объединены','<p>Добавили товары из вашего профиля. Проверьте количество и итоговую сумму перед оформлением.</p>'+btn('close','Проверить корзину','cta'))
+  return
+ }
+ // A guest asks to add a reaction. Do not undo it if the account already has it.
+ const [kind,value,added]=action.split(':')
+  if(kind==='quickHeart'){
+   bookmarks.add(+value)
+   storeSocial()
+   return sheetProduct(+value,!!+added)
+  }
+ if(kind==="favorite"&&bookmarks.has(+value)){go(route,true,y,0);return}
+ const existing={like:likes,save:saved,clipFollow:following}[kind]
+ if(existing?.has(kind==='clipFollow'?'author:'+value:+value)){
+  dlg.close()
+  const bar=main.querySelector('[data-post="'+value+'"] .bar')
+  if(bar)bar.innerHTML=actions(+value)
+  return
+ }
+ if(/^work(Open|Apply):/.test(action)){
+  go('account',true,y,0)
+  return workspace.action(action)
+ }
+ if(action.startsWith('comment:'))thread(+action.split(':')[1],true)
+ else{
+  dlg.close()
+  if(action==='accountLogin')go(route,true,y,0)
+  else act(action)
+  if(action!=='checkout'&&action!=='orders')main.scrollTop=y
+ }
+}
+
+;
+// Демонстрационные характеристики, индекс совпадает с goods.
+const spec=[
+ ['Голубой','Хлопок','Свободная посадка','Машинная стирка при 30 °C'],
+ ['Коричневый','Кожа','26 × 16 × 8 см','Регулируемый ремень, внутренний карман на молнии'],
+ ['Молочный','Вискоза','Длина 82 см','Расклешённый силуэт, потайная молния сбоку'],
+ ['Серебристый','Сталь','Ширина 35 мм','Разомкнутая форма для запястья 16–18 см'],
+ ['Лимонный','Хлопок','Прямой крой','Тонкая ткань и мягкий воротник для тёплой погоды'],
+ ['Натуральный','Лён','Удлинённая спинка','Лёгкая фактурная ткань, стирка при 30 °C'],
+ ['Коричневый','Замша','Длина 68 см','Подкладка из вискозы, сухая чистка'],
+ ['Синий','Деним','Шаговый шов 79 см','Средняя посадка, прямые штанины без растяжения'],
+ ['Белый','Хлопок','Плотность 180 г/м²','Круглая горловина с эластичной отделкой'],
+ ['Графит','Хлопок','Воротник на стойке','Плотное плетение, можно носить вторым слоем'],
+ ['Молочный','Керамика','250 мл','Матовая глазурь, можно мыть в посудомоечной машине'],
+ ['Прозрачный','Стекло','600 мл','Объём на 3 чашки. Не ставьте колбу на открытый огонь'],
+ ['Янтарный','Глицериновая основа','300 мл','Цитрусовый аромат бергамота, флакон с дозатором'],
+ ['Какао','Вискоза','Длина 78 см','Высокая посадка, разрез сзади для свободного шага'],
+ ['Молочный','Хлопок','Трикотаж 160 г/м²','Полуприлегающий силуэт и неглубокий V-образный вырез'],
+ ['Чёрный','Кожа','18 × 12 × 6 см','Компактная модель для телефона и ключей, съёмный ремень'],
+ ['Серебристый','Сталь','Длина 17 + 3 см','Плоское плетение, застёжка-карабин'],
+ ['Шалфей','Лён','Свободный крой','Объёмные рукава, регулируемые манжеты'],
+ ['Графит','Керамика','420 мл','Широкая ручка и толстые стенки. Можно мыть в машине'],
+ ['Сиреневый','Глицериновая основа','250 мл','Травяной аромат лаванды, сменный дозатор'],
+ ['Графит','Полиэстер','Длина 65 см','Лёгкая подкладка, трикотажные манжеты и два кармана'],
+ ['Серый','Деним','Шаговый шов 77 см','Высокая посадка, слегка зауженный низ'],
+ ['Бордо','Кожа','28 × 20 × 9 см','Два отделения и магнитная застёжка'],
+ ['Бежевый','Полиэстер','Длина 80 см','Эластичный пояс. Сушите вертикально, сохраняя складки'],
+ ['Лавандовый','Хлопок','Классическая посадка','Длинные рукава, отложной воротник и округлый низ'],
+ ['Розовый','Глицериновая основа','250 мл','Мягкий цветочный аромат розы, флакон с помпой'],
+ ['Оливковый','Керамика','220 мл','Глянцевая глазурь внутри, ручная мойка'],
+ ['Оливковый','Хлопок','Длина 70 см','Прочная саржа, накладные карманы, утяжка по низу'],
+ ['Золотистый','Сталь','Длина 16 + 4 см','Съёмная подвеска, регулируемая цепочка'],
+ ['Индиго','Деним','Шаговый шов 82 см','Свободные от бедра. Стирайте вывернув наизнанку']
+]
+function feedback(){
+ try{return JSON.parse(localStorage.getItem(shoppingKey+'.feedback'))||{}}catch{return {}}
+}
+function reviewKey(o,i){return [o.id,o.created||0,o.items[i].key].join(':')}
+function reviewLink(o,i){
+ const r=feedback()[reviewKey(o,i)]
+ return btn('review:'+o.id+':'+i,r?'Ваш отзыв · '+r.stars+' ★ · Изменить':'Оставить отзыв','soft')
+}
+function reviewsFor(i){return Object.values(feedback()).filter(r=>r?.product===i&&Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=5)}
+// Демоотзывы относятся к конкретным товарам в авторских публикациях.
+const impressions=[
+ 'Взяла M, чтобы носить поверх майки. Рукава легко закатываются, а спинка закрывает бёдра.',
+ 'Носила поверх пальто. Ремень не сползает с плеча, ключи держу в кармане на молнии.',
+ 'Нравится, как юбка двигается при ходьбе. Ношу с рубашкой, завязанной на талии.',
+ 'Ношу без других украшений. Лучше всего видно, если немного подвернуть рукав.',
+ 'Хлопок тонкий, в жару удобно. На солнце оттенок особенно яркий.',
+ 'Лён заметно мнётся. Обычно завязываю рубашку на талии, так мне больше нравится.',
+ 'Короткая куртка не мешает крутить педали. Для дождя выбрала бы другую.',
+ 'Деним почти не тянется. Советую сверить мерки по бёдрам перед заказом.',
+ 'Ношу заправленной. Ворот держит форму, под жакетом не собирается складками.',
+ 'Рубашка плотная, в прохладной библиотеке ношу её вместо кардигана.',
+ 'Кофе долго остаётся горячим. Чашку удобно держать двумя руками.',
+ 'Через стекло видно, сколько кофе осталось. Наливаю медленно, чтобы не пролить.',
+ 'Поставила у кухонной мойки. После мытья рук запах бергамота быстро уходит.',
+ 'У окна цвет шоколадный, а в тени почти чёрный. Разрез не мешает широкому шагу.',
+ 'Вырез неглубокий. Под молочной тканью светлое бельё почти незаметно.',
+ 'Телефон, ключи и наушники как раз помещаются. Для кошелька места уже мало.',
+ 'Звенья хорошо видны из-под рукава. Застёгиваю на второе деление.',
+ 'Подвернула манжеты, чтобы добавить объёма. Шалфейный хорошо смотрится с серыми джинсами.',
+ 'Вмещает большую порцию кофе с молоком. За широкую ручку удобно браться.',
+ 'После мытья рук лаванда едва чувствуется. Дозатором удобно пользоваться одной рукой.',
+ 'Мягкая подкладка, рукава не цепляются за свитер. Резинка сидит на талии.',
+ 'Высокая посадка, к низу джинсы чуть уже. С кедами ношу без подворотов.',
+ 'Удобно разложить вещи по двум отделениям. Бордовый цвет особенно нравится с тёмной юбкой.',
+ 'При ходьбе складки красиво раскрываются. Сушу на вешалке, чтобы сохранить форму.',
+ 'Оттенок мягкий, хорошо сочетается с серебром. Манжеты ношу подвёрнутыми.',
+ 'Аромат розы заметный, но на руках держится недолго. Мне хватает одного нажатия.',
+ 'Моя любимая чашка для маленькой порции кофе. Изнутри легко отмывается.',
+ 'В большие карманы убрала телефон и ключи. На прогулку вышла без сумки.',
+ 'Подвеска маленькая, за манжету у меня не цепляется. Ношу с закатанными рукавами.',
+ 'Нравится глубокий синий цвет. Сочетаю с оливковой курткой и светлыми кедами.'
+]
+function bloggerReviews(i){
+ const j=[9,4,12,3,15,12,18,18,2,16,24,25,13,1,20,11,21,23,10,8,11,23,22,22,19,17,10,14,19,14][i]
+ const text=impressions[i]
+ if(!posts[j]?.[3].includes(i)||!text?.trim())return []
+ return [{author:posts[j][0],j,text}]
+}
+function showBloggers(i){
+ panel('Отзывы блогеров',bloggerReviews(i).map(({author,j,text})=>
+  '<article class="bloggerNote">'+person(author)+'<p>'+esc(text)+'</p>'+
+  (authorDesk.visible(j)?btn((isClip(j)?'video:':'post:')+j,isClip(j)?'Смотреть ролик':'Открыть публикацию','noteLink'):'')+'</article>').join('')+'')
+}
+const buyerThreshold=5
+function rating(i){
+ const rows=reviewsFor(i),n=rows.length
+ return n?(rows.reduce((s,r)=>s+r.stars,0)/n).toLocaleString('ru',{maximumFractionDigits:1})+' · '+n+' '+plural(n,'отзыв','отзыва','отзывов'):''
+}
+function productReviews(i){
+ if(reviewsFor(i).length<buyerThreshold)return ''
+ return '<h2>★ '+rating(i)+'</h2>'+reviewsFor(i).map(r=>'<b>Ваш отзыв · ★ '+r.stars+'</b><p>'+esc(r.text)+'</p>'+btn('review:'+r.order+':'+r.index,'Изменить отзыв','soft')).join('')+
+ (purchase.sizeOf(i)?btn('compare:'+i,'Сравнить мерки','soft'):'')
+}
+function productAction(a){
+ const [k,x,y]=a.split(':'),id=+x,i=+y
+ if(k==='compare'){
+  panel('Сравнить мерки','<p>Измерьте похожую вещь на ровной поверхности и сравните с таблицей.</p>'+purchase.sizes.map(s=>pair(s,measure(id,s)+(stock(id,s)?'':' · нет в наличии'))).join(''),'details:'+id+':2')
+  return true
+ }
+ if(k!=='review'&&k!=='questions')return false
+ const review=k==='review',o=review&&purchase.find(id)
+ if(review&&(!signedIn||!o||!afterSales.journal(o).book.lines[i]?.taken))return true
+ const product=review?o.items[i].id:id,key=review?reviewKey(o,i):'q:'+id,old=feedback()[key]
+ let stars=old?.stars||0
+ panel(review?'Ваш отзыв':'Вопросы о товаре','<form class="feedback"><b>'+esc(goods[product][1])+'</b>'+
+ (review?'<div class="rating">'+[1,2,3,4,5].map(n=>'<button type="button" aria-label="Оценка '+n+' из 5">★</button>').join('')+'</div>':'<details><summary>Какие особенности у товара?</summary><p>'+spec[id].slice(1).join(' · ')+'</p></details>')+
+ '<label>'+(review?'Впечатления':'Мой вопрос')+'<textarea maxlength="500" '+(review?'':'required')+'>'+esc(old?.text||'')+'</textarea></label><small>'+(review?'Вкладка покупателей появится, когда у товара будет 5 отзывов.':'Вопрос сохраняется как черновик без отправки бренду.')+'</small><button class="cta">'+(review?'Сохранить отзыв':'Сохранить черновик')+'</button>'+(old?'<button type="button" class="soft erase">Удалить '+(review?'отзыв':'черновик')+'</button>':'')+'</form>',review?'':'details:'+id+':'+i)
+ const form=dlg.querySelector('form'),buttons=[...form.querySelectorAll('.rating button')]
+ function paint(){
+  buttons.forEach((b,n)=>{b.classList.toggle('marked',n<stars);b.setAttribute('aria-pressed',n+1===stars)})
+  form.querySelector('.cta').disabled=review&&!stars
+ }
+ buttons.forEach((b,n)=>b.onclick=()=>{stars=n+1;paint()});paint()
+ function save(remove){
+  const data=feedback(),text=form.querySelector('textarea').value.trim()
+  if(remove)delete data[key]
+  else if(review||text)data[key]={product,stars,text,order:id,index:i}
+  else return form.querySelector('textarea').focus()
+  try{localStorage.setItem(shoppingKey+'.feedback',JSON.stringify(data))}catch{return warnStorage()}
+  if(!review)return details(id,i)
+  go(route,true,main.scrollTop,0)
+  if(route.startsWith('item:'))details(product,2)
+ }
+ form.onsubmit=e=>{e.preventDefault();save(false)}
+ if(old)form.querySelector('.erase').onclick=()=>save(true)
+ return true
+}
+
+;
+let refinement={}
+function matching(r){
+ const q=searchText(filter),keys=sectionMatch(q)
+ const sizes=querySizes(q)
+ if(r.size&&sizes.length&&!sizes.includes(r.size))return []
+ const list=prioritize(ids,i=>[i]).filter(i=>{
+  const [b,,price]=goods[i]
+  return (!filter.trim()||searchMatches(i,q,keys))&&(!r.min||price>=+r.min)&&(!r.max||price<=+r.max)&&
+   (!r.brand||brands[b]===r.brand)&&(!r.color||color(i)===r.color)&&(!r.material||spec[i][1]===r.material)&&
+   (!r.size||purchase.sizeOf(i)&&stock(i,r.size))&&(!r.available||(purchase.sizeOf(i)?purchase.sizes:['']).some(s=>stock(i,s)))
+ })
+ return r.sort?list.sort((a,b)=>(goods[a][2]-goods[b][2])*(r.sort==='Сначала дешевле'?1:-1)):list
+}
+function refineBar(){
+ if(!Object.keys(refinement).length)return ''
+ return '<div class="strip refine">'+Object.entries(refinement).map(([k,v])=>btn('unfilter:'+k,esc(({min:'От '+v+' ₽',max:'До '+v+' ₽',available:'В наличии'})[k]||v)+' ×')).join('')+(Object.keys(refinement).length?btn('unfilter','Сбросить всё'):'')+'</div>'
+}
+function refineAction(a){
+ const [k,key]=a.split(':')
+ if(k==='unfilter'){
+  if(key)delete refinement[key];else refinement={}
+  slideOut();updateSearch();return true
+ }
+ if(k!=='refine')return false
+ const options=(name,title,arr)=>'<label>'+title+'<select name="'+name+'"><option value="">Любой вариант</option>'+[...new Set([...arr,refinement[name]])].filter(Boolean).map(x=>'<option '+(x===refinement[name]?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
+ const range=(k,t)=>'<label>'+t+'<input type="number" inputmode="numeric" name="'+k+'" min="0" max="9999999" value="'+esc(refinement[k]||'')+'"></label>'
+ const list=matching({})
+ panel('Фильтры и сортировка','<form class="filters">'+options('sort','Порядок',['Сначала дешевле','Сначала дороже'])+'<div>'+range('min','От, ₽')+range('max','До, ₽')+'</div>'+options('brand','Бренд',list.map(i=>brands[goods[i][0]]))+(list.some(i=>purchase.sizeOf(i))||refinement.size?options('size','Размер в наличии',purchase.sizes):'')+options('color','Цвет',list.map(color))+options('material','Материал или основа',list.map(i=>spec[i][1]))+'<label><input type="checkbox" name="available" '+(refinement.available?'checked':'')+'> Только в наличии</label><button class="cta"></button></form>'+btn('unfilter','Сбросить всё','soft'))
+ const form=dlg.querySelector('form'),apply=form.querySelector('button')
+ const values=()=>Object.fromEntries([...new FormData(form)].filter(([,v])=>v))
+ form.oninput=()=>{
+  const r=values(),invalid=!form.checkValidity()||r.max&&+r.min>+r.max
+  const sizeSelect=form.elements.namedItem('size')
+  if(sizeSelect){
+   const candidates=matching({...r,size:''})
+   const requested=querySizes(searchText(filter))
+   for(const option of sizeSelect.options){
+    const s=option.value
+    if(!s)continue
+    option.disabled=!option.selected&&((requested.length>0&&!requested.includes(s))||!candidates.some(i=>purchase.sizeOf(i)&&stock(i,s)))
+   }
+  }
+  apply.disabled=!!invalid
+  apply.textContent=invalid?'Проверьте диапазон цен':'Показать · '+quantity(matching(r).length)
+ }
+ form.oninput()
+ form.onsubmit=e=>{e.preventDefault();if(apply.disabled)return;refinement=values();slideOut();updateSearch();main.scrollTop=0}
+ return true
+}
+
+;
+// Один шаг браузера соответствует одному возврату во внутреннем стеке.
+let tracking=false
+function rememberShoppingPage(){
+ if(!tracking||mode!=='app'||deskMode)return
+ const snap={page:route,work:workspace.snapshot(),stack,y:main.scrollTop,x:main.querySelector('.strip')?.scrollLeft||0,query:filter,refinement,
+  tasteStep,tasteDraft,angles,positions,paused,libraryTab,source,owner:shoppingKey,candidate}
+ const armed=!!(route.startsWith("studio:")||dlg.open||stack.length||tasteStep||route.startsWith('success:'))
+ try{
+  if(armed&&!history.state?.armed){
+   history.replaceState({base:true},'')
+   history.pushState({...snap,armed},'')
+  }else history.replaceState({...snap,armed:history.state?.armed||false},'')
+ }catch{}
+}
+function startJourney(saved){
+ const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'
+ if(deskMode)go('desk',true)
+ else if(reload&&saved?.page&&saved.owner===shoppingKey){
+  let page=saved.page
+  workspace.restore(saved.work)
+  stack=saved.stack;filter=saved.query;refinement=saved.refinement
+  source=saved.source;candidate=saved.candidate
+  tasteStep=saved.tasteStep;tasteDraft=saved.tasteDraft
+  for(const [k,v] of saved.angles)angles.set(k,v)
+  libraryTab=saved.libraryTab===1?1:0
+  for(const id of saved.paused||[])paused.add(id)
+  for(const [k,v] of saved.positions)positions.set(k,v)
+  if(/^(receipt|success):/.test(page)&&!purchase.find(+page.split(':')[1]))page='orders'
+  if(['checkout','pickup'].includes(page)&&(!signedIn||!purchase.count()))page='cart'
+  go(page,true,saved.y,0)
+  workspace.resume(saved.work)
+  const strip=main.querySelector('.strip')
+  if(strip)strip.scrollLeft=saved.x
+ }else{
+  hash()
+  if(mode==='app'&&!main.childElementCount)go('feed',true)
+ }
+ tracking=true
+ rememberShoppingPage()
+ window.onpopstate=e=>{
+  if(!e.state?.base)return
+  if(dlg.open&&dlg.dataset.parent)act(dlg.dataset.parent)
+  else if(route.startsWith("studio:")||dlg.open||stack.length||tasteStep||route.startsWith('success:'))back()
+  else if(route!=='feed'&&route!=='interests')go('feed',true)
+  else {if(history.length>2)history.back();return}
+  rememberShoppingPage()
+ }
+ window.onhashchange=()=>{if(!history.state)hash()}
+ addEventListener('pagehide',rememberShoppingPage)
+ addEventListener('pageshow',e=>{if(e.persisted&&!deskMode&&shoppingKey!==accountKey(localStorage.getItem(sessionKey)))location.reload()})
+ let t
+ main.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(rememberShoppingPage,140)})
+}
+
+;
+// Состояние покупателя в локальной демоверсии.
+const initialPrices=goods.map(g=>g[2])
+function personalRead(name,fallback){
+ try{return JSON.parse(localStorage.getItem(shoppingKey+'.'+name))??fallback}catch{return fallback}
+}
+function personalWrite(name,value){
+ try{localStorage.setItem(shoppingKey+'.'+name,JSON.stringify(value));return true}catch{warnStorage();return false}
+}
+function currentProfile(){
+ return ({'0':'Яндекс ID','1':'Т-ID','2':'Сбер ID'})[localStorage.getItem(sessionKey)]||'Почта'
+}
+function nextDelivery(o,j){
+ const waiting=j.book.packs.filter(p=>p.rows.some(r=>r.left))
+ return waiting.sort((a,b)=>Number(b.ready)-Number(a.ready)||(a.index+Number(!!a.delayed))-(b.index+Number(!!b.delayed)))
+}
+function deliveryHint(o,p){
+ return p.ready?'Можно забирать':o.created?'Доставка '+arrival(o.created,p.index+(p.delayed?1:0)):'В пути'
+}
+function orderSummary(){
+ const link=btn('orders',icon('parcel')+'<b>Мои заказы</b>'+icon('forward'),'ordersShortcut')
+ if(!signedIn||!purchase.orders.length)return link
+ const all=purchase.orders.map(o=>{
+  const j=afterSales.journal(o),pack=nextDelivery(o,j)[0],claim=j.claims.find(c=>!['paid','rejected'].includes(c.stage))
+  const rank=pack?.ready?0:claim||j.book.due()?1:pack?2:3
+  return {o,j,pack,claim,rank,eta:(o.created||0)+((pack?.index||0)+(pack?.delayed?1:0))*86400000}
+ }).sort((a,b)=>a.rank-b.rank||(a.rank===2?a.eta-b.eta:0))
+ const {o,j,pack,claim}=all[0]
+ const review=j.book.lines.find(r=>r.taken&&!feedback()[reviewKey(o,r.i)]&&j.remaining(r.i))
+ const row=pack?.rows.find(r=>r.left)||j.book.lines[claim?.line]||review||j.book.lines[0]
+ const status=pack?deliveryHint(o,pack):claim?({request:'Заявка на проверке',approved:'Передайте товар в пункт',sent:'Товар на проверке',pending:'Деньги в пути',dispute:'Спор на рассмотрении'})[claim.stage]:j.title()
+ const info=pack?.ready?o.address||points[0]:pack?orderName(o)+' · '+(j.book.packs.length>1?j.book.title(pack):'В пути'):claim||j.book.due()?orderName(o):review?'Оставить отзыв':orderName(o)
+ return '<div class="ordersWidget">'+link+btn('receipt:'+o.id,pic(row.l.id)+'<span><b>'+esc(status)+'</b><small>'+esc(info)+'</small></span>'+icon('forward'),'quickOrder')+'</div>'
+}
+function listDates(o,j){
+ return nextDelivery(o,j).map(p=>'<small class="eta">'+(j.book.packs.length>1?esc(j.book.title(p))+' · ':'')+(p.ready&&j.book.packs.length===1?esc(o.address||points[0]):esc(deliveryHint(o,p))+(p.ready?' · '+esc(o.address||points[0]):''))+'</small>').join('')
+}
+function logView(code){
+ const list=personalRead('recent',[])
+ if(list[0]!==code)personalWrite('recent',[code,...list.filter(k=>k!==code)].slice(0,60))
+}
+function viewRow(code){
+ const [kind,num]=code.split(':'),id=+num
+ if(kind==='item')return goods[id]?btn(code,pic(id)+'<span>'+esc(goods[id][1])+'<small>'+price(goods[id][2])+'</small></span>'+icon('forward'),'row recentRow'):''
+ if(!posts[id])return ''
+ return btn(code,'<span class="recentScene">'+scene(id)+'</span><span>'+esc(authors[posts[id][0]])+'<small>'+(isClip(id)?'Видео':'Пост')+' · '+esc(posts[id][2])+'</small></span>'+icon('forward'),'row recentRow')
+}
+function showRecent(){
+ const list=personalRead('recent',[])
+ panel('История просмотров',list.length?btn('eraseRecent','Очистить историю','soft')+list.map(viewRow).join(''):'<p>Здесь появятся просмотренные товары, посты и ролики.</p>'+btn('feed','Перейти в ленту','cta'),'profileMenu')
+}
+function personalAction(a){
+ const [k,n]=a.split(':')
+ if(a==='account:saved'){
+  // При открытии профиля предпочтём непустую вкладку. Явный выбор вкладки не переопределяем.
+  const hasPosts=[...saved].some(authorDesk.visible)
+  if(!bookmarks.size&&hasPosts)libraryTab=1
+  else if(!hasPosts&&bookmarks.size)libraryTab=0
+  return false
+ }
+ if(k==='library'){
+  libraryTab=+n
+  if(route!=='account:saved')go('account:saved')
+  else{go(route,true,0,0);main.querySelector('[data-a="'+a+'"]')?.focus({preventScroll:true})}
+ }
+ else if(k==='recent')showRecent()
+ else if(k==='eraseRecent')panel('Очистить историю?','<p>Просмотры перестанут влиять на рекомендации. Лайки и закладки сохранятся.</p>'+btn('eraseConfirm','Очистить','cta')+btn('recent','Отмена','soft'),'recent')
+ else if(k==='eraseConfirm'){personalWrite('recent',[]);recommendations.forget(true);showRecent()}
+ else if(k==='switchProfile')panel('Войти в другой аккаунт?','<p>Сейчас вы вошли через '+currentProfile()+'. Корзина и заказы останутся в этом профиле.</p>'+btn('changeLogin','Выйти и выбрать аккаунт','cta')+btn('close','Отмена','soft'))
+ else return watchAction(a)
+ return true
+}
+function folders(){return personalRead('folders',[])}
+function socialNotice(text,action='',label=''){
+ const box=document.createElement('div')
+ box.className='socialNotice'
+ box.setAttribute('role','status')
+ box.innerHTML='<span>'+esc(text)+'</span>'+(action?btn(action,label):'')
+ const parent=dev
+ dev.querySelector('.socialNotice')?.remove()
+ parent.append(box)
+ setTimeout(()=>box.remove(),action?3800:1900)
+}
+function saveCode(key){
+ const [kind,n]=key.split(':'),id=+n
+ if(kind==='item'&&goods[id])bookmarks.add(id)
+ else if(['post','video'].includes(kind)&&posts[id])saved.add(id)
+}
+function restoreFolders(){
+ if(!signedIn)return
+ for(const f of folders())for(const entry of f.items)saveCode(entry)
+}
+function savedPage(){
+ const entries=[['Товары',bookmarks.size],['Публикации',[...saved].filter(authorDesk.visible).length]]
+ const title='<div class="mineTop">'+ico('back','back','Назад')+'<h1>Сохранённое</h1></div>'
+ const section=entries.map(([name,count],n)=>'<button data-a="library:'+n+'" aria-pressed="'+(libraryTab===n)+'">'+name+' '+count+'</button>').join('')
+ return title+'<div class="libraryTabs">'+section+'</div>'+(libraryTab===0?
+ (bookmarks.size?shelf([...bookmarks].reverse()):profileBlank('save','Здесь будут товары','Нажмите на закладку рядом с товаром.','catalog','Открыть каталог')):
+ (entries[1][1]?gallery([...saved].reverse()):profileBlank('save','Здесь будут публикации','Нажмите на закладку под постом или в ролике.','feed','Перейти в ленту')))
+}
+let libraryTab=0
+// Изменения цены и остатков доступны только для симуляции в выбранном профиле.
+let watchData
+function restoreWatch(){
+ watchData=personalRead('watch',{enabled:[],discount:[],stock:[],events:[]})
+ goods.forEach((g,i)=>g[2]=watchData.discount.includes(i)?Math.round(initialPrices[i]*.9):initialPrices[i])
+ for(const line of purchase.lines())line.unit=goods[line.id][2]
+}
+function showWatch(id){
+ const controls=(key,label,demo)=>{
+  const on=watchData.enabled.includes(key)
+  return btn('toggleWatch:'+key,icon(on?'check':'plus')+label,'watchSwitch'+(on?' enabled':''))+
+   (on?btn('tryWatch:'+key,''+demo,'soft'):'')
+ }
+ const sizes=(purchase.sizeOf(id)?purchase.sizes:['']).filter(s=>!stock(id,s))
+ panel('Уведомления о товаре','<p>'+esc(goods[id][1])+' · '+price(goods[id][2])+'</p>'+
+  (watchData.discount.includes(id)?'<p>Цена уже снижена на 10%.</p>':controls(id+'-price','Сообщить о снижении цены','Снизить цену на 10%'))+
+  sizes.map(s=>controls(id+'-'+s,s?'Сообщить о размере '+s:'Сообщить о поступлении','Вернуть в наличие'+(s?' '+s:''))).join('')+
+  '<small>Только в этом браузере. Цена меняется и в корзине. Стоимость оформленных заказов сохранится.</small>'+btn('notices','Открыть уведомления','soft'))
+}
+function watchAction(a){
+ const [kind,key]=a.split(':')
+ if(!['watch','toggleWatch','tryWatch'].includes(kind))return false
+ if(!signedIn){beginAccess(a);return true}
+ const [num,size]=key.split('-'),id=+num
+ if(kind==='watch'){showWatch(id);return true}
+ const on=watchData.enabled.includes(key)
+ if(kind==='toggleWatch'){
+  watchData.enabled=on?watchData.enabled.filter(v=>v!==key):watchData.enabled.concat(key)
+  personalWrite('watch',watchData);showWatch(id);return true
+ }
+ if(!on)return true
+ const previous=goods[id][2],isPrice=size==='price'
+ if(isPrice){
+  if(watchData.discount.includes(id))return true
+  watchData.discount.push(id)
+ }else{
+  if(!watchData.stock.includes(key))watchData.stock.push(key)
+  unavailable.delete(key)
+  try{sessionStorage.setItem('demo.unavailable',JSON.stringify([...unavailable]))}catch{}
+ }
+ watchData.enabled=watchData.enabled.filter(v=>v!==key)
+ const text=goods[id][1]+(isPrice?' · Цена снизилась с '+price(previous)+' до '+price(Math.round(previous*.9)):size?' · Размер '+size+' снова в наличии':' · Снова в наличии')
+ const time=Date.now()
+ watchData.events.unshift({token:'goods-'+key+'-'+time,time,id:'item'+id,size:isPrice?'':size,text})
+ watchData.events.length=Math.min(60,watchData.events.length)
+ const ok=personalWrite('watch',watchData)
+ restoreWatch()
+ if(ok){
+  writeShopping()
+  go(route,true,main.scrollTop,0)
+  notices.show()
+ }
+ return true
+}
+addEventListener('storage',e=>{
+ if(e.key===shoppingKey+'.watch'){
+  restoreWatch()
+  if(icons&&!dlg.open)go(route,true,main.scrollTop,0)
+ }
+})
+
+;
+let timerId=null
+const $=s=>document.querySelector(s),main=$('main'),nav=$('nav'),dev=$('#device'),dlg=$('dialog'),menu=$('#menu'),mirror=$('#mirror')
+let icons,stack=[],route='feed',mode='',likes=new Set,saved=new Set,following=new Set,comments={},filter='',tips=false
+const icon=k=>icons[k]||'',img=(s,c='')=>'<img class="'+c+'" src="a/'+s+'" alt="">',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(a,t,c='',l='')=>'<button data-a="'+a+'" class="'+c+'" '+(l?'aria-label="'+esc(l)+'"':'')+'>'+t+'</button>',ico=(a,k,l,c)=>btn(a,icon(k),c,l),price=n=>n.toLocaleString('ru')+' ₽',ids=goods.map((_,i)=>i)
+function animate(el,dir=1){if(!reduced.matches)el.animate([{transform:el===dlg?'translateY(35%)':'translateX('+dir*15+'px)',opacity:.72},{transform:'none',opacity:1}],{duration:195,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function pic(i){if(i>=14){const cell=i===14?15:i-15;return '<span class="pic"><span class="pack17"><img alt="" src="a/products17.png" style="left:'+(-100*(cell%4))+'%;top:'+(-100*Math.floor(cell/4))+'%"></span></span>'}let [,,,f,n,style]=goods[i],x=n?((n-1)%2)*-100:0,y=n>4?-100:0;return '<span class="pic"><img alt="" class="'+(n>2?'crop':n?'duo':'')+'" style="left:'+x+'%;top:'+y+'%;filter:'+(style||'none')+'" src="a/'+f+'"></span>'}
+const person=i=>btn('author:'+i,img(faces[i],'ava')+'<b>'+authors[i]+'</b>','row'),brand=b=>btn('brand:'+b,brands[b]+icon('forward')),grid=(arr,catalog=false)=>'<div class="grid">'+arr.map(i=>btn('item:'+i,pic(i)+(catalog?'<small data-mark="'+esc(brands[goods[i][0]])+'">':'<small>')+esc(brands[goods[i][0]])+'</small>'+goods[i][1]+'<b>'+price(goods[i][2])+'</b>','card')).join('')+'</div>',head=t=>'<header>'+ico('back','back','Назад')+'<b>'+t+'</b>'+ico('cart','cart',copy.cart)+'</header>',postLink=i=>btn(isClip(i)?'video:'+i:'post:'+i,(!isClip(i)?'<span class="ava">'+scene(i)+'</span>':icon('play'))+posts[i][2],'row')
+function tools(m){pending=null;stopMedia();stopMedia=()=>{};main.inert=nav.inert=false;mode=m;mirror.hidden=m!=='fig';main.hidden=nav.hidden=$('.status').hidden=!mirror.hidden;document.querySelectorAll('.tools button').forEach((b,i)=>b.classList.toggle('on',i===+(m==='fig')));dlg.close();main.querySelector('video')?.pause()}
+const twins={'feed':'13:289','item:0':'13:384','item:1':'45:5426','brand:0':'23:3649','author:0':'56:13725','account':'56:15261','catalog':'23:3609','video:5':'45:5424'}
+for(const [tab,node] of Object.entries({posts:'56:13725',shop:'56:13798',sets:'56:13871'}))twins['author:0:'+tab]=node
+function start(deferFeed=false){let target=mode==='fig'?Object.keys(twins).find(key=>twins[key]===selected)||route:'feed';tools('app');clearInterval(timerId);menu.innerHTML=[['feed','house','Лента'],['interests','filter','Мои интересы'],['insights','info','Как меняется лента'],['video:5','content','Ролики'],['catalog','bag','Каталог'],['people','people','Авторы и бренды'],['account','user','Профиль'],['reset','return','Сбросить данные']].map(([a,k,t])=>btn(a,icon(k)+t,a==='people'?'mobile':'')).join('');if(target==='feed')stack=[];if(!location.hash&&target==='feed'&&(preferences===null||showSurvey)){
+   tasteStep=0;tasteDraft=validAnswers(preferences).map(a=>new Set(a))
+   target='interests';showSurvey=false
+   history.replaceState(null,'',location.origin+location.pathname)
+  }
+  if(!deferFeed||target!=='feed')go(target,true)}
+// Размер панели зависит от прокрутки. При навигации меняется только точка отсчёта.
+let navScrollY=0
+function scrollPosition(){
+ return Math.max(0,Math.min(main.scrollTop,main.scrollHeight-main.clientHeight))
+}
+main.addEventListener('scroll',()=>{
+ if(!dev.classList.contains('mediaPage')||dev.classList.contains('dark')||dlg.open||main.hidden)return
+ const y=scrollPosition(),delta=y-navScrollY
+ // После смены вкладки браузер присылает scroll и для программного сброса в начало.
+ if(!delta||(y>0&&Math.abs(delta)<(delta<0?16:10)))return
+ navScrollY=y
+ if(delta<0)nav.classList.remove('compact')
+ else if(y>70)nav.classList.add('compact')
+},{passive:true})
+function updateNavigation(k){
+ navScrollY=scrollPosition()
+ if(k==='studio')return workspace.nav()
+ if(nav.dataset.studio){nav.replaceChildren();delete nav.dataset.studio}
+ if(!nav.childElementCount){
+  nav.setAttribute('aria-label','Основная навигация')
+  const tabs=[['feed','house','Главная'],['video:5','content','Ролики'],['catalog','','Каталог'],['cart','cart','Корзина'],['account','user','Профиль']]
+  nav.innerHTML=tabs.map(([route,symbol,label])=>btn(route,symbol?icon(symbol):'<img width="25" height="28" src="a/mark11.png" alt="">','',label)).join('')
+ }
+ const current=({subs:'feed',post:'feed',video:'video:5',people:'catalog'})[k]||k
+ for(const button of nav.children){
+  const active=button.dataset.a===current
+  button.classList.toggle('sel',active)
+  if(active)button.setAttribute('aria-current','page')
+  else button.removeAttribute('aria-current')
+ }
+ const cart=nav.querySelector('[data-a="cart"]')
+ if(cart.dataset.total!==String(purchase.count()))syncCartBadge()
+}
+function go(a,replace=false,y=0,dir=1){if(a==='account:reposts')a='account';dev.querySelector('.socialNotice')?.remove();pending=null;main.inert=nav.inert=false;
+ if(/^(video|post):/.test(a)&&!authorDesk.visible(+a.split(':')[1]))a=a==='video:5'&&clips.some(authorDesk.visible)?'video:'+clips.find(authorDesk.visible):'feed'
+ if(a.startsWith('studio:')&&!workspace.allowed(a.split(':')[1]))a='account'
+ if(a!=='cart')removedLine=null;if(a===route)replace=true; if(!replace)stack.push([route,main.scrollTop,main.querySelector('.strip')?.scrollLeft||0,0,filter])
+ stopMedia();stopMedia=()=>{};stopSheetExit();dlg.close()
+ for(const anim of main.getAnimations())anim.cancel()
+ route=a;let [k,n]=a.split(':'),i=+n,b=k==='video'
+ dev.classList.toggle('buyPage',['interests','item','checkout','success','pickup','orders','receipt','desk'].includes(k));const profile=['author','brand','account'].includes(k);dev.classList.toggle('profilePage',profile);dev.classList.toggle('dark',b);dev.classList.toggle('timeline',k==='feed'||k==='subs');dev.classList.toggle('mediaPage',!dev.classList.contains('buyPage'));main.innerHTML=render(k,i);main.scrollTop=y;main.focus({preventScroll:true});if(!b&&dir)animate(main,dir)
+ updateNavigation(k)
+ if(k==='item'||k==='video'||k==='post')logView(k+':'+i)
+ bindBuy(k,i)
+ if(k==='catalog'){
+  updateSearch(false)
+  $('#q').oninput=e=>{filter=e.target.value;updateSearch()}
+ }else rememberShoppingPage()
+ if(b)mountReel(i);else if(['feed','subs','post'].includes(k))mountFeed()
+}
+function back(){if(!dlg.open&&route==='studio:brand'&&authorDesk.brandBack())return;if(!dlg.open&&route==="studio:author"&&authorDesk.back())return;if(!dlg.open&&route.startsWith("studio:"))return workspace.personal();if(!dlg.open&&route==='interests'&&tasteStep)return moveTaste(-1);if(route==='interests'&&!stack.length)return preferences===null?preferenceAction('skipInterests'):go('feed',true);if(!dlg.open&&route.startsWith('success:'))return buyAction('resume');if(dlg.open)return dismissPanel();let [a,y,x,t,f='']=stack.pop()||['feed',0,0,0,''];filter=f;go(a,true,y,-1);if($('.strip'))$('.strip').scrollLeft=x;if(t&&$('video'))$('video').currentTime=t}
+function render(k,i){
+ let html='',list=[]
+ if(k==='studio')return workspace.home()
+ if(k==='feed'||k==='subs')return timeline(k==='subs')
+ if(k==='post')return head('Публикация')+post(i)
+ if(k==='video')return '<div class="track"></div>'
+ if(k==='catalog')return '<header>'+ico('back','back','Назад')+'<b>Каталог</b>'+ico('refine','filter','Фильтры и сортировка')+'</header><div class="pad catalogSearch"><input id="q" type="search" placeholder="Товар, категория, бренд или автор" aria-label="Поиск" value="'+esc(filter)+'">'+categoryStrip()+'</div><div id="results" aria-live="polite">'+results()+'</div>'
+ if(k==='people')return head('Авторы и бренды')+authors.map((_,j)=>person(j)).join('')+'<div class="pad"><h2>Бренды</h2>'+brands.map((_,j)=>brand(j)).join('')+'</div>'
+ if(k==='brand'||k==='author')return profileView(profileData(k+':'+i),route.split(':')[2])
+ if(k==='set'){const [,role,index,j]=route.split(':'),d=profileData(role+':'+index),[title,list]=d.sets[+j];return head(title)+shelf(list)}
+ if(k==='desk')return deskList()
+ if(k==='orders')return afterSales.list()
+ if(k==='interests')return interestPage()
+ if(k==='item')return productPage(i)
+ if(k==='pickup')return pickupPage()
+ if(['cart','checkout','success'].includes(k))return checkoutPage(k,i)
+ if(k==='receipt')return afterSales.detail(purchase.find(i))
+ return myProfile(route.split(':')[1])
+}
+function act(a,b){
+ dispatch(a,b)
+ rememberShoppingPage()
+ if(['size','pick','add','plus','minus','deleteLine','confirmPoint'].includes(a.split(':')[0]))writeShopping()
+ if(['quickHeart','favorite','like','save','follow','unfollow','clipFollow'].includes(a.split(':')[0]))storeSocial()
+}
+function dispatch(a,b){
+ let [k,n]=a.split(':'),i=+n
+ if(workspace.action(a))return
+ if(k==='logout'||k==='changeLogin'){sessionStorage.removeItem('loreco.feed.attention.v1');localStorage.removeItem(sessionKey);sessionStorage.removeItem(socialKey);return location.replace(location.pathname+'?guest='+Date.now()+(k==='changeLogin'?'#switch':'#feed'))}
+ if(k==='demoTerms')return panel('Хранение данных','<p>Профиль действует только в этом браузере. Заказы, отзывы и сообщения хранятся на устройстве. Другие пользователи устройства могут получить к ним доступ. Используйте только вымышленные данные. Оплаты, отправки и доставки нет.</p>',+n?'existing':'mail')
+ if(!signedIn&&['settings','notices'].includes(k))return beginAccess('accountLogin')
+ if(personalAction(a)||productAction(a)||refineAction(a))return
+ if(k==='notices')return notices.handle(a)
+ if(k==='operator'&&deskMode){
+  if(!purchase.find(i))return go('desk',true)
+  go('receipt:'+i);return afterSales.handle('after:ticket:'+a.split(':')[2])
+ }
+ if(k==='after')return afterSales.handle(a,b)
+ if(k==='advance')return
+ if(k==='close')return dismissPanel()
+ if(k==='insights')return recommendations.explain()
+ if(k==='forgetViews')return recommendations.forget()
+ if(k==='feed'&&route.startsWith('video:')&&['feed','subs'].includes(stack.at(-1)?.[0]))return back()
+ if(k==='feed')recommendations.refresh()
+ if(k==='back')return back()
+ if(k==='reset')return panel('Очистить данные?','<p>Корзина, заказы, интересы, публикации и загруженные файлы будут удалены в этом браузере. Реакции и черновики сбросятся в этой вкладке.</p>'+btn('clear','Сбросить данные','cta')+btn('close','Отмена','soft'))
+ if(k==='clear'){authorDesk.clear()
+  try{localStorage.removeItem(shoppingKey);localStorage.removeItem(notices.key);localStorage.removeItem(shoppingKey+'.social');localStorage.removeItem(shoppingKey+'.feedback');for(const name of ['recent','folders','watch','roles.author','roles.brand','apply.author','apply.brand','author.v1'])localStorage.removeItem(shoppingKey+'.'+name);sessionStorage.removeItem('demo.unavailable')}catch{warnStorage()}
+  return location.replace(location.origin+location.pathname+'?reset='+Date.now())
+ }
+ if(catalogAction(k,n,b))return
+ if(['quick','item'].includes(k)){
+ if(k==='item'&&route==='catalog')selectCatalogSize(i);const post=b?.closest('[data-post]')
+ if(post)source={id:+post.dataset.post,route,y:main.scrollTop,stack:stack.slice()}
+ else if(k==='item'&&!dlg.open)source=null
+ }
+ if(accessAction(a)||preferenceAction(a,b))return
+ if(sheetAction(a,b)||buyAction(a,b))return
+ if(profileAction(a))return
+ if(commentAction(a,b)||mediaAction(a,b))return
+ if(k==='zoom')return panel(goods[i][1],pic(i))
+ if(k==='send')return
+ if(purchaseAction(a))return
+ if(k==='search'){filter='';go('catalog');return $('#q').focus()}
+ if(k==='catalog')filter=''
+ go(a)
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b)})
+dev.addEventListener('click',e=>{if(dlg.open&&!dlg.contains(e.target)&&!e.target.closest('[data-a]'))dismissPanel()},true)
+const shoppingPage=history.state
+initMember()
+authorDesk.load()
+restoreWatch()
+initShopping()
+initSheets()
+restoreSocial()
+initMedia()
+recommendations.start()
+document.onkeydown=e=>{if(mode==='fig'){if(e.key==='Escape')figBack();return}if(e.key==='Escape')back();if(currentPlayer&&!dlg.open&&['ArrowDown','ArrowUp'].includes(e.key))act(e.key==='ArrowDown'?'next':'prev')}
+function hash(){if(location.hash==='#account:reposts'){history.replaceState(null,'',location.pathname+location.search+'#account');return go('account')}
+ const join=location.hash.match(/^#join-(author|brand)$/)
+ if(join){
+  history.replaceState(null,'',location.pathname)
+  go('account',true)
+  return workspace.action('workApply:'+join[1])
+ }
+ if(location.hash==='#switch'&&!signedIn){history.replaceState(null,'',location.pathname+'#account');go('account');return beginAccess('orders')}if(location.hash==='#catalog')return go('catalog');if(location.hash==='#account')return go('account');if(/^#item:[0-9]+$/.test(location.hash)&&goods[+location.hash.slice(6)])return go(location.hash.slice(1));const link=location.hash.match(/^#(author|brand):([0-9]+)$/);if(link&&(link[1]==='author'?authors:brands)[+link[2]])return go(link[1]+':'+Number(link[2]));if(location.hash==='#order'&&!purchase.orders.length&&!purchase.count()){purchase.select(0,'L');purchase.add(0);purchase.add(1);writeShopping();go('cart');return}if(/^#(post|video):[0-9]+$/.test(location.hash)&&posts[Number(location.hash.split(':')[1])]){const id=Number(location.hash.split(':')[1]);go((isClip(id)?'video:':'post:')+id)}}
+Promise.resolve({"heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill-rule=\"evenodd\" d=\"M11.3 6.3C7.8 2.1 2 4 2 9.1C2 13.5 7.2 18 10.6 20.4Q12 21.4 13.4 20.4C16.8 18 22 13.5 22 9.1C22 4 16.2 2.1 12.7 6.3Q12 7.1 11.3 6.3Z\"/></svg>", "comment": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill-rule=\"evenodd\" d=\"M12 3.5C6.3 3.5 2.4 6.7 2.4 11.3Q2.4 15.3 6 17.3Q6.6 17.7 5.8 20.1Q5.3 21.5 7.2 21Q9.7 20.4 11.4 19.1C17.8 19.1 21.6 16 21.6 11.3C21.6 6.7 17.7 3.5 12 3.5Z\"/><g><circle cx=\"8\" cy=\"11.3\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"11.3\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"11.3\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/></g></svg>", "repost": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill-rule=\"evenodd\" d=\"M6.6 15C1 15 1 7 6.6 7H8Q13 7 18.1 3.7Q21 1.9 21 5.5V16.5Q21 20.1 18.1 18.3Q13 15 8 15Z M8 7V15M6 15L7.4 20Q8 22 10 21.3Q11.4 20.9 10.9 19L9.9 15.1\"/></svg>", "save": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M4.9 8Q4.9 3 10 3H14Q19.1 3 19.1 8V19.2C19.1 21.2 18.2 21.8 16.5 20.6L13.6 18.5Q12 17.4 10.4 18.5L7.4 20.6Q4.9 22.2 4.9 19.2Z\"/></g></svg>", "share": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M4.2 10.9Q1.4 9.1 5.1 8L18.2 3.6Q22.1 2.2 21 6.5L16.7 19.2Q15.5 23 13.5 19.8L11.2 15Q10.6 13.8 9.1 13.2Z M10.4 14L15.1 9.4\"/></g></svg>", "bag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M4.2 10.9Q4.5 7.7 7.8 7.7H16.2Q19.5 7.7 19.8 11L20.4 16.1Q21 20.9 16.2 20.9H7.8Q3 20.9 3.6 16.1Z M8.1 9.1V6.6C8.1 1.4 15.9 1.4 15.9 6.6V9.1 M10.5 12.4V16.6H14.3\"/></g></svg>", "search": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.7 10.2C17.7 20.3 2.7 20.4 2.7 10.2C2.7 .5 17.7 .1 17.7 10.2ZM15.6 15.4Q18.7 17.8 21.4 20.4\"/></svg>", "inbox": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3 10Q3 4.6 8.4 4.6H15.6Q21 4.6 21 10V14Q21 19.5 15.6 19.5H8.4Q3 19.5 3 14Z M4.1 6.6L9.8 11.4Q12 13.3 14.2 11.4L19.9 6.6\"/></g></svg>", "house": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3.2 12.4Q3.2 9.6 5.5 7.9L9.1 4.6C11.3 2.7 12.8 2.8 15 4.6L18.8 7.8Q21 9.6 21 12.5V15.9Q21 21 16.3 21H15V17.2C15 13.2 9 13.2 9 17.2V21H8Q3.2 21 3.2 16Z\"/></g></svg>", "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3.4 10.7H18.7Q20.8 10.7 20.8 13V16.1Q20.8 21 15.9 21H8.2Q3.4 21 3.4 16.2Z M3.4 10.7L3.1 8.9Q2.7 6.4 5.4 5.9L16.5 3.8Q19.5 3.2 19.7 5.8Q20.1 7.8 17.7 8.2Z M7.4 5.6L10 9.5M13.2 4.5L15.9 8.4\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M10 14.2Q10 12.9 11.3 13.6L14.5 15.3Q15.6 15.9 14.5 16.6L11.3 18.4Q10 19 10 17.7Z\"/></g></svg>", "cart": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M2.8 3.2Q5.7 3.1 6.1 6.4L7.2 12.3Q7.8 15.8 11.6 15.8H15.6Q18.6 15.8 19.7 12.6L21 8.9Q22 6.6 18.9 6.6H6.4\"/><circle cx=\"9.3\" cy=\"19.8\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"17.3\" cy=\"19.8\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/></g></svg>", "user": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M16.4 7.1C16.4 13.4 7.5 13.4 7.5 7.1C7.5 1.1 16.4 1.1 16.4 7.1ZM3.8 20C4.3 12 20.1 12.1 20.3 20Q12.5 22 3.8 20Z\"/></g></svg>", "brand": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M4.4 11.7V16Q4.4 20.7 9 20.7H15Q19.6 20.7 19.6 16V11.7M2.6 8.9L4.6 5Q5.4 3.4 7.8 3.4H16.2Q18.6 3.4 19.4 5L21.4 8.9C21.8 12.5 16.8 13.6 15.2 10.6C14 13.3 10 13.3 8.8 10.6C7.2 13.6 2.2 12.5 2.6 8.9Z\"/></g></svg>", "people": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M13 7.6C13 13.1 4.9 13.1 4.9 7.6S13 2.1 13 7.6ZM2.4 19.2C2.7 12.4 15.2 12.4 15.5 19.2Q9 21 2.4 19.2ZM16.6 4.6C20.6 5.6 20.4 10.5 16.6 11.5M18.3 14.9Q21.4 16 21.6 19\"/></g></svg>", "play": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M6.1 6Q6.1 1.6 10 4L18.8 9.4Q23 12 18.8 14.6L10 20Q6.1 22.4 6.1 18Z\"/></g></svg>", "filter": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3.6 7.3H6M12 7.3H20.4M3.6 16.7H12M18 16.7H20.4M12 7.3a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 16.7a3 3 0 1 1-6 0 3 3 0 1 1 6 0\"/></g></svg>", "info": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M21.3 12A9.3 9.3 0 1 1 2.7 12 9.3 9.3 0 1 1 21.3 12ZM12 11.6V16.5\"/><circle cx=\"12\" cy=\"7.6\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\"/></g></svg>", "more": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M12 5.3v.1M12 11.95v.1M12 18.6v.1\"/></g></svg>", "back": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.1 4.5L9 10Q6.8 12 9 14L15.1 19.5\"/></svg>", "forward": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.9 4.5L15 10Q17.2 12 15 14L8.9 19.5\"/></svg>", "down": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 9L10 14Q12 15.9 14 14L19.5 9\"/></svg>", "close": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.2 5.2L18.8 18.8M18.8 5.2L5.2 18.8\"/></svg>", "minus": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.8 12H19.2\"/></svg>", "plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.8 12H19.2M12 4.8V19.2\"/></svg>", "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.6 12L8 16.9Q9.2 18.4 10.9 16.7L20.6 6.6\"/></svg>", "heart-on": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill-rule=\"evenodd\" d=\"M11.3 6.3C7.8 2.1 2 4 2 9.1C2 13.5 7.2 18 10.6 20.4Q12 21.4 13.4 20.4C16.8 18 22 13.5 22 9.1C22 4 16.2 2.1 12.7 6.3Q12 7.1 11.3 6.3Z\"/></svg>", "save-on": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M4.9 8Q4.9 3 10 3H14Q19.1 3 19.1 8V19.2C19.1 21.2 18.2 21.8 16.5 20.6L13.6 18.5Q12 17.4 10.4 18.5L7.4 20.6Q4.9 22.2 4.9 19.2Z\"/></g></svg>", "up": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 15L10 10Q12 8.1 14 10L19.5 15\"/></svg>", "pin": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M20 10C20 14.4 15.3 19.1 13.1 21Q12 22 10.9 21C8.7 19.1 4 14.4 4 10C4 0 20 0 20 10ZM15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10Z\"/></g></svg>", "parcel": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3.5 9Q3.5 6.8 5.6 5.9L10 3.8Q12 2.8 14 3.8L18.4 5.9Q20.5 6.8 20.5 9V15Q20.5 17.3 18.4 18.2L14 20.3Q12 21.4 10 20.3L5.6 18.2Q3.5 17.3 3.5 15Z M4 7.6L12 11.6 20 7.6M12 11.6V20.6M8 5L16 9.6\"/></g></svg>", "return": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5L4.4 9.2Q2.4 11 4.4 12.8L9 17M3.6 11H13.3Q20.8 11 20.8 18.5\"/></svg>", "star": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M10.5 3.4Q12 .6 13.5 3.4L15.6 7.3 20.1 8Q23.1 8.5 21 10.9L17.8 14.2 18.5 18.8Q19 21.6 16.3 20.3L12 18.3 7.7 20.3Q5 21.6 5.5 18.8L6.2 14.2 3 10.9Q.9 8.5 3.9 8L8.4 7.3Z\"/></g></svg>"}).then(d=>{icons=d;icons.flag='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v11c-6 4-10-4-15 0"/></svg>';icons.clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>';authorDesk.ready().then(()=>{main.querySelector('[data-boot]')?.remove();start(true);startJourney(shoppingPage)})})
+
+
+;if('serviceWorker' in navigator){
+ const sw=navigator.serviceWorker
+ sw.register('./loreco-sw.js',{updateViaCache:'none'}).then(reg=>{
+  const previous=sw.controller;let updated=false,checking=0
+  sw.addEventListener('controllerchange',()=>{updated=!!previous})
+  const check=()=>{
+   if(document.hidden)return
+   if(updated&&!dlg.open&&!document.querySelector('input:focus,textarea:focus,[contenteditable]:focus')){location.reload();return}
+   if(Date.now()-checking>60000){checking=Date.now();reg.update().catch(()=>{})}
+  }
+  document.addEventListener('visibilitychange',check)
+  window.addEventListener('pageshow',check)
+ }).catch(()=>{})
+}
