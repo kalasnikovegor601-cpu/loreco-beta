@@ -388,7 +388,10 @@ dialog .sizes button{flex:1;border-radius:14px}
 }
 
 @media (max-width:600px), (display-mode:standalone), (pointer:coarse) and (max-height:520px){
- html.reelPage,html.reelPage body,body #device.dark{background:#080808}
+ html.reelPage,html.reelPage body,body #device.dark{background:var(--reelTone,#393633)}
+ html.insetReel #device.dark .slide.watching .playZone{
+  background:linear-gradient(var(--reelTone) 0,transparent min(16vh,128px)),linear-gradient(#0003,transparent 25%,transparent 48%,#000b)
+ }
  #device.dark .slide .playZone{background:linear-gradient(#0009,transparent 25%,transparent 48%,#000b)}
 }
 @media (display-mode:standalone){
@@ -1437,4 +1440,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .mine .savedShortcut:active{background:#ffe3dc}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-13fef6ca23a3.js"></script></body></html>
+<script defer src="beta-908a8ae5c701.js"></script></body></html>
