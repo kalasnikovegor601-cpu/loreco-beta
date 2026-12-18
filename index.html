@@ -289,7 +289,7 @@ dialog .sizes button{flex:1;border-radius:14px}
  transition:background .14s,transform .14s
 }
 #device dialog .quickAbout svg{width:16px;height:16px;stroke-width:2}
-#device dialog .quickAbout:active{background:#e4e4e7;transform:scale(.97)}
+#device dialog .quickAbout:active{background:#e4e4e7}
 
 /* Only the desktop preview needs a simulated device frame. */
 @media (max-width:600px), (display-mode:standalone), (pointer:coarse) and (max-height:520px) {
@@ -418,7 +418,7 @@ dialog .sizes button{flex:1;border-radius:14px}
 }
 @media(prefers-reduced-motion:reduce){.tapHeart{animation:none}}
 #device button{ -webkit-tap-highlight-color:transparent }
-#device button.touchDown:not(:disabled){opacity:.83}
+#device button.touchDown:not(:disabled){opacity:.88}
 #device .slide .rail button.justAdded svg{animation:none}
 #device .bar button[data-a^="like:"]{position:relative}
 #device button .likeBloom{
@@ -440,7 +440,7 @@ dialog .sizes button{flex:1;border-radius:14px}
 }
 #device.mediaPage nav:not([data-studio])>button.sel{background:transparent}
 @media(prefers-reduced-motion:no-preference){
- #device.mediaPage nav:not([data-studio])::before{transition:transform .32s cubic-bezier(.25,.93,.32,1.075)}
+ #device.mediaPage nav:not([data-studio])::before{transition:transform .36s cubic-bezier(.22,.92,.32,1.13)}
  #device.mediaPage nav:not([data-studio])>button{transition:height .21s ease,color .18s ease}
  .goodsLayer.open .tag{animation:unpackItem .26s cubic-bezier(.18,.79,.33,1) backwards}
  .goodsLayer.open .tag:nth-child(2){animation-delay:35ms}
@@ -451,6 +451,24 @@ dialog .sizes button{flex:1;border-radius:14px}
 }
 @media(prefers-reduced-motion:reduce){
  #device .goodsLayer .goodsRow,#device .storyText,#device.mediaPage nav,#device.mediaPage nav button,#device .slide .rail{transition:none}
+}
+
+#device.mediaPage nav:not([data-studio]){
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+#device.mediaPage nav:not([data-studio]) img{-webkit-user-drag:none}
+#device.mediaPage nav.sliding:not([data-studio]):has(>button.sel)::before{
+ transition:none;
+ transform:translateX(calc(100% * var(--preview))) scale(1.07,1.04)
+}
+#device.mediaPage nav.sliding>button.sel:not(.preview){color:inherit}
+#device.mediaPage nav.sliding>button.preview{color:white}
+@media(prefers-reduced-motion:no-preference){
+ #device.mediaPage nav:not([data-studio])>button :is(svg,img){transition:scale .18s cubic-bezier(.2,.9,.3,1.5)}
+ #device.mediaPage nav.sliding>button.preview :is(svg,img){scale:1.13}
+}
+@media(prefers-reduced-motion:reduce){
+ #device.mediaPage nav.sliding:not([data-studio]):has(>button.sel)::before{transform:translateX(calc(100% * var(--preview)))}
 }
 
 #device .profileTop{height:44px;justify-content:center;padding:0 10px;z-index:6}
@@ -1440,4 +1458,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .mine .savedShortcut:active{background:#ffe3dc}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-908a8ae5c701.js"></script></body></html>
+<script defer src="beta-38fce2ace14c.js"></script></body></html>
