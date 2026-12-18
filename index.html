@@ -471,6 +471,14 @@ dialog .sizes button{flex:1;border-radius:14px}
  #device.mediaPage nav.sliding:not([data-studio]):has(>button.sel)::before{transform:translateX(calc(100% * var(--preview)))}
 }
 
+/* Keep the catalog mark prominent without changing any of the five hit areas. */
+#device.mediaPage nav:not([data-studio])>button[data-a="catalog"] img{
+ width:34px;height:38px;object-fit:contain;flex:none
+}
+#device.mediaPage nav.compact:not([data-studio])>button[data-a="catalog"] img{
+ width:31px;height:35px
+}
+
 #device .profileTop{height:44px;justify-content:center;padding:0 10px;z-index:6}
 #device .profileTop button{position:absolute;left:8px}
 #device .profileTop b{font-size:17px;margin:0}
@@ -1458,4 +1466,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .mine .savedShortcut:active{background:#ffe3dc}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-38fce2ace14c.js"></script></body></html>
+<script defer src="beta-6d4e93fa7c72.js"></script></body></html>
