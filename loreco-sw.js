@@ -1,6 +1,6 @@
 const root=new URL(self.registration.scope).pathname
-const nameCache='loreco-01b3cce0e7fc:'+root,assets='media-549e7349d024:'+root
-const shell=[root,root+'beta-01b3cce0e7fc.js']
+const nameCache='loreco-6ba870343c3b:'+root,assets='media-549e7349d024:'+root
+const shell=[root,root+'beta-6ba870343c3b.js']
 const warm=['app.webmanifest','interests-lite.jpg','a/loreco180.png','a/Onest-v2.woff2','a/OnestSemi-v2.woff2','a/peonies.jpg','a/purchase-post-v1.jpg'].map(s=>root+s)
 const pending=new Map()
 async function retry(req){
@@ -74,4 +74,18 @@ self.addEventListener('fetch',e=>{
   if(path.endsWith('.mp4'))e.respondWith(video(req,path))
   else if(!req.headers.has('range'))e.respondWith(load(path))
  }
+})
+
+self.addEventListener('message',event=>{
+ const {type,urls}=event.data||{}
+ if(type!=='firstImages'||!Array.isArray(urls))return
+ const paths=new Set()
+ for(const value of urls){
+  if(typeof value!=='string')continue
+  try{
+   const url=new URL(value)
+   if(url.origin===location.origin&&url.pathname.startsWith(root+'a/')&&!url.search&&!url.hash&&/\.(png|jpe?g|webp|svg|avif)$/i.test(url.pathname))paths.add(url.pathname)
+  }catch{}
+ }
+ event.waitUntil(Promise.allSettled([...paths].map(load)))
 })
