@@ -308,8 +308,8 @@ dialog .sizes button{flex:1;border-radius:14px}
 }
 #device.dark .slide{--seekBase:82px}
 #device.dark .slide .storyText,#device.dark .slide .goodsLayer{bottom:calc(var(--seekBase) + 46px)}
-#device.dark .slide .rail{bottom:calc(var(--seekBase) + 104px)}
-#device.dark .slide:has(.goodsLayer.open) .rail{bottom:calc(var(--seekBase) + 181px)}
+#device.dark .slide .rail{top:auto;bottom:calc(var(--seekBase) + 110px);transition:opacity .15s ease,bottom .22s cubic-bezier(.22,.72,.25,1)}
+#device.dark .slide:has(.goodsLayer.open) .rail{bottom:calc(var(--seekBase) + 185px)}
 .reelSeek{
  position:absolute;bottom:var(--seekBase);left:var(--pad);right:var(--pad);height:44px;
  display:flex;align-items:center;color:#fff;touch-action:none;user-select:none;
@@ -332,7 +332,7 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device.dark .slide .goodsLayer{transition:opacity .15s}
 @container(max-height:730px){
  #device.dark .slide{--seekBase:76px}
- #device.dark .slide:has(.goodsLayer.open) .rail{bottom:calc(var(--seekBase) + 157px)}
+ #device.dark .slide:has(.goodsLayer.open) .rail{bottom:calc(var(--seekBase) + 161px)}
 }
 @media (max-width:600px), (display-mode:standalone), (pointer:coarse) and (max-height:520px){
  #device.dark .slide{--seekBase:calc(60px + max(12px,var(--safeBottom)))}
@@ -399,12 +399,6 @@ dialog .sizes button{flex:1;border-radius:14px}
   #device:not(.dark)>.status{display:block!important;height:var(--safeTop);pointer-events:none;background:linear-gradient(#000a 0%,#0008 55%,transparent);font-size:0}
   #device:not(.dark)>.status>*{display:none}
  }
-}
-#device.dark .slide .rail,#device.dark .slide:has(.goodsLayer.open) .rail{
- top:50%;bottom:auto;transform:translateY(-50%);transition:opacity .15s ease,top .2s ease
-}
-@container(max-height:700px){
- #device.dark .slide:has(.goodsLayer.open) .rail{top:min(50%,calc(100% - var(--seekBase) - 238px))}
 }
 .entry .mediaBox,.entry .playZone{touch-action:manipulation}
 .entry .mediaBox img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
@@ -1499,4 +1493,4 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 .mine .savedShortcut:active{background:#ffe3dc}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-eb6900fc1893.js"></script></body></html>
+<script defer src="beta-792e09aff743.js"></script></body></html>
