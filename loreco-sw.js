@@ -1,6 +1,6 @@
 const root=new URL(self.registration.scope).pathname
-const nameCache='loreco-fe82bcc7e008:'+root,assets='media-549e7349d024:'+root
-const shell=[root,root+'beta-fe82bcc7e008.js']
+const nameCache='loreco-180b59fb294f:'+root,assets='media-549e7349d024:'+root
+const shell=[root,root+'beta-180b59fb294f.js']
 const warm=['app.webmanifest','interests-lite.jpg','a/loreco180.png','a/Onest-v2.woff2','a/OnestSemi-v2.woff2'].map(s=>root+s)
 const pending=new Map()
 async function retry(req){
