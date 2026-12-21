@@ -1705,6 +1705,37 @@ main details.demoSales summary{list-style:revert;display:list-item}
 .feedbackRow small{font-size:14px;line-height:1.35;color:#5f5f5f}
 #device dialog .feedback textarea{min-height:78px}
 @media(max-width:359px){.tasteUndo{font-size:14px;gap:6px}.feedback .rating button{max-width:19%}}
+.saveSearch,.saveOptions,.saveUndo{display:flex;align-items:center;margin:0 var(--pad);gap:8px}
+.saveSearch{background:#f4f4f5;border-radius:15px;padding:0 12px}
+.saveSearch svg{width:19px;height:19px;color:#636363}
+.saveSearch input{flex:1;width:0;min-width:0;background:none;border:0;min-height:44px;font:inherit;font-size:16px}
+.saveOptions{gap:15px;margin-bottom:8px}
+.saveOptions button{font-size:14px;min-height:44px;color:#595959;padding:0}
+.saveOptions button[aria-pressed=true]{color:#171717;font-weight:650;text-decoration:underline;text-underline-offset:6px}
+.savedTile{position:relative;min-width:0}
+.savedTile>.productTile{width:100%;text-align:left;line-height:1.3}
+.savedTile small,.savedTile del{display:block;color:#666;font-size:13px;font-weight:400;margin-top:4px}
+.savedTile>.dropSave{position:absolute;top:0;right:0;display:grid;width:44px;height:44px;place-items:center;background:radial-gradient(circle,#fffffff5 53%,transparent 56%);color:#191919}
+.savedTile>.dropSave svg{width:19px;height:19px}
+.savedTile .tile{width:100%}
+.saveUndo{justify-content:space-between;font-size:14px;background:#f6f5f3;padding:0 12px;border-radius:14px;margin-bottom:14px}
+.saveUndo button{font-weight:650;min-height:44px}
+#savedResults{padding-bottom:95px}
+.settlement{margin:14px 0;padding:12px 16px;border-radius:17px;background:#f6f5f3;display:grid;gap:9px;font-size:14px;line-height:1.32}
+.settlement>div,.packAmount{display:flex;gap:14px;align-items:baseline;justify-content:space-between}
+.settlement>div:last-child{border-top:1px solid #dededc;padding-top:10px;font-weight:650}
+.settlement b,.packAmount b{white-space:nowrap}
+.packAmount{margin:8px 0 6px;font-size:15px}
+.packMath summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:550;font-size:14px}
+.parcels .claimRow small{display:block;margin:2px 0 0}
+.pathStats{font-size:15px;line-height:1.44;padding:0 0 16px}
+.pathStats>div{display:flex;gap:15px;justify-content:space-between;align-items:baseline;border-bottom:1px solid #eee;padding:10px 0}
+.pathStats>div b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pathStats h3{font-size:18px;margin:18px 0 4px}
+.pathStats p{color:#555;line-height:1.45;font-size:14px}
+.cartBody .pathWhy{min-height:46px;margin:8px 0 12px;text-decoration:underline;text-underline-offset:4px;font-size:14px;color:#555}
+.savedTile .tile svg{left:9px;right:auto}
+nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-20d2f50f8d3d.js"></script></body></html>
+<script defer src="beta-6cce57c96760.js"></script></body></html>
