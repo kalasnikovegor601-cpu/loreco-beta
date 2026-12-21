@@ -1,6 +1,6 @@
 const root=new URL(self.registration.scope).pathname
-const nameCache='loreco-5f090c98f0ac:'+root,assets='media-549e7349d024:'+root
-const shell=[root,root+'beta-5f090c98f0ac.js']
+const nameCache='loreco-f0e458c57c4b:'+root,assets='media-549e7349d024:'+root
+const shell=[root,root+'beta-f0e458c57c4b.js']
 const warm=['app.webmanifest','interests-lite.jpg','a/loreco180.png','a/Onest-v2.woff2','a/OnestSemi-v2.woff2'].map(s=>root+s)
 const pending=new Map()
 async function retry(req){
@@ -72,7 +72,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(caches.open(nameCache).then(c=>c.match(path===root+'index.html'?root:path)).then(r=>r||retry(req)))
  }else if((path.startsWith(root+'a/')||warm.includes(path))){
   if(path.endsWith('.mp4'))e.respondWith(video(req,path,e))
-  else if(!req.headers.has('range'))e.respondWith(load(path))
+  else if(!req.headers.has('range'))e.respondWith(load(path).catch(()=>new Response(null,{status:503})))
  }
 })
 

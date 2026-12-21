@@ -2003,6 +2003,67 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .tqButton b{white-space:nowrap;flex-shrink:0;min-width:max-content}
 #device .dbHint{overflow-wrap:anywhere}
 @container(max-width:359px){#device .tqButton{gap:7px;padding-inline:10px}.dbHint{font-size:12px}}
+
+#device .creator .paOffline,#device .creator .paNote{font-size:15px;line-height:21px;color:#494949;margin:12px 0 0}
+#device .creator .paOffline{margin:10px 0 14px;padding:12px 14px;background:#f5f4f2;border-radius:14px}
+#device .creator .paPath h3,#device .creator .paIssues h3{font-size:19px;line-height:24px;letter-spacing:-.4px;margin:16px 0 10px}
+#device .creator .paPath h3{margin-top:12px}
+.paDates{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px 14px;border-radius:16px;background:#f5f5f5;font-size:13px;color:#646464;line-height:18px}
+.paDates b{display:block;color:#181818;font-size:14px;letter-spacing:-.3px;font-weight:600;margin-top:3px}
+.paPath ol{list-style:none;margin:6px 0 12px;padding:0;font-variant-numeric:tabular-nums}
+.paPath li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(55px,19%);gap:8px;align-items:center;padding:10px 0;font-size:16px;line-height:21px}
+.paPath li+li{border-top:1px solid #eee}
+.paPath li small{display:block;font-size:13px;color:#646464;line-height:18px;margin-top:1px}
+.paPath strong,.paPath em{text-align:right}
+.paPath strong{font-weight:600;font-size:20px;letter-spacing:-.6px}
+.paPath em{font-style:normal;color:#595959;font-size:14px}
+#device .paRatios{background:#f6f5f3;border-radius:16px;padding:9px 14px}
+#device .paRatios .dbPair{padding:5px 0;font-size:15px;gap:6px}
+#device .paRatios strong{font-size:16px}
+#device .paPath .dbPanel{margin-bottom:12px;border-top:0}
+.paIssues{padding-bottom:7px;border-bottom:1px solid #e8e8e8}
+.paIssue+.paIssue{border-top:1px solid #eee}
+#device .paIssue button{min-height:44px}
+#device .paToggle,#device .paOption,#device .paPost,#device .paLink{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 0;font-size:16px;line-height:21px}
+#device .paToggle .pic,#device .paOption .pic{width:44px;height:54px;flex:none;object-fit:cover;border-radius:9px}
+.paIssue button>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.paIssue b,.paIssue small,.paIssue strong{display:block}
+.paIssue b{font-weight:600}
+.paIssue strong,.paIssue small{color:#555;font-size:14px;font-weight:500}
+.paToggle small{color:#9d372c;margin-top:2px}
+.paIssue button>svg{flex:none;width:19px;height:19px}
+.paToggle[aria-expanded=true]>svg{transform:rotate(180deg)}
+#device .paLink{justify-content:space-between;font-weight:500}
+.paAffected{border-top:1px solid #eee;padding:4px 0 14px}
+#device .paAffected .trSoft,#device .paAffected .cta{margin:5px 0 0;width:100%}
+.paPost .chThumb{flex:none;width:40px;height:48px}
+#device .paPost>span:nth-child(2){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.paPick{padding-top:8px}
+.paAffected p{font-size:14px;color:#606060;line-height:20px;margin:6px 0}
+#device .paOption{padding:10px;border-radius:14px}
+#device .paOption[aria-pressed=true]{background:#f5f4f2;box-shadow:inset 0 0 0 1px #191919}
+@media(max-width:365px){
+ #device .paDates{padding:11px 9px;font-size:12px;gap:4px}
+ #device .paDates b{font-size:13px;letter-spacing:-.45px}
+ .paPath li{font-size:14px;gap:5px}
+ .paPath strong{font-size:18px}
+ .paPath em{font-size:13px}
+ #device .paRatios{padding:8px 10px}
+ #device .paRatios .dbPair{font-size:14px}
+}
+#device .creator .paPath h3{margin:1px 0 10px}
+#device .creator .paPath li{padding:7px 0}
+#device .creator .paPath ol{margin:4px 0 7px}
+#device .creator .paIssues h3{margin:15px 0 4px}
+#device .creator .paIssue{padding:0;margin:0}
+#device .ch .paIssues{margin:0 0 14px;padding-bottom:7px}
+#device .ch .paIssues+.dbList{margin-top:0}
+#device .paIssue .paToggle{padding:9px 0}
+#device .paIssue button:focus-visible{outline:2px solid #171717;outline-offset:-2px}
+#device .paIssue button{scroll-margin-block:68px 105px}
+#device .creator .paPlaceholder{display:inline-flex;align-items:center;justify-content:center;background:#f2f2f2;color:#777;border-radius:9px}
+#device .creator .chThumb .paPlaceholder{width:100%;height:100%}
+#device .creator .paPlaceholder svg{width:22px;height:22px}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-5f090c98f0ac.js"></script></body></html>
+<script defer src="beta-f0e458c57c4b.js"></script></body></html>
