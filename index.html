@@ -82,8 +82,31 @@
 .playZone{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:linear-gradient(#0006,transparent 25%,transparent 48%,#000b);color:white;touch-action:inherit}
 .playZone:active{opacity:1}
 .playZone svg{position:absolute;top:41.5%;left:50%;transform:translate(-50%,-50%);opacity:0;width:52px;height:52px;border-radius:50%;background:#1118;padding:14px;transition:opacity .15s}
-.paused .playZone svg,.failed .playZone svg{opacity:1}
-.failed .playZone:after{content:"Повторить загрузку";padding:8px 14px;background:#111a;border-radius:16px}
+.paused .playZone svg{opacity:1}
+#device :is(.failed,.retrying) .playZone svg{display:none}
+#device :is(.failed,.retrying) .playZone:after{
+ position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
+ box-sizing:border-box;background:#171717e6;color:white;min-height:44px;padding:12px 18px;
+ border-radius:24px;white-space:nowrap;font:600 15px/20px Onest,sans-serif
+}
+.retrying .playZone:after{content:"Загружаем…"}
+.entry .bar{position:relative}
+#device dialog .sheetHead,#device dialog .sheetHead *{-webkit-user-select:none;user-select:none}
+#device .bookmarkFeedback{
+ position:absolute;pointer-events:none;white-space:nowrap;font:600 13px/18px Onest,sans-serif;
+ color:#383430;background:white;right:calc(var(--pad) + 37px);top:50%;
+ transform:translateY(-50%);padding:5px 3px;border-radius:16px;z-index:1
+}
+@container(max-width:345px){#device .entry .bookmarkFeedback{font-size:12px}}
+#device .slide .rail .bookmarkFeedback{
+ right:calc(100% + 6px);top:auto;bottom:76px;transform:none;
+ color:white;background:#171717db;padding:7px 12px
+}
+@media(prefers-reduced-motion:no-preference){
+ .bookmarkFeedback{animation:bookmarkMessage 1.42s ease-out both}
+ @keyframes bookmarkMessage{0%,100%{opacity:0}10%,82%{opacity:1}}
+}
+.failed .playZone:after{content:"Повторить загрузку"}
 .clipTop{position:absolute;top:52px;left:8px;right:22px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
 .clipTop b{text-align:center;transform:translateX(7px);font-size:17px}
 .clipTop button:last-child,.slide .rail button{border-radius:50%;background:#14141480;backdrop-filter:blur(16px);width:44px;height:44px}
@@ -1536,4 +1559,4 @@ dialog:has([data-qa]) :focus-visible:not(h2){outline:2px solid #171717;outline-o
 #device .sizeDecision button{margin:0;min-height:46px;width:100%}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-ff7cd7fcf9cb.js"></script></body></html>
+<script defer src="beta-3c486ff3497e.js"></script></body></html>
