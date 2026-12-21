@@ -2148,6 +2148,23 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 .glDemo summary::-webkit-details-marker{display:none}
 .glDemo button{display:block;text-align:left;font-size:15px}
 .glDemo [aria-pressed=true]{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+.gl .scFilters{margin:6px 0 12px;border-bottom:1px solid #ededf0}
+.scFilters summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:16px}
+.scFilters summary::-webkit-details-marker{display:none}
+.scFilters[open] summary svg{transform:rotate(180deg)}
+#scFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;padding:6px 0 16px}
+#scFilters label,.trControls .scPlace{display:grid;min-width:0;gap:6px;font-size:14px;font-weight:600;text-align:left}
+#scFilters select,#scFilters input:not([type=checkbox]),.trControls .scPlace select,#bizForm select[name=offerKind]{width:100%;min-width:0;height:46px;background:#f4f4f6;color:#191919;border:0;border-radius:13px;padding:0 10px;font-family:inherit;font-size:16px;font-weight:400}
+#scFilters label:nth-child(5),#scFilters .scCheck{grid-column:1/-1}
+#scFilters .scCheck{display:flex;align-items:center;min-height:44px;gap:10px;font-size:15px}
+#scFilters input[type=checkbox]{width:22px;height:22px;accent-color:#181818;flex-shrink:0}
+#scFilters button{width:100%;min-height:46px;margin:0;font-size:15px}
+.scRow .glText>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.scFilters :focus-visible,.scPlace select:focus-visible{outline:2px solid #252525;outline-offset:2px}
+.scTerms{margin:12px 0;line-height:1.4;font-size:14px;color:#535358}
+.scTerms b{display:block;color:#181818;margin-top:8px}
+.trControls .scPlace{margin:8px 0}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-5482867a8276.js"></script></body></html>
+<script defer src="beta-b4eec42ede77.js"></script></body></html>
