@@ -83,13 +83,13 @@
 .playZone:active{opacity:1}
 .playZone svg{position:absolute;top:41.5%;left:50%;transform:translate(-50%,-50%);opacity:0;width:52px;height:52px;border-radius:50%;background:#1118;padding:14px;transition:opacity .15s}
 .paused .playZone svg{opacity:1}
-#device :is(.failed,.retrying) .playZone svg{display:none}
-#device :is(.failed,.retrying) .playZone:after{
+#device :is(.failed,.retrying,.buffering) .playZone svg{display:none}
+#device :is(.failed,.retrying,.buffering) .playZone:after{
  position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
  box-sizing:border-box;background:#171717e6;color:white;min-height:44px;padding:12px 18px;
  border-radius:24px;white-space:nowrap;font:600 15px/20px Onest,sans-serif
 }
-.retrying .playZone:after{content:"Загружаем…"}
+.buffering .playZone:after,.retrying .playZone:after{content:"Загружаем…"}
 .entry .bar{position:relative}
 #device dialog .sheetHead,#device dialog .sheetHead *{-webkit-user-select:none;user-select:none}
 #device .bookmarkFeedback{
@@ -1757,4 +1757,4 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 .vaultBody a{display:inline!important;line-height:inherit!important}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-713511229e6f.js"></script></body></html>
+<script defer src="beta-ba8c06bbf599.js"></script></body></html>

@@ -1,7 +1,7 @@
 const root=new URL(self.registration.scope).pathname
-const nameCache='loreco-713511229e6f:'+root,assets='media-549e7349d024:'+root
-const shell=[root,root+'beta-713511229e6f.js']
-const warm=['app.webmanifest','interests-lite.jpg','a/loreco180.png','a/Onest-v2.woff2','a/OnestSemi-v2.woff2','a/peonies.jpg','a/purchase-post-v1.jpg'].map(s=>root+s)
+const nameCache='loreco-ba8c06bbf599:'+root,assets='media-549e7349d024:'+root
+const shell=[root,root+'beta-ba8c06bbf599.js']
+const warm=['app.webmanifest','interests-lite.jpg','a/loreco180.png','a/Onest-v2.woff2','a/OnestSemi-v2.woff2'].map(s=>root+s)
 const pending=new Map()
 async function retry(req){
  for(let i=0;i<2;i++){
@@ -41,7 +41,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim()
  await Promise.allSettled(warm.map(load))
 })()))
-async function video(req,path){
+async function video(req,path,e){
  const c=await caches.open(assets)
  const saved=await c.match(path)
  if(!saved){
@@ -51,7 +51,7 @@ async function video(req,path){
   if(r.status===200||(r.status===206&&range&&Number(range[1])+1===Number(range[2]))){
    const h=new Headers(r.headers)
    h.delete('content-range')
-   c.put(path,new Response(r.clone().body,{headers:h})).catch(()=>{})
+   e.waitUntil(c.put(path,new Response(r.clone().body,{headers:h})).catch(()=>{}))
   }
   return r
  }
@@ -71,7 +71,7 @@ self.addEventListener('fetch',e=>{
  if(shell.includes(path)||path===root+'index.html'){
   e.respondWith(caches.open(nameCache).then(c=>c.match(path===root+'index.html'?root:path)).then(r=>r||retry(req)))
  }else if((path.startsWith(root+'a/')||warm.includes(path))){
-  if(path.endsWith('.mp4'))e.respondWith(video(req,path))
+  if(path.endsWith('.mp4'))e.respondWith(video(req,path,e))
   else if(!req.headers.has('range'))e.respondWith(load(path))
  }
 })
