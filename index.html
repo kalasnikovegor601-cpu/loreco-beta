@@ -542,6 +542,30 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device .foundCover .photo{display:block;width:100%;height:100%;object-fit:cover}
 #device .foundCover svg{position:absolute;bottom:6px;left:6px;width:16px;height:16px;color:white;filter:drop-shadow(0 1px 3px #0008)}
 #device .emptyCatalog button+button{margin-top:10px}
+#device .emptyChoices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 20px}
+#device .emptyCatalog .emptyChoices button{min-height:44px;margin:0;padding:0 16px;background:#f5f5f6;border-radius:24px;font-size:15px;font-weight:500}
+#device .filterNote{margin:0;text-align:center;font-size:14px;line-height:1.4;color:#535357}
+#device .filterNote:empty{display:none}
+#device .filters .cta{height:auto;min-height:50px;padding:10px 14px;white-space:normal}
+#device .login .demoInfo{margin:4px 0 8px;color:#191919;font-size:15px;line-height:1.4;font-weight:550}
+#device .login .demoInfo+p{margin:0 0 12px}
+#results .productHeading{display:block}
+#results .productHeading>.matchCount{display:block}
+@media(max-height:740px){
+ #device .catalogSearch:has(.searchKinds:not([hidden])) .searchKinds{margin-block:2px 3px}
+ #results .foundGroup{margin-bottom:2px}
+ #results .foundHead{min-height:34px}
+ /* A lone video already has a play glyph. Keep its full hit area. */
+ #results:has(.productHeading) .foundGroup:has(>.foundRow:nth-child(2):last-child .foundCover)>.foundHead{
+  position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)
+ }
+ #results .productHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 var(--pad);min-height:40px}
+ #results .productHeading>.foundHead,#results .productHeading>.matchCount{margin:0}
+ #results .productHeading>.matchCount{color:#57575b}
+ #device .login .choiceDivider{margin:10px 0}
+ #device .login .providers button{min-height:78px}
+}
+
 #device .searchKinds button:focus-visible{outline-offset:-3px}
 @media(max-width:380px){
  #device .searchKinds{gap:12px;justify-content:space-between}
@@ -1579,4 +1603,4 @@ dialog:has([data-qa]) :focus-visible:not(h2){outline:2px solid #171717;outline-o
 #device .sizeDecision button{margin:0;min-height:46px;width:100%}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-52335572bd2c.js"></script></body></html>
+<script defer src="beta-1f3fcb29766f.js"></script></body></html>
