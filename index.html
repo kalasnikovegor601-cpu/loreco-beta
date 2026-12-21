@@ -224,7 +224,26 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device.dark:has(dialog[open])::before{background:transparent}
 #device.dark dialog[open]{max-height:65%;box-shadow:none;overscroll-behavior:contain}
 #device:is(.dark,.inlineSheet) dialog[open]:has(.quick){padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#device:is(.dark,.inlineSheet) dialog:has(.quick) .grip{display:none}
+#device:is(.dark,.inlineSheet) dialog:has(.quick) .grip{display:block;top:6px;width:34px;left:calc(50% - 17px);background:#bcbcbf;pointer-events:none}
+#device .goodsRow .tag:focus-visible{outline:3px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #171717}
+#device .goodsLayer .reveal:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #171717}
+#device .entry .bar button[data-a^="like:"]{font-variant-numeric:tabular-nums;color:#191919!important}
+#device .entry .bar button[data-a^="like:"].active svg{color:#de5a4a}
+#device .ava.imageInitials{display:grid;place-items:center;flex:none;font-size:12px;letter-spacing:0;color:#59453a;background:#efe6dc}
+#device img:is(.imageMissing,.imagePending){visibility:hidden}
+#results .catalogTile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+#results .catalogTile>.card{width:100%}
+#device .mediaBox:has(.photo:is(.imageMissing,.imagePending)){background:#f7f6f4}
+#device .retryPhotos{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);height:44px;white-space:nowrap;border-radius:24px;font-size:14px;font-weight:600;padding:0 16px;background:#202020;color:#fff}
+#device .retryPhotos:before{position:absolute;content:"Фото не загрузилось";color:#55514f;bottom:calc(100% + 10px);font-weight:500;font-size:14px}
+#device .retryPhotos[aria-busy]:before{content:none}
+#device .catalogTile{container-type:inline-size}
+#device .catalogTile .retryPhotos{top:50cqw;margin-top:12px;font-size:13px;padding:0 14px;color:#222;background:white;border:1px solid #d6d4d0}
+#device .catalogTile .retryPhotos:before{font-size:12px;bottom:calc(100% + 6px)}
+#device .mediaBox .retryPhotos{margin-top:-12px}
+#device .pic:has(.imageMissing):not(.catalogTile .pic):before{position:absolute;content:"";inset:30%;background:linear-gradient(135deg,transparent 49%,#928c85 50%,#928c85 53%,transparent 54%);border:1px solid #928c85;border-radius:4px}
+#device .goodsLayer.open .goodsRow{transition-property:opacity,transform}
+
 #device:is(.dark,.inlineSheet) dialog:has(.quick) .sheetHead{padding:12px 0 6px;min-height:60px}
 #device:is(.dark,.inlineSheet) dialog:has(.quick) .sample .pic{background:transparent}
 #device:is(.dark,.inlineSheet) dialog:has(.quick) .quick{margin:10px 0 14px}
@@ -1313,7 +1332,8 @@ button.payment svg{background:none;color:inherit;padding:0;flex:none}
 #device:has(dialog[open])::before{opacity:1;pointer-events:auto}
 #device:has(dialog.leaving[open])::before{opacity:0}
 @media(prefers-reduced-motion:reduce){#device::before{transition:none}}
-#device dialog.leaving{pointer-events:none}
+#device dialog.leaving{pointer-events:auto}
+#device dialog.leaving .sheetContent,#device dialog.leaving .sheetHead button{pointer-events:none}
 
 .welcome{
  --ink:#171717;--accent:#ef5544;--gap:12px;--card:clamp(125px,16.9dvh,145px);
@@ -1559,4 +1579,4 @@ dialog:has([data-qa]) :focus-visible:not(h2){outline:2px solid #171717;outline-o
 #device .sizeDecision button{margin:0;min-height:46px;width:100%}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-3c486ff3497e.js"></script></body></html>
+<script defer src="beta-52335572bd2c.js"></script></body></html>
