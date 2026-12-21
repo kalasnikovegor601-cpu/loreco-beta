@@ -1937,6 +1937,72 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .creator .trTools{flex-wrap:wrap}
 #device .creator .trTools button{min-height:46px}
 #device .creator .orChips span{line-height:20px}
+
+#device .creator .dbHero{display:block;padding:17px 19px 16px;border-radius:21px}
+#device .dbHero b{display:block;font-size:34px;line-height:1.17;margin:4px 0 1px;letter-spacing:-1.25px}
+#device .dbHero .dbTrend{font:500 13px/19px Onest,sans-serif;color:#fdb2a7}
+#device .dbHero .dbSplit{border-top:1px solid #ffffff30;margin-top:13px;padding-top:11px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#device .dbHero .dbSplit span{display:block;color:#d5d5d5;font-size:13px;line-height:18px}
+#device .dbHero .dbSplit span:before,#device .dbHero .dbSplit:before{display:none}
+.dbSplit strong{display:block;font-weight:600;color:white;line-height:22px;font-size:16px;letter-spacing:-.35px;overflow-wrap:anywhere}
+.dbHint{font-size:13px;color:#626262}
+.hasTasks .dbHint{color:#872a20}
+#device .ch .chMetrics{padding:17px 0}
+#device .ch .dbList h3{margin:17px 0 8px;font-size:19px}
+.dbRanks{display:flex;justify-content:space-between;gap:2px;margin:0 -3px 2px}
+#device .dbRanks button{min-height:44px;position:relative;isolation:isolate;padding:0 8px;font-size:14px;letter-spacing:-.2px;font-weight:500;flex:1 0 auto}
+.dbRanks button[aria-pressed=true]{color:#fff}
+.dbRanks button[aria-pressed=true]:before{content:"";position:absolute;inset:4px 0;border-radius:24px;background:#191919;z-index:-1}
+.dbList .chPost .chThumb,.dbTitle .chThumb{width:44px;height:52px}
+.dbList .chPost{gap:9px}
+.dbList .chPost b{font-size:15px;line-height:19px}
+.dbList .chPost strong{font-size:15px;font-weight:600}
+.dbList .chPost small{font-size:13px;line-height:17px}
+#device .creator .dbMore{width:100%;background:#f5f5f6;border-radius:14px;min-height:46px;font-weight:500;margin-top:8px}
+.dbPost,.dbList{padding-bottom:32px}
+.dbRange,.dbNoSales small,.dbLine small,.dbHistory>small,.dbTitle small{display:block;font-size:13px;line-height:18px;color:#656565}
+.dbRange{margin:5px 0 12px}
+.dbPair,.dbPanel summary,.dbTitle,.dbLine summary,.dbNoSales{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dbPair{font-size:15px;line-height:20px;padding:7px 0;color:#505055;flex-wrap:wrap}
+.dbPair strong,.dbLine strong,.dbNoSales strong{color:#171717;font-size:15px;letter-spacing:-.3px;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.dbMoney{margin:8px 0}
+.dbPanel,.dbHistory,.dbSku,.dbNoSales{border-top:1px solid #e9e9ea}
+.dbPanel summary{min-height:52px;font-size:16px;font-weight:600;letter-spacing:-.25px;cursor:pointer}
+.dbPanel svg,.dbLine svg{width:18px;height:18px;flex:none}
+.dbPanel[open] svg,.dbLine[open] svg{transform:rotate(180deg)}
+#device .creator :is(.dbPanel,.dbLine) p{font-size:14px;color:#555;line-height:19px;margin:5px 0 14px}
+.dbLine summary,.dbNoSales{font-size:15px;line-height:19px;min-height:62px;padding:9px 0;cursor:pointer}
+#device .creator :is(.dbLine,.dbNoSales) .pic{height:47px;width:41px;margin:0;flex:none}
+.dbLine summary>span:nth-child(2),.dbNoSales>span:nth-child(2){flex:1;overflow-wrap:anywhere}
+.dbHistory>small{margin-top:13px}
+.dbMath{padding:6px 12px;background:#f6f6f7;border-radius:14px;margin-bottom:12px}
+.dbNet{font-weight:600;border-top:1px solid #dedede;color:#1c1c1c}
+.dbTitle{justify-content:flex-start;margin:15px 0}
+.dbTitle>span:last-child b{font-size:20px;letter-spacing:-.6px}
+.dbTitle .chThumb{overflow:hidden}
+.dbPost .chNumbers{margin:20px 0 26px}
+#device .creator .dbBalance b{font-size:30px;letter-spacing:-.8px}
+#device .creator .dbBalance div{margin-top:9px;padding-top:10px}
+#device .creator :is(.dbPanel,.dbLine) summary:focus-visible{outline:2px solid #ad2822;outline-offset:2px}
+.dbList button,.dbPanel summary,.dbLine summary{scroll-margin-bottom:110px}
+@container(max-width:370px){
+ #device .dbRanks button{font-size:12px;letter-spacing:-.25px;padding:0 4px}
+ #device .dbHero b{font-size:29px}
+ .dbSplit strong{font-size:14px}
+ .dbPair,.dbPair strong,.dbLine strong,.dbNoSales strong,.dbList .chPost strong{font-size:14px}
+ .dbLine summary,.dbNoSales,.dbList .chPost{gap:6px}
+ .dbList .chPost b{font-size:14px}
+ .dbHint{font-size:12px}
+ #device .ch .dbList h3{font-size:18px}
+}
+#device:has(.dbHero,.dbRange) nav[data-studio]{background:#f5f4f4}
+#device .ch .dbList{padding-bottom:12px}
+#device .creator .dbList h3{margin-top:14px}
+#device .ch .chMetrics{padding:16px 0 14px}
+#device .creator .dbPost .dbTitle{padding-top:5px}
+#device .tqButton b{white-space:nowrap;flex-shrink:0;min-width:max-content}
+#device .dbHint{overflow-wrap:anywhere}
+@container(max-width:359px){#device .tqButton{gap:7px;padding-inline:10px}.dbHint{font-size:12px}}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-180b59fb294f.js"></script></body></html>
+<script defer src="beta-5f090c98f0ac.js"></script></body></html>
