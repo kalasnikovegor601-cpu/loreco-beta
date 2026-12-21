@@ -1601,6 +1601,63 @@ dialog:has([data-qa]) :focus-visible:not(h2){outline:2px solid #171717;outline-o
 #device .cartBody footer .due{margin:3px 0 10px}
 #device .sizeDecision{display:grid;gap:5px;width:100%;margin-top:6px}
 #device .sizeDecision button{margin:0;min-height:46px;width:100%}
+.productBody .itemTabs{display:flex;flex-wrap:wrap;gap:0 20px;overflow:visible;mask:none;-webkit-mask:none;cursor:default}
+.productBody .itemTabs:has(button:nth-child(3)){justify-content:space-between;gap:0 8px}
+.productBody .itemTabs button{max-width:100%;white-space:normal;text-align:left;margin:0}
+.productBody .itemExtra{border-top:1px solid #eee;scroll-margin-top:4px}
+.productBody .itemExtra>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;cursor:pointer;list-style:none}
+.itemExtra>summary::-webkit-details-marker{display:none}
+.itemExtra>summary:after{content:"";width:7px;height:7px;border:solid #767679;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 4px}
+.itemExtra[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.itemExtra>summary:focus-visible{outline:2px solid #171717;outline-offset:-2px}
+.itemExtra>small,.itemExtra>p{display:block;font-size:14px;line-height:1.45;margin:0 0 14px;color:#57575b}
+.itemExtra .sizeChart{overflow-wrap:anywhere}
+.similarBlock .grid{padding:0;gap:20px 12px}
+.similarBlock .card{text-align:left;width:100%}
+.similarBlock h2{margin:22px 0 14px}
+.itemMeasures caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+.productBody .itemTabs:not(:has(button:focus-visible)){cursor:default}
+#device .mine .guestBadge{display:grid;place-items:center;flex:none;border-radius:50%;background:#f2f1ef}
+#device .guestBadge svg{width:45%;height:45%;color:#706d68}
+@media(max-width:350px){#device .mine .guestBadge{width:68px;height:68px}}
+#device .feedSuggestions{padding-top:10px}
+#device .feedSuggestions .row{width:100%;text-align:left}
+#device .feedSuggestions .soft{width:100%}
+#device dialog[open]:has(.discussion){
+ display:flex;flex-direction:column;bottom:var(--thread-inset,0px);
+ max-height:min(92%,var(--thread-room,92%));padding-bottom:max(12px,env(safe-area-inset-bottom))
+}
+#device dialog[open]:has(.discussion) .sheetContent{display:flex;flex-direction:column;min-height:0}
+#device dialog[open]:has(.discussion) :is(.sheetHead,.discussion){flex:none}
+#device dialog[open]:has(.discussion) .messages{
+ flex:1 1 auto;min-height:0;max-height:min(62dvh,540px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:8px
+}
+#device dialog[open] .discussion .messageLabel{display:block}
+#device dialog[open] .discussion textarea{margin:0;min-height:46px;height:46px;overflow-y:auto}
+#device dialog[open] .discussion.writing textarea{height:78px}
+#device dialog[open] .discussion:not(.writing)>:not(.messageLabel,[role=status],.replying,.socialFailure){display:none}
+#device dialog[open] .discussion:not(.writing) textarea{white-space:nowrap;overflow:hidden}
+#device dialog[open] .discussion:not(.writing) [role=status]{color:#5c5c5e}
+#device dialog[open]:has(.discussion.tight){padding-bottom:6px;max-height:var(--thread-room,100%)}
+#device dialog[open]:has(.discussion.tight) .sheetHead{min-height:52px;padding:6px 0 2px}
+#device dialog[open] .discussion.tight{padding-top:4px;gap:4px}
+#device dialog[open] .discussion.tight .cta{min-height:44px;margin:0}
+#device dialog[open] .discussion.tight textarea{height:54px;min-height:44px;padding-block:5px}
+#device dialog[open] .discussion.tight:not(.writing) textarea{height:44px;padding-block:10px}
+#device dialog[open] .discussion.tight input{height:44px;margin:0}
+#device dialog[open] .discussion.tight label:has([name=nickname]){display:flex;align-items:center;gap:6px}
+#device dialog[open] .discussion.tight label [name=nickname]{flex:1}
+#device dialog[open] .discussion .messageLabel{margin:0}
+#device dialog[open] .discussion.tight small{line-height:1.25}
+#device dialog[open]:has(.discussion.tight.writing) .messages{padding-bottom:0}
+#device dialog[open] .discussion.tight .replying{min-height:44px}
+#device dialog[open] .discussion.shortForm.writing:has([name=nickname]) [role=status]:not(.socialFailure){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#device dialog[open] .discussion.shortForm.writing textarea{height:46px}
+#device dialog[open] .discussion.shortForm.writing small{font-size:12px}
+#device .tasteConfirmation{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);top:14px;z-index:3;width:max-content;max-width:calc(100% - 24px);padding:10px 14px;font-size:13px;font-weight:550;background:#171717e8;color:white;border-radius:18px;text-align:center}
+#device .inlineClip .tasteConfirmation{top:72px}
+@media(prefers-reduced-motion:no-preference){.tasteConfirmation{animation:tasteFade 2.6s both}}
+@keyframes tasteFade{0%,100%{opacity:0}8%,89%{opacity:1}}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-1f3fcb29766f.js"></script></body></html>
+<script defer src="beta-bbd7614272a3.js"></script></body></html>
