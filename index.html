@@ -83,6 +83,7 @@
 .playZone:active{opacity:1}
 .playZone svg{position:absolute;top:41.5%;left:50%;transform:translate(-50%,-50%);opacity:0;width:52px;height:52px;border-radius:50%;background:#1118;padding:14px;transition:opacity .15s}
 .paused .playZone svg{opacity:1}
+#device :is(.slide,.inlineClip)>img.firstFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}#device video.frameReady+img.firstFrame{display:none}
 #device :is(.failed,.retrying,.buffering) .playZone svg{display:none}
 #device :is(.failed,.retrying,.buffering) .playZone:after{
  position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
@@ -1757,4 +1758,4 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 .vaultBody a{display:inline!important;line-height:inherit!important}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-ba8c06bbf599.js"></script></body></html>
+<script defer src="beta-e71a65524725.js"></script></body></html>
