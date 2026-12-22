@@ -2745,6 +2745,55 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 .publicSets .publicSet{flex:none;min-height:44px;padding:0 14px;background:#f4f4f5;border-radius:24px;font-size:14px;font-weight:500;white-space:nowrap}
 .publicSets .publicSet:focus-visible{outline:2px solid #181818}
 #device .trialLedger .pair{flex-wrap:wrap;gap:4px}
+
+/* Products, rooms and public collections */
+#device .glTabs{display:grid;grid-template-columns:1fr 1.42fr 1fr;min-height:48px;gap:1px;padding:3px}
+#device .glTabs:has(button:last-child:nth-child(2)){grid-template-columns:1fr 1fr}
+#device .glTabs button{min-height:44px;min-width:0;padding:0;font-size:clamp(13px,3.8vw,15px);letter-spacing:-.25px}
+#device .brandStrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px 1px 2px;overscroll-behavior:contain}
+#device .brandStrip button{min-height:44px;flex:none;background:#f4f4f5;border-radius:24px;padding:0 16px;font-size:14px}
+#device .brandStrip [aria-pressed=true]{color:white;background:#181818}
+#device .gl .marketGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;margin:12px 0 28px}
+#device .marketGrid .glEmpty{grid-column:1/-1}
+#device .marketGrid .marketTile{display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;padding:0;border:none;gap:4px;min-width:0;text-align:left}
+#device .marketTile>.pic{width:100%;height:auto;aspect-ratio:.86;max-width:none;margin:0 0 5px;border-radius:16px}
+#device .marketTile small{font-size:12px;color:#626266}
+#device .marketTile b{font-weight:500;line-height:19px;font-size:15px;letter-spacing:-.28px;margin-bottom:auto}
+#device .marketTile strong{font-size:16px;font-weight:650}
+#device .marketTile>span:last-child{font-size:13px;color:#59595d;line-height:17px}
+#device .exEntry{min-height:48px;font-size:15px;display:flex;text-align:left;width:100%;align-items:center;justify-content:space-between;font-weight:600;gap:10px}
+#device .exEntry svg,.exRow svg{width:18px;height:18px;flex:none}
+.exBody{display:flex;flex-direction:column;gap:12px;padding:4px 0 20px;text-align:left;overflow-wrap:anywhere}
+#device .exBody :is(p,h3){margin:2px 0;line-height:1.4}
+#device .exBody h3{font-size:18px;font-weight:650;letter-spacing:-.4px;margin-top:10px}
+#device .exBody small{display:block;color:#626268;font-size:14px;line-height:19px;margin-top:3px;font-weight:400}
+#device .exBody label{display:grid;font-size:14px;gap:6px;min-width:0}
+#device .exBody label.exCheck{display:flex;align-items:center;min-height:44px;gap:10px}
+#device .exBody :is(select,input:not([type=checkbox])){width:100%;min-width:0;min-height:46px;padding:0 10px;background:#f4f4f5;color:#171717;border:0;border-radius:12px;font:inherit;font-size:16px}
+#device .exBody input[type=checkbox]{width:22px;height:22px;accent-color:#181818}
+#device .exStock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#device .exStock label:only-child{grid-column:1/-1}
+#device .exStock input[type=number]{padding:0 4px;text-align:center}
+#device .exBody button,#device .exBody summary,#device .trialLedger button{min-height:44px;cursor:pointer}
+#device .exBody summary{display:flex;align-items:center;font-weight:600}
+#device .exBody .exCode{font-size:22px;font-weight:650;background:#f5f5f5;border-radius:12px;letter-spacing:2px;user-select:text}
+#device .exError:empty{display:none}
+#device .exBody .exError,#device .exDanger{color:#af3028}
+#device .exFlex,#device .exRow,#device .exArrows{display:flex;align-items:center;gap:8px;min-width:0}
+#device .exFlex{border-top:1px solid #ececee;padding-top:10px;gap:3px}
+#device .exRow{width:100%;text-align:left;line-height:19px;letter-spacing:-.2px;font-size:15px;padding:3px 0}
+#device .exRow>span:not(.pic){flex:1;overflow-wrap:anywhere;min-width:0}
+#device .exRow .pic{width:48px;height:60px;border-radius:9px;flex:none}
+#device .exArrows{gap:2px;flex:none}
+#device .exUp{width:44px;flex:none;border-radius:50%;background:#f4f4f5;font-size:20px}
+#device .exText{font-size:14px;display:block;text-decoration:underline;color:#535358}
+#device .exSale .pair{padding:9px 0;font-size:14px;border-bottom:1px solid #eee}
+#device .exSale label{margin:14px 0}
+#device .exBody[aria-busy=true]{pointer-events:none;opacity:.65}
+#device .publicSets .publicSet{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px}
+#device .publicSet .pic{width:36px;height:36px;border-radius:50%}
+#device :is(.exBody,.marketGrid,.brandStrip) :is(button,summary,input,select):focus-visible{outline:2px solid #b1372b;outline-offset:-2px}
+@media(max-width:355px){#device .exFlex .exRow{flex-wrap:wrap}#device .exFlex .exRow>span:not(.pic){min-width:86px}#device .marketTile b{font-size:14px}}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-9dce9a804d17.js"></script></body></html>
+<script defer src="beta-3a83357c4d9a.js"></script></body></html>
