@@ -2622,6 +2622,51 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 @media(max-height:740px){#device .noteFilters{top:63px}}
 #device .noteDesk .feedbackRow{scroll-margin-top:135px}
 #device .noteRow .answerTools .asAuthor{font-size:13px}
+#device .timedTag{flex:none;width:min(117px,calc((100% - 8px)/2));display:grid;gap:4px;scroll-snap-align:start}
+#device .slide .timedTag{width:min(104px,calc((100% - 6px)/2))}
+#device .goodsRow .timedTag .tag{width:100%;min-width:0}
+#device .slide:has(.timedTag) .storyText.lift{translate:0 -49px}
+#device .stamp{background:rgba(10,10,10,.76);color:white;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+#device .stamp svg{width:15px;height:15px}
+#device .fromClip{display:flex;gap:6px;margin-top:12px}
+#device .fromClip button,#device .listNew,#device .listTools button{display:flex;align-items:center;justify-content:center;gap:6px;background:#f3f3f5;border-radius:14px;min-height:46px;padding:7px;font-size:14px;line-height:1.24;font-weight:550;flex:auto}
+#device .fromClip svg,#device .listNew svg{width:18px;height:18px;flex:none}
+#device dialog[open] form.discussion .questionTag{display:flex!important;align-items:center;gap:10px;grid-row:1;grid-column:1/-1;text-align:left;margin-bottom:6px;padding:5px 4px 5px 8px;background:#f3f3f5;border-radius:14px}
+#device .questionTag .pic,#device .linkedRow .pic{width:44px;height:50px;flex:none;border-radius:9px;overflow:hidden;margin:0}
+#device :is(.questionTag,.linkedRow,.listRow)>span:not(.pic,.listArt){flex:1;min-width:0}
+#device :is(.questionTag,.linkedRow,.listRow) :is(b,small){display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+#device :is(.questionTag,.linkedRow,.listRow) small{font-size:13px;color:#656565}
+#device .questionTag button,#device .listEntry>button:last-child{flex:none;width:44px;height:44px;display:grid;place-items:center}
+#device :is(.listEntry,.questionTag) button:last-child svg{width:17px;height:17px}
+#device :is(.linkedRow,.sendRow,.listRow,.listEntry){width:100%;display:flex;align-items:center;gap:12px;min-height:57px;text-align:left;justify-content:flex-start}
+#device .linkedChoice{padding:14px 0}
+#device .linkedChoice+.linkedChoice,#device .sendRow+.sendRow{border-top:1px solid #ededee}
+#device .sendRow span{flex:1;font-weight:500}
+#device :is(.sendRow,.linkedRow,.listRow)>svg:last-child{width:18px;height:18px;color:#686868;flex:none}
+#device .libraryTabs{gap:10px;justify-content:space-between}
+#device .libraryTabs button{flex:auto;font-size:14px}
+#device .listRow{padding:8px 0;min-width:0}
+#device .listRow :is(b,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#device .listArt{position:relative;flex:none;display:grid;place-items:center;width:50px;height:52px;overflow:hidden;border-radius:11px;background:#f3f3f5}
+#device .listArt :is(.pic,.photo,.scene){width:100%;height:100%;margin:0;object-fit:cover}
+#device .listArt svg{width:21px;height:21px;color:#676767}
+#device .listRow i{flex:none;width:23px;height:23px;border-radius:50%;border:1.5px solid #888;display:grid;place-content:center}
+#device .listRow[aria-pressed=true] i{background:#171717;border-color:#171717;color:white}
+#device .listRow i svg{width:16px;height:16px}
+#device .listsPanel :is(p,h3){margin:6px 0 14px;overflow-wrap:anywhere}
+#device .listNew{width:100%;margin:6px 0 10px}
+#device .listTools{display:flex;gap:8px;margin-bottom:12px}
+#device .listTools button:last-child{color:#a62b20}
+#device .listsPanel [role=status]{display:block;min-height:22px;font-size:14px;overflow-wrap:anywhere}
+#device .listForm input{display:block;width:100%;margin:8px 0;padding:14px;border-radius:14px;background:#f3f3f5;border:0;box-sizing:border-box;font:inherit;font-size:16px}
+#device :is(.listsPanel,.sendChoices,.linkedChoice,.fromClip) :focus-visible,#device .stamp:focus-visible{outline:2px solid #2870df;outline-offset:-2px}
+#device button:is([data-a^="save:"],[data-a^="quickHeart:"],[data-a^="favorite:"]){-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media(max-width:370px){
+ #device .libraryTabs{gap:5px}
+ #device .libraryTabs button{font-size:13px}
+ #device .fromClip button{font-size:13px;gap:4px}
+ #device .fromClip svg{display:none}
+}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-e2ad8d6cfcf9.js"></script></body></html>
+<script defer src="beta-e9686e688673.js"></script></body></html>
