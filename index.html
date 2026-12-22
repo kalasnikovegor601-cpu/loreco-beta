@@ -2960,6 +2960,82 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .outStaffBody,#device .outStart{padding-inline:0}
 #device .outStaff h2{margin-inline:0}
 #device #outForm select,.outProposal select{-webkit-appearance:none;appearance:none;height:48px;padding-right:36px;background:#f3f3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M4 7l5 5 5-5' fill='none' stroke='%23191919' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+
+/* Ассортимент бренда */
+#device .mc{padding-bottom:24px;overflow-wrap:anywhere}
+#device .mc button,.mcForm button{min-height:44px;min-width:44px}
+#device .mc :focus-visible,.mcForm :focus-visible,.mcForm label:has(:focus-visible) span{outline:2px solid #3163ad;outline-offset:1px}
+#device .mcHead,#device .mcSearch,#device .mcTabs,#device .mcColors,#device .mcHero,#device .mcQty,#device .mcVariant,.mcFoot{display:flex;align-items:center;gap:12px}
+#device .mcHead{justify-content:space-between;margin:6px 0 12px}
+#device .mcHead h2{flex:1;font-size:25px;font-weight:650;letter-spacing:-.8px;text-align:left;margin:0;line-height:1.22}
+#device .mcHead button{display:grid;place-items:center;font-weight:650;padding:0;font-size:17px}
+#device .mcHead button:first-child{margin-left:-10px}
+#device .mcHead button:last-child{margin-right:-6px}
+#device .mcHead svg,#device .mcSearch svg{width:23px;height:23px}
+#device .mcSearch{gap:8px}
+#device .mcSearch label,#device .mcSearch button{display:flex;align-items:center;background:#f3f3f5;padding:0 13px;border-radius:15px;min-width:0;gap:8px;height:48px}
+#device .mcSearch label{flex:1}
+#device .mcSearch label svg{width:20px;flex:none}
+#device .mcSearch input{width:100%;min-width:0;height:44px;font-size:16px;background:transparent;border:0;padding:0}
+#device .mcSearch input::placeholder{color:#666}
+#device .mcSearch button{position:relative}
+#device .mcSearch i{position:absolute;width:8px;height:8px;right:7px;top:7px;border-radius:50%;background:#d64c36}
+#device .mcTabs{gap:clamp(10px,4vw,20px);margin:6px 0 0;border-bottom:1px solid #ededee;overflow:auto;scrollbar-width:none}
+#device .mcTabs button,#device .mcClear{flex:none;min-height:46px;color:#606060;font-size:14px;font-weight:500;padding:0}
+#device .mcTabs [aria-pressed=true],#device .mcColors [aria-pressed=true]{color:#171717;font-weight:650;box-shadow:inset 0 -2px #171717}
+#device .mcProduct,#device .mcLine,.mcForm .mcLine{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 0;text-align:left;border-bottom:1px solid #ededee;font-size:15px;font-weight:550}
+#device .mcLine>span,#device .mcProduct>span:nth-child(2){flex:1;min-width:0}
+#device .mcLine svg,.mcForm .mcLine svg,#device .mcQty svg{width:16px;height:16px;flex:none}
+#device .mcProduct{min-height:106px;letter-spacing:-.2px}
+#device .mcProduct .pic,#device .mcHero .pic,#device .mcVariant .pic,#device .mcColors .pic{display:block;position:relative;overflow:hidden;flex:none;width:66px;height:84px;border-radius:12px;background:#f5f5f6}
+#device .mcProduct b,#device .mc strong{font-weight:600;line-height:1.3}
+#device .mc small,.mcForm small{display:block;color:#606060;font-size:13px;font-weight:400;line-height:1.4;margin:3px 0;letter-spacing:-.1px}
+#device .mc .mcNote{color:#413932;margin:5px 0 0;font-weight:500}
+#device .mcQty{gap:4px;font-size:14px;align-self:flex-start;padding-top:2px}
+#device .mcHero{gap:16px;margin-bottom:16px}
+#device .mcHero h3{font-size:21px;font-weight:650;line-height:1.16;margin:0 0 8px;text-align:left;letter-spacing:-.65px}
+#device .mcHero .pic{width:104px;height:132px;border-radius:16px}
+#device .mcHero strong{font-size:18px}
+#device .mcColors{overflow:auto;margin:6px 0 14px}
+#device .mcColors button{display:flex;align-items:center;gap:6px;padding:3px 0 7px;font-size:14px}
+#device .mcColors .pic{width:32px;height:40px;border-radius:7px}
+#device .mc :is(.cta,.soft),.mcForm :is(.cta,.soft){width:100%;text-align:center;padding:13px;font-size:15px;min-height:48px;height:auto;font-weight:600;border-radius:15px;background:#f2f2f4;margin:6px 0}
+#device .mc .cta,.mcForm .cta{color:#fff;background:#181818}
+#device .mcEmpty{padding:64px 0;text-align:center}
+.mcForm{display:grid;gap:6px;min-width:0;font-size:15px}
+.mcForm fieldset{border:none;padding:0;margin:6px 0;min-width:0}
+.mcForm legend,.mcForm>label{display:block;padding:0;font-weight:550;margin:4px 0}
+.mcForm fieldset label{display:inline-flex;align-items:center;position:relative;min-height:46px;margin-right:6px}
+.mcForm fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.mcForm fieldset span{border-radius:20px;background:#f3f3f5;padding:9px 13px;font-size:14px}
+.mcForm fieldset input:checked+span{background:#171717;color:white}
+.mcForm>label :is(select,input:not([type=checkbox])){width:100%;display:block;font-size:16px;height:46px;box-sizing:border-box;border:none;border-radius:14px;padding:0 12px;margin-top:6px;background:#f3f3f5;color:#191919}
+.mcForm select{appearance:none;-webkit-appearance:none;background:#f3f3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M4 7l5 5 5-5' fill='none' stroke='%23191919' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center!important}
+.mcForm .mcCheck{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
+.mcForm .mcCheck input{width:22px;height:22px;accent-color:#171717}
+.mcFoot{position:sticky;bottom:0;background:white;padding:6px 0}
+#device .mcVariant{padding-bottom:12px;font-size:15px}
+#device .mcVariant .pic{width:40px;height:48px;border-radius:9px}
+#device .creator .flPlan{grid-template-columns:1fr 1fr}
+#device .creator .flPlan label:nth-of-type(3){grid-column:1/-1;display:flex;align-items:center;flex-direction:row;gap:10px;min-height:44px}
+#device .creator .flPlan label:last-of-type{order:-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
+#device .flPlan small,#device .flPlan output{grid-column:1/-1;color:#5f5f5f;font-size:14px;line-height:1.45}
+#device .flPlan output:empty{display:none}
+@media(max-width:355px){
+ #device .mcTabs{gap:12px}
+ #device .mcTabs button{font-size:13px}
+ #device .mcProduct .pic{width:56px;height:72px}
+ #device .mcProduct{font-size:14px;gap:7px}
+ #device .mcHero .pic{width:84px;height:108px}
+ #device .mcHero h3{font-size:18px}
+}
+#device .wsHome section.mc{padding:0 0 28px;border:0}
+#device .mcSearch label{margin:0}
+#device .creator .flPlan label{margin:0}
+#device .creator .flPlan small{margin:0}
+#device .creator .flPlan{gap:6px}
+#device .flPlan button,#device .mc button,.mcForm button{scroll-margin-block:65px 112px}
+#device .mcHead button+h2{font-size:19px}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-3eb0040d040b.js"></script></body></html>
+<script defer src="beta-7ebb89d8ccc6.js"></script></body></html>
