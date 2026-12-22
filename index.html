@@ -2455,6 +2455,45 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 .wsHome .bioHead p{margin-top:6px}
 .bioTools>button{margin:4px 0}
 .bioTools>button.trText{margin:0}
+
+/* Быстрые действия блогера */
+#device .mast button.fastCreate,#device .clipTop .fastCreate{position:absolute;width:44px;height:44px;min-width:44px;border-radius:50%}
+#device .mast button.fastCreate{left:10px;color:#171717}
+#device .clipTop .fastCreate{right:48px;color:#fff;background:#14141480;backdrop-filter:blur(16px)}
+#device .fastCreate svg{width:23px;height:23px;stroke-width:2.2}
+#device nav [data-a="make:create"]{-webkit-touch-callout:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fastMenu .sheetLink{min-height:54px}
+.fastMenu .sheetLink svg{width:23px;height:23px}
+.ownerTools{border-bottom:1px solid #e9e9eb;padding-bottom:10px;margin-bottom:8px}
+.ownerTools small,.ownerReport>small,.fastSku small{color:#656565;display:block;font-size:13px}
+.ownerTools .ownerMetrics{display:flex;gap:8px;margin:9px 0}
+#device .ownerTools .sheetJump{margin:0;padding:0 4px;min-height:46px;font-size:15px;font-weight:500}
+#device .ownerMetrics .sheetJump{background:#f4f4f5;justify-content:center;flex:1;border-radius:22px;padding:0}
+.ownerMetrics svg{display:none}
+.ownerReport,.fastEdit,.itemAnswer{overflow-wrap:anywhere}
+.ownerReport .chNumbers{margin:14px 0}
+#device .fastEdit textarea{font:inherit;font-size:16px;display:block;resize:vertical;border:0;width:100%;padding:12px;border-radius:15px;background:#f4f4f5;margin:8px 0 14px}
+.fastEdit small,.fastGoods small[role=alert]{display:block;color:#a03528}
+#device .fastSku,#device .replySku{box-sizing:border-box;width:100%;display:flex;align-items:center;text-align:left;justify-content:flex-start;gap:12px;padding:8px 0;min-height:60px;margin:0;font-size:14px;line-height:1.35}
+#device .fastSku .pic,#device .replySku .pic{flex:none;width:48px;height:58px;border-radius:9px;overflow:hidden;margin:0}
+#device :is(.fastSku,.replySku)>span:not(.pic){flex:1;overflow-wrap:anywhere;min-width:0}
+.fastSku b,.fastSku strong,.replySku strong{display:block;line-height:1.4;font-weight:600}
+#device .fastSku input,#device .noItem input{width:22px;height:22px;margin:0;flex:none;accent-color:#171717;padding:0}
+#device .itemAnswer details{background:#f6f6f7;border-radius:15px;padding:0 12px}
+.itemAnswer summary,.noItem{display:flex;align-items:center;gap:9px;min-height:48px;font-size:15px;cursor:pointer}
+.itemAnswer summary::-webkit-details-marker{display:none}
+.itemAnswer summary svg{width:20px;flex:none;height:20px}
+.itemAnswer summary svg:last-child{margin-left:auto}
+.itemAnswer details[open] summary svg:last-child{transform:rotate(180deg)}
+#device .replySku{padding:7px 9px;margin-top:6px;background:#f3f3f5;border-radius:12px;gap:8px;font-size:13px;color:#171717}
+#device .replySku .pic{width:36px;height:45px}
+.replySku svg{width:15px;height:15px;flex:none}
+#device .replyButton.asAuthor{min-height:44px;font-weight:600;color:#171717}
+#device :is(.fastMenu,.ownerTools,.fastGoods,.fastEdit,.itemAnswer) :focus-visible,#device button.fastCreate:focus-visible,#device .replySku:focus-visible{outline:2px solid #e84d3b;outline-offset:1px}
+.ownerReport :is(.chNumbers,.crBalance) b{display:block}
+.ownerReport .chNumbers span{min-width:0;flex:1;font-size:13px}
+.ownerReport .chNumbers b{font-variant-numeric:tabular-nums}
+@media(max-width:355px){.ownerReport .chNumbers span{font-size:12px}.ownerReport .chNumbers b{font-size:18px}}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-178fedda62f5.js"></script></body></html>
+<script defer src="beta-ade9e3025409.js"></script></body></html>
