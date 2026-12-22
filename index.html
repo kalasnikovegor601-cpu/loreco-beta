@@ -2570,6 +2570,58 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .cartBody footer .cta{margin:0}
 #device .hubLink:focus-visible,#device .dirChoice:focus-visible,#device .hubTile:focus-visible{outline:2px solid #df4938;outline-offset:2px}
 @media(max-width:360px){#device .hubLink{font-size:13px}#device .mineTop .wsTitle{font-size:17px}#device .hubLinks{gap:5px}#device .cartBody .purchaseRow{gap:10px}}
+/* Discussions share the existing bottom sheet, type scale and creator controls. */
+#device .sheetContent .noteRow{grid-template-columns:38px minmax(0,1fr) 44px;border-radius:14px;touch-action:pan-y pinch-zoom;transition:transform .16s ease-out;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#device .messages{overflow-x:hidden}
+#device .noteRow.noteDragging{transition:none}
+.noteDragging:before{content:'↩';position:absolute;left:-43px;top:6px;width:34px;height:34px;text-align:center;border-radius:50%;font-size:21px;line-height:34px;color:#666;background:#f1f1f3}
+.noteReady:before{background:#191919;color:white}
+.flashNote{background:#ffe5df}
+#device .noteRow .noteHeart{height:44px;width:44px}
+#device .noteRow .answerTools,.noteOps{display:flex;align-items:center;flex-wrap:wrap;column-gap:16px}
+#device .answerTools button,#device .noteOps button{display:inline-flex;width:auto;gap:5px;color:#191919;font-size:13px;font-weight:600;min-height:44px;letter-spacing:-.18px;padding:0;margin:0}
+#device .answerTools .filmReply,#device .noteOps .filmReply{color:#ac3625}
+#device .answerTools .filmLink,#device .noteOps .filmLink{color:#aa3424}
+.filmLink svg{width:15px;height:15px}
+#device button.atLink{display:inline;min-height:0;width:auto;font-size:inherit;line-height:inherit;color:#ac3625;font-weight:600;overflow-wrap:anywhere;padding:0;text-align:left;margin:0}
+#device .pinnedNote,#device .lovedNote{display:flex;align-items:center;gap:5px;font-size:12px;color:#626264;line-height:19px}
+#device .pinnedNote .bioPin{position:static;width:13px;height:13px;color:inherit;filter:none;margin:0}
+#device .lovedNote img{height:18px;width:18px;border-radius:50%;object-fit:cover}
+#device .noteMenu p{padding:12px 14px;background:#f4f4f5;border-radius:15px;font-size:15px;line-height:1.36;margin:0 0 8px;max-height:18dvh;overflow:auto;overflow-wrap:anywhere}
+.noteMenu [role=status]:not(:empty){display:block;color:#a83525;font-size:14px;line-height:1.4;padding:9px 0}
+#device .noteMenu .sheetLink{font-weight:500;min-height:46px}
+#device .noteMenu .sheetLink:last-of-type[data-a^=flagComment]{color:#b43120}
+.noteFilters{display:flex;gap:6px;position:sticky;top:0;background:white;padding:6px 0 8px;overflow-x:auto;scrollbar-width:none;z-index:1}
+#device .noteFilters button{flex:none;background:#f4f4f5;font-weight:500;font-size:14px;padding:0 15px;min-height:44px;border-radius:25px}
+#device .noteFilters button[aria-pressed=true]{background:#171717;color:white}
+.noteBy{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:-7px}
+#device .noteBy b{font-size:16px}
+#device .noteBy button{width:44px;min-height:44px;margin-right:-8px}
+#device .noteBy svg{width:21px;height:21px}
+#device .noteDesk .feedbackRow{gap:6px;padding:5px 0 9px;border-color:#ebebed}
+#device .noteDesk .feedbackRow>p{font-size:16px}
+#device .noteDesk .feedbackRow>small{font-size:13px}
+#device .noteDesk .noteTag{color:#b33928}
+#device .noteOps button:last-child{color:#616165;font-weight:500}
+#device .noteOps{column-gap:14px}
+#device .noteEmpty{padding:32px 0;color:#626264}
+#device [data-note]:focus-visible,#device .noteFilters button:focus-visible,#device .filmQuestion:focus-visible{outline:2px solid #d64230;outline-offset:-2px}
+#device .filmQuestion{display:block;position:absolute;top:calc(var(--safeT,0px) + 74px);left:var(--pad);z-index:4;max-width:min(72%,300px);width:fit-content;min-height:52px;border-radius:15px;background:white;color:#181818;box-shadow:0 3px 16px #0002;text-align:left;padding:10px 13px;margin:0;overflow-wrap:anywhere;white-space:normal}
+#device .filmQuestion b{font-size:12px;font-weight:500;line-height:1.35;color:#636365;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#device .filmQuestion span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.29;font-weight:600;margin-top:3px;letter-spacing:-.22px}
+#device .ccStage .filmQuestion{pointer-events:none}
+#device .ccPublish .filmQuestion{position:static;box-shadow:none;background:#f3f3f5;margin:10px 0 15px;max-width:100%;width:100%}
+#device .inlineClip .filmQuestion{top:76px}
+#device .ccStage:has(.filmQuestion):has(.ccHelp:not([hidden])) .ccHelp{top:54%}
+#device .ccModes>b{font-size:15px;padding:12px 0}
+@media(max-width:370px){#device .noteOps{column-gap:10px}#device .noteOps button{font-size:12.5px}#device .answerTools{column-gap:12px}}
+@media(max-height:690px){#device .ccStage .filmQuestion span{-webkit-line-clamp:2}#device .ccStage .filmQuestion{top:60px}}
+@media(prefers-reduced-motion:reduce){#device .sheetContent .noteRow{transition:none}}
+#device :is(.slide,.inlineClip):has(.ccAudio)>.filmQuestion{top:80px;max-width:calc(100% - var(--pad) - 155px)}
+#device .noteFilters{top:72px}
+@media(max-height:740px){#device .noteFilters{top:63px}}
+#device .noteDesk .feedbackRow{scroll-margin-top:135px}
+#device .noteRow .answerTools .asAuthor{font-size:13px}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-277ceb39b454.js"></script></body></html>
+<script defer src="beta-e2ad8d6cfcf9.js"></script></body></html>
