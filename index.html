@@ -2667,6 +2667,62 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
  #device .fromClip button{font-size:13px;gap:4px}
  #device .fromClip svg{display:none}
 }
+#device .tuneCredit,#device .ideaSave,#device .ideaEntry,#device .planTrack,#device .themeName{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:550;font-size:14px}
+#device .entry>.tuneCredit{margin:0 var(--pad);color:#505055}
+#device .storyText .tuneCredit{color:#fff;text-shadow:inherit;max-width:100%;position:relative;z-index:2}
+#device .tuneCredit svg,#device .planTrack svg,#device .ideaSave svg,#device .ideaEntry svg,#device .themeName svg{width:18px;height:18px;flex:none}
+#device .storyText:has(.tuneCredit) p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#device .mediaBox .photoAudio{width:44px;justify-content:center;padding:0}
+#device .ideaEntry{width:100%;padding:6px 0;font-size:16px;min-height:50px}
+#device .bioHead .ideaEntry{margin:6px 0 0}
+#device .ideaEntry svg:last-child{margin-left:auto}
+#device .noteDesk .ideaEntry{border-bottom:1px solid #eee;margin-bottom:6px}
+#device .ideaSave{font-size:14px;color:#242426}
+#device .ideaPanel p,#device .topics>p{line-height:1.4;font-size:15px;color:#606066;margin:5px 0 14px;overflow-wrap:anywhere}
+#device .ideaPanel .ideaText{white-space:pre-wrap;font-size:17px;color:#171717}
+#device .ideaPanel h3{font-size:17px;margin:8px 0 12px}
+#device .ideaPanel .listRow{gap:12px}
+#device .ideaStatus{display:block;color:#555;min-height:18px;font-size:14px;overflow-wrap:anywhere;margin:6px 0}
+#device .ideaDelete{color:#a12e1c;width:100%;min-height:48px;margin-top:10px}
+#device .ideaPair,#device .templateTop,#device .tuneHead,#device .clipSlot{display:flex;align-items:center;gap:12px}
+#device .ideaPair,#device .templateTop{justify-content:space-between}
+#device .ideaPanel .ideaPair button{width:auto;margin:0;font-size:15px;padding:8px 13px;justify-content:center;min-height:48px}
+#device .ideaPair .cta{flex:1}
+#device .ideaPair .ideaSave{background:#f2f2f4;border-radius:24px}
+#device .tuneHead{margin:8px 0 20px}
+#device .tuneHead b{font-size:18px}
+#device .tuneHead small{display:block;color:#616163;margin-top:4px}
+#device .previewSong{width:60px;height:60px;border-radius:16px}
+#device .tuneFav{margin-left:auto;width:44px;height:44px}
+#device .tuneGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#device .tuneTile{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:12px;background:#222;display:block;width:100%}
+#device .tuneTile>.photo,#device .tuneTile>.scene{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#device .tuneTile>span:last-child{position:absolute;text-align:left;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000c);padding:28px 8px 9px;color:white;font-size:13px;line-height:1.2}
+#device .clipSlot{position:relative;cursor:pointer;min-height:68px;text-align:left;border-bottom:1px solid #eee}
+#device .clipSlot input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#device .clipSlot b{display:grid;width:40px;height:44px;background:#f3f3f5;border-radius:10px;place-items:center}
+#device .clipSlot span{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px}
+#device .clipSlot small{display:block;color:#616165;margin-top:2px}
+#device .cutMeter{display:flex;gap:3px;margin:16px 0 6px}
+#device .cutMeter i{height:6px;border-radius:3px;background:#242426}
+#device .cutMeter i:nth-child(even){background:#e15442}
+#device .ideaForm textarea{width:100%;padding:13px;margin-top:7px;font:inherit;border-radius:14px;background:#f3f3f5;box-sizing:border-box;border:0;resize:vertical;font-size:16px}
+#device .themeName{width:100%;text-align:left;font-size:17px;overflow-wrap:anywhere}
+#device .themeName span{flex:1}
+#device .themeName b{font-weight:600}
+#device .topics .feedbackRow{padding:8px 0 12px}
+#device .ideaHint{position:absolute;z-index:9;left:14px;top:72px;max-width:calc(100% - 88px);color:#fff;background:#212123ed;border-radius:17px;font-size:14px}
+#device .ideaHint summary{padding:13px;min-height:44px;box-sizing:border-box}
+#device .ideaHint p{max-height:22vh;overflow:auto;margin:0 14px 12px;overflow-wrap:anywhere;white-space:pre-wrap}
+#device :is(.ideaPanel,.topics) :focus-visible,#device .clipSlot:focus-within,#device :is(.ideaEntry,.tuneCredit,.ideaSave):focus-visible{outline:2px solid #2675da;outline-offset:-2px}
+@media(max-width:360px){#device .ideaPanel .ideaPair button{font-size:14px;padding:8px}#device .ideaPair{gap:6px}#device .tuneGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#device .previewSong svg{width:27px;height:27px;display:block}
+#device .ideaPanel .sheetLink svg{flex:none;width:23px;height:23px}
+#device .ideaHome .listArt svg{color:#444}
+#device .topics .ideaSave{align-self:flex-start;width:max-content}
+#device .quick+.pair>span:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+#device .clipSlot:has(input:disabled){cursor:wait}
+#device .tuneTile:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 5px black}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-e9686e688673.js"></script></body></html>
+<script defer src="beta-bab6cf617686.js"></script></body></html>
