@@ -2884,6 +2884,48 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .mxOrders{margin-top:12px}
 #device .mxOrders summary{min-height:48px;cursor:pointer;padding:12px 0;line-height:1.3;font-size:15px;font-weight:600}
 #device .mxOrders p{border-top:1px solid #eee;padding-top:12px}
+
+/* Brand work queue */
+#device .creator .fl{padding-bottom:6px;min-width:0;text-align:left;overflow-wrap:anywhere}
+#device .fl .tqButton{margin-bottom:3px}
+#device .creator .flTitle,#device .creator .flRow,#device .creator .flPages,#device .creator .flVariant summary,#device .creator .flSync{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#device .creator .flTitle{justify-content:flex-start;margin:8px 0 14px -10px}
+#device .creator .flTitle h2{margin:0;line-height:1.15;font-size:24px;letter-spacing:-.8px}
+#device .flTitle button{min-height:44px;min-width:44px;display:grid;place-items:center}
+#device .creator .flRow,#device .creator .flVariant summary{width:100%;text-align:left;font-size:16px;font-weight:550;min-height:52px;padding:9px 0;background:none;border-radius:0;border:0;border-bottom:1px solid #eee;letter-spacing:-.35px;line-height:1.3}
+#device .flRow>span:not(.chThumb){flex:1;min-width:0}
+#device .flRow>b{font-size:14px;padding:3px 10px;background:#f3f3f5;border-radius:24px}
+#device .flRow svg,#device .flVariant svg{width:18px;height:18px;color:#666;flex-shrink:0}
+#device .flRow small,#device .creator .fl p,#device .flSync{display:block;font-size:14px;line-height:1.4;font-weight:450;color:#606064;letter-spacing:-.15px;margin:4px 0}
+#device .creator .flCard{min-height:70px}
+#device .creator .fl p{margin:9px 0 13px}
+#device .fl .chThumb{display:grid;place-items:center;width:49px;height:57px;flex:none;border-radius:12px;background:#f5f5f5;overflow:hidden}
+#device .fl .chThumb>*{width:100%;height:100%;object-fit:cover}
+#device .creator .flFilters,#device .creator .flPlan{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin:12px 0;min-width:0}
+#device .fl :is(input:not([type=checkbox]),select){font:500 16px Onest,sans-serif;color:#191919;background:#f4f4f6;width:100%;min-height:46px;min-width:0;border:0;border-radius:14px;padding:0 10px}
+#device .fl input[type=search],#device .flPlan label:last-of-type,#device .flPlan button{grid-column:1/-1}
+#device .creator .fl label{display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:14px;min-height:44px;font-weight:500;min-width:0}
+#device .creator .flPlan label:last-of-type{flex-direction:row;align-items:center;justify-content:flex-start}
+#device .flPlan input[type=checkbox]{accent-color:#191919;width:21px;height:21px;flex:none}
+#device .creator .flVariant summary{cursor:pointer}
+#device .creator .flVariant summary::-webkit-details-marker{display:none}
+#device .creator .flVariant summary span{flex:1;font-size:14px;font-weight:450;text-align:right}
+#device .flVariant[open] summary svg{transform:rotate(180deg)}
+#device .creator .flPages{font-size:14px;color:#666;margin:4px 0}
+#device .creator .flRetry{min-width:52px;min-height:44px;font-size:15px;color:#191919;letter-spacing:-.2px;font-weight:600}
+#device .creator .fl .flWarn,#device .creator .flSync{border-radius:14px;padding:10px 12px;background:#fff1eb;color:#82321d}
+#device .creator .fl article{padding:18px 0;border-bottom:1px solid #eee}
+#device .fl .soft{margin-top:8px;width:100%;min-height:46px}
+#device .fl :focus-visible,#device .flRow:focus-visible{outline:2px solid #315ba7;outline-offset:1px}
+@media(max-width:355px){#device .creator .flTitle h2{font-size:21px}#device .creator .flRow{font-size:15px}#device .creator .flFilters{grid-template-columns:1fr 1.25fr}#device .fl select{padding:0 5px}}
+#device .creator .fl select{display:block;appearance:none;-webkit-appearance:none;height:46px;min-height:46px;padding:0 26px 0 10px;background:#f4f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' viewBox='0 0 14 12'%3E%3Cpath fill='none' stroke='%23333' stroke-width='1.6' d='M2 4l5 5 5-5'/%3E%3C/svg%3E") right 8px center no-repeat}
+#device #flQuery::placeholder{color:#67676c}
+@media(max-width:355px){#device .creator .flFilters{grid-template-columns:1fr}#device .creator .flFilters select{width:100%}}
+#device .flTest{display:block;color:#656565;font-size:13px;line-height:18px;margin:0 0 6px}
+#device .creator .flMethod summary{display:flex;align-items:center;min-height:46px;font-size:15px;font-weight:550;cursor:pointer;justify-content:space-between}
+#device .flMethod summary:after{content:"+";font-size:20px}
+#device .flMethod[open] summary:after{content:"−"}
+#device .creator .mxQuick{margin-top:4px}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-3be93f0c4bec.js"></script></body></html>
+<script defer src="beta-5bbe9b01cbc2.js"></script></body></html>
