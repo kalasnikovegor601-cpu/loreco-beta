@@ -3036,6 +3036,43 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .creator .flPlan{gap:6px}
 #device .flPlan button,#device .mc button,.mcForm button{scroll-margin-block:65px 112px}
 #device .mcHead button+h2{font-size:19px}
+
+/* Brand catalogue — draft, sizes and preview */
+#mcDraft{gap:12px;overflow-wrap:anywhere;padding-bottom:10px;grid-template-columns:minmax(0,1fr)}
+#mcDraft :is(label,fieldset,button,div){min-width:0;max-width:100%}
+#mcDraft fieldset{display:grid;gap:12px;border-top:1px solid #e8e8ea;padding-top:12px}
+#mcDraft legend{font-size:17px;letter-spacing:-.35px;font-weight:600;padding-right:12px}
+#mcDraft fieldset label,#mcDraft>label{display:block;font-size:14px;font-weight:550;margin:0}
+#mcDraft :is(input,textarea,select){display:block;box-sizing:border-box;min-width:0;width:100%;height:46px;padding:0 12px;line-height:1.3;border-radius:13px;font-size:16px;background:#f3f3f5;border:0;margin-top:6px;font-family:inherit;color:#171717}
+#mcDraft textarea{height:84px;resize:vertical;padding:10px 12px}
+#mcDraft button{font-size:15px;min-height:44px;margin:0;line-height:1.3}
+#mcDraft p{font-size:14px;margin:0;line-height:1.42;color:inherit}
+.edPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.edTabs,.edPhotos,.edHero,.edSummary{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#device .edTabs button,#mcDraft .edTabs button{min-height:44px;min-width:44px;border-radius:24px;background:#f2f2f4;color:#171717;padding:8px 14px;font-weight:500;overflow-wrap:anywhere}
+#device .edTabs button[aria-pressed=true],#mcDraft .edTabs button[aria-pressed=true]{color:#fff;background:#191919}
+#mcDraft .edPhotos{align-items:flex-start}
+#mcDraft .edPhotos>div{display:grid;width:78px}
+#mcDraft .edPhotos button,#mcDraft .edPhotos small{font-size:12px}
+#mcDraft .edPhotos label{display:grid;position:relative;place-items:center;background:#f3f3f5;border-radius:13px;width:78px;height:96px;font-weight:550;overflow:hidden}
+#mcDraft .edPhotos input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+#mcDraft .edPhotos label:focus-within{outline:2px solid #3163ad}
+#mcDraft .pic{display:block;width:78px;height:96px;position:relative;overflow:hidden;flex:none;border-radius:12px;background:#f3f3f5}
+#mcDraft .pic>img:not(.crop,.duo),#device .mc .pic>img:not(.crop,.duo){position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.edSummary{justify-content:space-between;padding:8px 0;border-bottom:1px solid #e9e9e9;font-variant-numeric:tabular-nums}
+.edSummary span{max-width:100%}
+.edSummary span+span{text-align:right;margin-left:auto}
+.edHero{gap:14px;flex-wrap:nowrap}
+.edHero b{font-size:18px;line-height:1.15;letter-spacing:-.3px}
+#mcDraft output:empty{display:none}
+.edErrors,#mcDraft output{color:#a32422}
+#mcDraft .edErrors p+p{margin-top:6px}
+#device .mcProduct,#device .mcHero,#device .mcColors button,.mcForm{overflow-wrap:anywhere}
+#device .mcHero>div{min-width:0}
+#mcDraft fieldset input{position:static;opacity:1;cursor:text}
+#mcDraft .edPhotos button{display:block;padding:0;width:100%}
+#mcDraft .edPhotos small{display:block;width:100%;font-size:11px;letter-spacing:-.3px}
+#mcDraft .edPhotos .pic{margin-bottom:4px}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-7ebb89d8ccc6.js"></script></body></html>
+<script defer src="beta-836c5813886a.js"></script></body></html>
