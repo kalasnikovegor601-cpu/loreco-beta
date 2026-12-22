@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Профиль · LORECO</title>
+<style>
+@font-face{font-family:Onest;src:url(a/Onest-v2.woff2)}@font-face{font-family:Onest;src:url(a/OnestSemi-v2.woff2);font-weight:600 800}
+*{box-sizing:border-box}body{margin:auto;max-width:480px;color:#171717;font:15px/1.4 Onest,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-wrap:anywhere}
+header,section,footer{padding:0 18px}header{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+small,footer{color:#666;font-size:13px}a{color:inherit;text-decoration:none;font-weight:600}
+header b{font-size:18px}header small{flex:none;margin-left:6px}.metrics{display:flex;align-items:center;justify-content:space-between;margin:12px 0 16px}
+.metrics div{text-align:center;flex:1}.metrics b{display:block;font-size:18px}.metrics img{border-radius:50%;object-fit:cover;width:76px;height:76px}
+h1{font-size:22px;letter-spacing:-.6px;margin:0}p{margin:5px 0 8px;white-space:pre-line}
+nav a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+.cta{display:block;text-align:center;padding:13px;border-radius:30px;background:#181818;color:white;margin:14px 0 22px}
+footer{padding-block:20px}article{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.tile{position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;display:block}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;position:absolute}
+.tile span{position:absolute;inset:0 auto auto 0;display:block;height:100%;width:100%}
+.tile svg{position:absolute;top:9px;left:8px;width:21px;height:21px;color:white;filter:drop-shadow(0 1px 3px #333)}
+.tile i{position:absolute;color:white;right:10px;top:8px;text-shadow:0 1px 3px #333}
+</style>
+<header><b id="nick">LORECO</b><small>Профиль · Демо</small></header>
+<main hidden><section><div class="metrics"><img alt="" id="pic" src="a/purchase-post-v1.jpg"><div><b id="count"></b><small>публикаций</small></div><div><b id="followers">124 000</b><small>подписчиков</small></div></div><h1></h1><p></p><nav></nav><a class="cta" href="./">Открыть LORECO</a></section><article></article></main>
+<footer>Не удалось открыть профиль. Попросите автора повторно отправить ссылку.</footer>
+<script>
+'use strict'
+function show(){
+ const $=s=>document.querySelector(s)
+ const demos={0:['post.jpg'],7:['bouquet.jpg',null,true],5:['peonies.jpg',null,true],15:['outfits17.png',0],2:['bakery-tee.webp'],23:['daily17.png',4],9:['purchase-post-v1.jpg'],20:['outfits17.png',5],12:['outfits17.png',1]}
+ const match=/^#@([a-z0-9_.]{3,24})\/([\w-]{1,2048})(?:~([\w-]{1,8192}))?$/.exec(location.hash)
+ if(!match)return
+ const unpack=s=>s.replaceAll('_','/').replaceAll('-','+')
+ const [name,bio,tg,vk,ids,pins,followers]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(unpack(match[2])),c=>c.charCodeAt(0))))
+ if(![name,bio,tg,vk].every(t=>typeof t==='string')||!name||name.length>40||bio.length>160||!Array.isArray(ids)||!Array.isArray(pins)||ids.length>9||pins.length>3||new Set(ids).size!==ids.length||ids.some(j=>!Number.isInteger(j)||!demos[j]))return
+ $('#nick').textContent='@'+match[1]
+ if(match[3])$('#pic').src='data:image/jpeg;base64,'+unpack(match[3])
+ $('#count').textContent=ids.length
+ if(followers===124001)$("#followers").textContent="124 001"
+ $('#count + small').textContent=ids.length===1?'публикация':ids.length>1&&ids.length<5?'публикации':'публикаций'
+ $('h1').textContent=name;$('p').textContent=bio
+ for(const [value,domain,label] of [[tg,'t.me','Telegram'],[vk,'vk.com','ВКонтакте']]){
+  if(!/^[a-z0-9_][a-z0-9_.]{1,48}[a-z0-9_]$/i.test(value))continue
+  const a=document.createElement('a');a.href='https://'+domain+'/'+value;a.textContent=label+' ↗';a.rel='noopener noreferrer nofollow';$('nav').append(a)
+ }
+ for(const id of ids){
+  const [file,tile,clip]=demos[id],a=document.createElement('a'),im=new Image()
+  a.href='./#'+(clip?'video:':'post:')+id;a.className='tile';im.src='a/'+file;im.alt=(clip?'Ролик ':'Пост ')+(ids.indexOf(id)+1);a.append(im)
+  if(tile!=null){
+   const rows=file==='daily17.png'?3:2
+   Object.assign(im.style,{objectFit:'fill',width:'300%',height:rows*100+'%',left:-(tile%3)*100+'%',top:-Math.floor(tile/3)*100+'%'})
+  }
+  if(pins.includes(id))a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-label="Закреплено"><path fill="currentColor" d="M14 2l8 8-2 2-2-1-4 5v3l-4-3-7 6-1-1 6-7-3-4h3l5-4-1-2z"/></svg>')
+  if(clip)a.insertAdjacentHTML('beforeend','<i>▶</i>')
+  $('article').append(a)
+ }
+ $('footer').textContent='Снимок профиля в бете. Публикации открываются в демоверсии LORECO.'
+ $('main').hidden=false
+}
+try{show()}catch{}
+window.onhashchange=()=>location.reload()
+</script></html>

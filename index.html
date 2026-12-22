@@ -2403,6 +2403,58 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .photoAudio[aria-pressed=true]{background:white;color:#191919}
 .ccPanel .photoMix label{margin-top:7px}
 .ccPanel .photoMix output{font-variant-numeric:tabular-nums}
+
+/* Кабинет блогера. Сетка повторяет публичный профиль. */
+.bioNick{display:block;font-size:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wsTop h1:has(.bioNick){min-width:0}
+.bioHead .stat{display:flex;align-items:center;justify-content:center;text-align:center;gap:2px}
+.bioHead .stat small{font-size:12px;margin:0}
+.wsHome .bioHead p{white-space:pre-line;margin-bottom:14px}
+.bioHead,.profileHead,.bioForm,.copyBox,.byline b{overflow-wrap:anywhere}
+#device .profileTop b{max-width:calc(100% - 86px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bioSocial{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:-8px 0 8px}
+.bioSocial a{color:#343434;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.bioHead .profileButtons{gap:8px;margin-bottom:4px}
+.bioHead .profileButtons button:not(:last-child){flex:1;min-width:0;margin:0;padding:0 4px;font-size:14px}
+.bioHead .soft{background:#f4f4f5;color:#171717}
+.bioSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bioTabs{position:relative;top:auto;z-index:1;gap:4px;justify-content:space-between;padding-bottom:12px}
+.bioTabs button{flex:auto;padding:0 2px}
+.bioGrid{margin:0 calc(-1 * var(--pad));grid-template-columns:repeat(3,minmax(0,1fr))}
+.bioGrid .tile{border:0;padding:0}
+.tile .bioPin{left:8px;right:auto}
+.bioGrid [aria-expanded=true]{outline:3px solid #ed5748;outline-offset:-4px}
+.bioTools{grid-column:1/-1;padding:12px var(--pad) 20px;background:#fff;scroll-margin:8px 0 94px}
+.bioLine{display:flex;align-items:center;justify-content:space-between}
+.bioLine button{width:44px;height:44px}
+.bioLine svg{width:22px}
+.bioEmpty{text-align:center;padding:30px 0}
+.bioPhoto{display:flex;align-items:center;gap:12px}
+.bioPhoto button{font-size:14px;font-weight:600;min-height:44px;padding:0}
+.bioForm [hidden]{display:none!important}
+.bioPhoto .avatarLarge{height:60px;width:60px}
+.bioPhoto #bioClear{color:#ae3026}
+.bioForm label{display:block;font-size:14px;font-weight:600;margin:14px 0 0}
+#device .bioForm :is(input,textarea){box-sizing:border-box;display:block;font:400 16px/1.36 Onest,sans-serif;width:100%;background:#f4f4f5;border:1px solid transparent;border-radius:14px;color:#171717;padding:12px 14px;margin:6px 0 0;resize:vertical}
+#device .bioForm :is(input,textarea):focus-visible,.bioSocial a:focus-visible,.bioForm button:focus-visible{outline:2px solid #d64534;outline-offset:2px}
+.bioForm small{display:block;font-size:13px;margin-top:6px;color:#626262}
+.bioForm [role=alert]{font-size:14px;margin:14px 0;color:#a92820}
+.bioForm button:disabled{opacity:.6}
+@media(max-width:360px){
+ .bioTabs button{font-size:13px}
+ .bioHead .stat b{font-size:16px}
+ .bioHead .stat small{font-size:11px}
+ .bioHead .profileButtons{gap:5px}
+ .bioHead .profileButtons button:not(:last-child){font-size:12px}
+ .bioPhoto{gap:8px}
+ .bioPhoto button{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){.bioTools{animation:wsIn .16s ease-out}}
+.wsTop:has(.bioNick){margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);z-index:5}
+.wsHome .bioHead h2{font-size:21px;margin:0;line-height:25px;letter-spacing:-.5px}
+.wsHome .bioHead p{margin-top:6px}
+.bioTools>button{margin:4px 0}
+.bioTools>button.trText{margin:0}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-dc09cde138c1.js"></script></body></html>
+<script defer src="beta-178fedda62f5.js"></script></body></html>
