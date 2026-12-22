@@ -2494,6 +2494,82 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 .ownerReport .chNumbers span{min-width:0;flex:1;font-size:13px}
 .ownerReport .chNumbers b{font-variant-numeric:tabular-nums}
 @media(max-width:355px){.ownerReport .chNumbers span{font-size:12px}.ownerReport .chNumbers b{font-size:18px}}
+
+/* Mobile tabs, reader profile and shopping */
+#device nav:is([data-studio=author],[data-studio=brand]){width:calc(100% - 64px);max-width:320px;border-radius:40px}
+#device nav:is([data-studio=author],[data-studio=brand]) button{height:46px;min-width:44px;gap:0}
+#device nav:is([data-studio=author],[data-studio=brand]) button svg{width:24px;height:24px}
+#device nav[data-studio] .trDot{top:5px;right:12%}
+#device .wsTop .bioNick{font:inherit;letter-spacing:inherit}
+#device .catalogHeader>[data-a=refine]{display:flex;grid-column:1;grid-row:1}
+#device .catalogHeader>[data-a=directory]{grid-column:3;grid-row:1}
+#device main header [data-a=directory][hidden]{display:none!important}
+#device .catalogHeader .searchTitle{grid-row:1}
+.dirList{padding-bottom:4px}
+.dirGroup{padding-top:16px;border-top:1px solid #eaeaec;margin-top:14px}
+.dirGroup h3{font-size:18px;line-height:1.3;letter-spacing:-.45px;margin:0 0 10px}
+.dirGroup>div{display:flex;flex-wrap:wrap;gap:8px}
+#device button.dirChoice{display:inline-flex;gap:7px;min-height:44px;padding:0 16px;color:#171717;background:#f3f3f5;font-size:15px;border-radius:24px}
+#device button.dirChoice:has(svg){background:#171717;color:white}
+.dirChoice svg{width:16px;height:16px}
+#device .mineTop h1{flex:1;min-width:0}
+#device .mineTop .notify{position:relative;display:flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;gap:0;border:0}
+.mineTop .notify>span,.mineTop .notify>svg:last-child{display:none}
+#device .mineTop .notify b{position:absolute;right:0;top:0;border-radius:14px;min-width:18px;padding:0 4px;background:#e64033;font-size:11px;line-height:18px;color:white}
+#device .mineTop .notify svg{width:23px;height:23px}
+.hubLinks{display:grid;grid-template-columns:1fr 1.32fr 1fr;gap:8px;margin:16px 0 12px}
+#device .hubLink{min-height:78px;flex-direction:column;gap:7px;background:#f4f4f5;border-radius:17px;font-weight:500;font-size:14px;letter-spacing:-.28px}
+.hubLink svg{width:23px;height:23px}
+#device .hubLink:nth-child(2){background:#fff0ed}
+.hubLink:nth-child(2) svg{color:#eb503e}
+#device .hubInterest,#device .hubTitle{display:flex;text-align:left;justify-content:flex-start;align-items:center;width:100%;min-height:46px}
+.hubInterest{gap:13px;margin:12px 0;font-size:16px;font-weight:600}
+.hubInterest small{display:block;font-size:13px;font-weight:400;color:#626262;margin-top:2px}
+.hubInterest svg,.hubTitle svg{height:21px;width:21px;flex:none}
+.hubInterest svg:last-child,.hubTitle svg{margin-left:auto}
+.hubRecent{margin:8px 0 16px}
+.hubTitle{font-weight:600;font-size:19px;letter-spacing:-.55px}
+.hubRail{display:flex;overflow-x:auto;gap:10px;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding:3px var(--pad) 5px}
+.hubTile{flex:0 0 26%;min-width:0;display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+.hubTile b{font-size:14px;font-weight:600}
+.hubArt{display:block;width:100%;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#f5f5f6}
+#device .hubArt .pic,#device .hubArt>.photo{width:100%;height:100%;margin:0;object-fit:cover;border-radius:0}
+#device .hubArt .pic{mix-blend-mode:multiply}
+#device .myHead .ordersWidget{margin:10px 0 16px}
+#device .mine .identity{margin-top:12px}
+#device dialog[open] form.discussion{display:grid!important;grid-template-columns:minmax(0,1fr) 44px;align-items:end;gap:6px 8px}
+#device dialog[open] form.discussion .messageLabel{grid-column:1;grid-row:2;min-width:0}
+#device dialog[open] form.discussion .replying{grid-column:1/-1;grid-row:1}
+#device dialog[open] form.discussion .sendComment{display:flex!important;width:44px;min-height:44px;height:44px;border-radius:50%;padding:0;margin:0 0 1px;align-items:center;justify-content:center;grid-row:2;grid-column:2}
+#device dialog[open] form.discussion .sendComment svg{width:22px;height:22px}
+#device dialog[open] form.discussion .sendComment:disabled{background:#ededf0;color:#888;opacity:1}
+#device dialog[open] form.discussion small,#device form.discussion .socialFailure{grid-column:1/-1}
+#device dialog[open] form.discussion textarea{font-size:16px}
+.basketStatus{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.basketFly{pointer-events:none;position:fixed;top:0;left:0;z-index:9999;width:50px;height:50px;overflow:hidden;background:white;border-radius:100%;box-shadow:0 3px 16px #0002}
+.basketFly .pic{display:block;width:100%;height:100%;margin:0}
+#device button.hasInCart:disabled{background:#eff0f2;color:#171717;gap:8px;opacity:1}
+.hasInCart svg{width:20px;height:20px}
+#device main:has(>.cartBody){scroll-padding-bottom:92px}
+#device .cartBody{display:block;padding-top:14px}
+#device .cartBody .cartTitle{margin:0 0 12px}
+#device .cartBody .purchaseRow{gap:14px;position:relative;margin:0;padding:16px 0;border-bottom:1px solid #eee}
+#device .cartBody .purchaseRow .thumb{width:32%;max-width:124px;overflow:hidden;border-radius:18px;background:#f6f6f7;align-self:flex-start}
+#device .cartBody .thumb .pic{mix-blend-mode:multiply}
+#device .cartBody .purchaseRow>div{flex:1;min-width:0}
+#device .cartBody .lineName{text-align:left;min-height:36px;line-height:1.24;font-size:16px;padding-right:24px}
+#device .cartBody .purchaseRow>[data-a^="remove:"]{position:absolute;right:-8px;top:5px;width:44px;height:44px}
+#device .cartBody .purchaseRow b{font-size:20px;letter-spacing:-.5px}
+#device .cartBody .stepper{margin-top:9px;min-height:44px;max-width:140px}
+#device .cartBody .stepper button{min-width:44px}
+#device .cartBody .origin{margin:10px 0}
+.cartSummary{margin:16px 0 6px}
+#device .cartBody .cartSummary .due{margin:0 0 3px;font-size:21px;font-weight:600;letter-spacing:-.6px}
+.cartSummary small{font-size:13px;color:#626262}
+#device .cartBody footer{margin:0;position:sticky;bottom:0;background:white;padding:10px 0 8px;box-shadow:none}
+#device .cartBody footer .cta{margin:0}
+#device .hubLink:focus-visible,#device .dirChoice:focus-visible,#device .hubTile:focus-visible{outline:2px solid #df4938;outline-offset:2px}
+@media(max-width:360px){#device .hubLink{font-size:13px}#device .mineTop .wsTitle{font-size:17px}#device .hubLinks{gap:5px}#device .cartBody .purchaseRow{gap:10px}}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-ade9e3025409.js"></script></body></html>
+<script defer src="beta-277ceb39b454.js"></script></body></html>

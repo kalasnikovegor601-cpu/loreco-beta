@@ -16,7 +16,7 @@ footer{padding-block:20px}article{display:grid;grid-template-columns:repeat(3,1f
 .tile svg{position:absolute;top:9px;left:8px;width:21px;height:21px;color:white;filter:drop-shadow(0 1px 3px #333)}
 .tile i{position:absolute;color:white;right:10px;top:8px;text-shadow:0 1px 3px #333}
 </style>
-<header><b id="nick">LORECO</b><small>Профиль · Демо</small></header>
+<header><b id="nick">LORECO</b><small>Профиль</small></header>
 <main hidden><section><div class="metrics"><img alt="" id="pic" src="a/purchase-post-v1.jpg"><div><b id="count"></b><small>публикаций</small></div><div><b id="followers">124 000</b><small>подписчиков</small></div></div><h1></h1><p></p><nav></nav><a class="cta" href="./">Открыть LORECO</a></section><article></article></main>
 <footer>Не удалось открыть профиль. Попросите автора повторно отправить ссылку.</footer>
 <script>
@@ -50,7 +50,7 @@ function show(){
   if(clip)a.insertAdjacentHTML('beforeend','<i>▶</i>')
   $('article').append(a)
  }
- $('footer').textContent='Снимок профиля в бете. Публикации открываются в демоверсии LORECO.'
+ $('footer').textContent='Публикации открываются в LORECO.'
  $('main').hidden=false
 }
 try{show()}catch{}
