@@ -209,11 +209,16 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device .countBadge{
  position:absolute;top:calc(50% - 21px);left:calc(50% + 11px);right:auto;
  transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;
- height:18px;min-width:18px;padding:0 4px;border-radius:99px;background:#F9423A;color:#171717;
+ height:18px;min-width:18px;padding:0 4px;border-radius:99px;background:#eeecea;color:#171717;
  font:600 11px/1 Onest,sans-serif;font-variant-numeric:tabular-nums;
  white-space:nowrap;pointer-events:none;letter-spacing:0;
 }
-#device .reveal .countBadge{left:calc(50% + 18px);top:-3px}
+#device .goodsLayer .reveal .countBadge{position:static;transform:none;min-width:0;background:none;color:white;font-size:14px;padding:0}
+#device nav [data-a="cart"] .countBadge,#device .basketIcon .countBadge{display:none}
+#device.mediaPage nav:not([data-studio])>button[data-a="catalog"]:is(.preview,.sel) img{filter:brightness(0) invert(1)}
+#device.mediaPage nav.sliding:not([data-studio])>button[data-a="catalog"].sel:not(.preview) img{filter:none}
+#device.mediaPage .goodsLayer:not(.open) button.reveal:has(.countBadge){display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:54px;width:auto;height:48px;border-radius:24px;padding:0 13px;color:white;background:rgba(18,18,18,.59);border:1px solid #ffffff70}
+#device .goodsLayer:not(.open) .reveal:has(.countBadge) svg{width:21px;height:21px}
 #device .basketIcon .countBadge{box-shadow:0 0 0 2px white}
 
 /* The same video stays in its slide. Only its visible bounds and controls change. */
@@ -478,7 +483,7 @@ dialog .sizes button{flex:1;border-radius:14px}
 }
 #device.mediaPage nav:not([data-studio])>button.sel{background:transparent}
 @media(prefers-reduced-motion:no-preference){
- #device.mediaPage nav:not([data-studio])::before{transition:transform .36s cubic-bezier(.22,.92,.32,1.13)}
+ #device.mediaPage nav:not([data-studio])::before{transition:transform .265s cubic-bezier(.22,.78,.22,1)}
  #device.mediaPage nav:not([data-studio])>button{transition:height .21s ease,color .18s ease}
  .goodsLayer.open .tag{animation:unpackItem .26s cubic-bezier(.18,.79,.33,1) backwards}
  .goodsLayer.open .tag:nth-child(2){animation-delay:35ms}
@@ -503,7 +508,7 @@ dialog .sizes button{flex:1;border-radius:14px}
 #device.mediaPage nav.sliding>button.preview{color:white}
 @media(prefers-reduced-motion:no-preference){
  #device.mediaPage nav:not([data-studio])>button :is(svg,img){transition:scale .18s cubic-bezier(.2,.9,.3,1.5)}
- #device.mediaPage nav.sliding>button.preview :is(svg,img){scale:1.13}
+ #device.mediaPage nav.sliding>button.preview :is(svg,img){scale:1.045}
 }
 @media(prefers-reduced-motion:reduce){
  #device.mediaPage nav.sliding:not([data-studio]):has(>button.sel)::before{transform:translateX(calc(100% * var(--preview)))}
@@ -511,10 +516,10 @@ dialog .sizes button{flex:1;border-radius:14px}
 
 /* Keep the catalog mark prominent without changing any of the five hit areas. */
 #device.mediaPage nav:not([data-studio])>button[data-a="catalog"] img{
- width:34px;height:38px;object-fit:contain;flex:none
+ width:24px;height:27px;object-fit:contain;flex:none
 }
 #device.mediaPage nav.compact:not([data-studio])>button[data-a="catalog"] img{
- width:31px;height:35px
+ width:24px;height:27px
 }
 #device .catalogSearch{padding-bottom:0}
 #device .catalogSearch #q{width:100%;font-size:16px;min-height:44px}
@@ -3099,4 +3104,4 @@ nav [data-a="account"]{-webkit-touch-callout:none;user-select:none}
 #device .glFacts .pair>span:first-child{flex-shrink:0;max-width:45%}
 </style><body><aside><div id="menu"></div></aside>
 <div id="device"><div class="status">9:41<img src="a/status.svg" width="76" alt=""></div><main tabindex="-1"><p data-boot style="padding:28px 20px">Загружаем LORECO…<br><br><a href="./">Попробовать снова</a></p></main><nav></nav><div id="mirror" hidden></div><dialog></dialog></div>
-<script defer src="beta-6d7846d7cb49.js"></script></body></html>
+<script defer src="beta-a3770f369674.js"></script></body></html>
