@@ -1,6 +1,6 @@
 const root=new URL(self.registration.scope).pathname
-const nameCache='loreco-b4f56d2bc8fd:'+root,assets='media-549e7349d024:'+root
-const shell=[root,root+'beta-b4f56d2bc8fd.js']
+const nameCache='loreco-6d7846d7cb49:'+root,assets='media-6d7846d7cb49:'+root
+const shell=[root,root+'beta-6d7846d7cb49.js']
 const warm=['app.webmanifest','interests-lite.jpg','a/loreco180.png','a/Onest-v2.woff2','a/OnestSemi-v2.woff2'].map(s=>root+s)
 const pending=new Map()
 async function retry(req){
@@ -27,7 +27,7 @@ async function load(path){
  const cached=await c.match(path)
  if(cached)return cached
  if(!pending.has(path)){
-  const job=retry(new Request(new URL(path,location.origin))).then(async r=>{
+  const job=retry(new Request(new URL(path,location.origin),{cache:/\/(?:mark11|loreco(?:180|192|512)|logo)\.png$/.test(path)?"reload":"default"})).then(async r=>{
    if(r.status===200&&r.type==='basic'&&!r.redirected){
     try{await c.put(path,r.clone())}catch{}
    }
