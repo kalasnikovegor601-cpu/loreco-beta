@@ -1,3 +1,14 @@
+// Embedded guest player. No storage shared with other Pages applications.
+const guestFrameStore = () => {
+ const data = new Map();
+ return {
+  getItem(key) { return data.get(String(key)) ?? null },
+  setItem(key,value) { data.set(String(key),String(value)) },
+  removeItem(key) { data.delete(String(key)) }
+ };
+};
+const guestFrameLocal=guestFrameStore(),guestFrameSession=guestFrameStore();
+window.addEventListener("storage",event=>event.stopImmediatePropagation(),true);
 // Private buyer beta. A separate capability for each workspace, no identity-provider credentials.
 const vault=(()=>{
  const slot='loreco.beta.vault1',terms='buyer-beta-1',backend='https://loreco.ru/api/buyer-beta-v1/'
@@ -5,7 +16,7 @@ const vault=(()=>{
  const b64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s)}
  const url64=bytes=>b64(bytes).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
  const un64=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
- const session=()=>window.sessionStorage
+ const session=()=>guestFrameSession
  let account=null,timer,flight=null,checking=false,notice='',stale=false,revoked=false,serial=0,ending=false
  try{account=JSON.parse(session().getItem(slot))}catch{}
  const active=!!account
@@ -360,7 +371,7 @@ const vault=(()=>{
   else return false
   return true
  }
- return {get local(){return active?local:window.localStorage},get tab(){return active?temp:window.sessionStorage},
+ return {get local(){return active?local:guestFrameLocal},get tab(){return active?temp:guestFrameSession},
   active,stats,handle,file,start,flush,show,display,get conflict(){return stale||revoked}}
 })()
 ;
@@ -1270,7 +1281,7 @@ const movies=(()=>{
  const key='loreco.video-quality'
  const options={auto:'Автоматически',low:'Экономия трафика',high:'Оригинал'}
  let mode='auto',slowUntil=0
- try{const value=localStorage.getItem(key);if(Object.hasOwn(options,value))mode=value}catch{}
+ try{const value=guestFrameLocal.getItem(key);if(Object.hasOwn(options,value))mode=value}catch{}
  const connection=navigator.connection
  const resource=performance.getEntriesByType('resource').find(r=>/\/beta-[a-f0-9]+\.js/.test(r.name))
  const elapsed=resource?.responseEnd-resource?.responseStart
@@ -1328,7 +1339,7 @@ const movies=(()=>{
  function select(value){
   if(!Object.hasOwn(options,value))return
   mode=value
-  try{localStorage.setItem(key,value)}catch{}
+  try{guestFrameLocal.setItem(key,value)}catch{}
   for(const v of main.querySelectorAll('video[src]')){
    if(!reelCovers[v.dataset.path])continue
    if(v.getAttribute('src')!==source(v.dataset.path)||v.error)replace(v)
@@ -2141,7 +2152,7 @@ const exchange=(()=>{
  const date=n=>new Date(n*1000).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
  const role=()=>route==='studio:brand'?'brand':route==='studio:author'?'author':''
  const storage=()=> 'testPair.1.'+shoppingKey
- const read=()=>{try{return JSON.parse(sessionStorage.getItem(storage()))}catch{return null}}
+ const read=()=>{try{return JSON.parse(guestFrameSession.getItem(storage()))}catch{return null}}
  let room=null,account='',busy=false,view='',previous=0,fail='',revision=0
  const state=()=>signedIn&&account===storage()?room:null
  const live=()=>state()?.role===role()?room:null
@@ -2170,7 +2181,7 @@ const exchange=(()=>{
  function home(r){
   const brand=r.role==='brand'
   previous=r.rev
-  try{sessionStorage.setItem(storage()+'.seen',String(previous))}catch{}
+  try{guestFrameSession.setItem(storage()+'.seen',String(previous))}catch{}
   layout(brands[r.brand],(r.connected?'<p>Связь до '+date(r.expires)+'</p>':r.code?'<p>В другом профиле откройте кабинет бренда → «Связать кабинеты». Код действует 30 минут с момента создания.</p><button class="exCode" data-a="pair:copy">'+r.code+'</button>':'<p>Срок кода истёк. Завершите тест и создайте новый код.</p>')+
   action('refresh','Обновить')+(!brand||r.connected?action('products',brand?'Товары и предложения':'Запросить товар'):'')+(r.connected?action('reports','Сверка продаж'):'')+
   (brand&&r.connected?action('team','Команда и доступы'):'')+'<h3>Заявки · '+r.tickets.length+'</h3>'+tickets('',null)+
@@ -2261,7 +2272,7 @@ const exchange=(()=>{
    if(storage()!==id||!signedIn)return
    if(res.status===404&&user||r.closed){
     const retired=user?.duty
-    sessionStorage.removeItem(id);sessionStorage.removeItem(id+'.seen');account='';room=null
+    guestFrameSession.removeItem(id);guestFrameSession.removeItem(id+'.seen');account='';room=null
     restoreWatch();if(shown())dismissPanel()
     if(retired&&role()==='brand')go('account',true);else refresh()
     socialNotice(retired?'Доступ к команде закрыт':'Кабинеты отключены');return
@@ -2269,8 +2280,8 @@ const exchange=(()=>{
    if(res.status===409&&r.role){fail='Данные изменились. Проверьте актуальный статус.';next='home'}
    else if(!res.ok)throw Error(res.status===404?'Код не найден, использован или истёк':res.status===422?'Проверьте введённые данные':'Не удалось выполнить действие')
    const old=state(),changed=r.rev!==old?.rev||r.connected!==old?.connected
-   if(!user||user.duty!==r.duty)sessionStorage.setItem(id,JSON.stringify({token,role:r.role,duty:r.duty}))
-   previous=Number(sessionStorage.getItem(id+'.seen')||0)
+   if(!user||user.duty!==r.duty)guestFrameSession.setItem(id,JSON.stringify({token,role:r.role,duty:r.duty}))
+   previous=Number(guestFrameSession.getItem(id+'.seen')||0)
    const recovered=failed;account=id;room=r;updated=Date.now();failed=false
    if(r.duty){
     if(changed||recovered||!quiet){
