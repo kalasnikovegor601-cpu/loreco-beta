@@ -42,7 +42,21 @@
       #boot-help p{margin:0;max-width:290px}
       #boot-help a{margin-top:8px;display:block;border-radius:28px;background:#212121;color:white;padding:14px 28px;text-decoration:none;font-weight:600}
     </style>
-  </head>
+  <style>@supports(height:100dvh){html,body,#root{height:100dvh}}
+[data-testid="buyer-dock"]{touch-action:none;bottom:max(30px,env(safe-area-inset-bottom,0px))!important;-webkit-touch-callout:none;user-select:none}
+@media(prefers-reduced-motion:no-preference){
+ [data-testid="buyer-dock"] [role="tab"][aria-selected="true"]>div{animation:dock-lift 440ms ease-out}
+ [data-testid="buyer-dock"] [role="tab"]:active>div{scale:.87;transition:scale 75ms ease-out}
+ [data-testid="buyer-dock"]{animation:dock-enter 420ms cubic-bezier(.21,.82,.25,1)}
+ @keyframes dock-lift{0%{translate:0 0;scale:.9}36%{translate:0 -3px;scale:1.16}69%{translate:0 1px;scale:.97}100%{translate:0 0;scale:1}}
+ @keyframes dock-enter{from{translate:0 15px;opacity:0}to{translate:0 0;opacity:1}}
+}
+@media not all and (prefers-reduced-transparency:reduce){
+ [data-testid="buyer-dock"]>div{border-radius:40px;-webkit-backdrop-filter:saturate(145%) blur(18px);backdrop-filter:saturate(145%) blur(18px)}
+}
+[data-testid="buyer-dock"]>div{background:rgba(255,255,255,.78)}
+[data-testid="buyer-dock"]:has([role="tab"]:nth-of-type(4)[aria-selected="true"])>div{background:rgba(10,10,10,.70)}
+</style></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
@@ -53,6 +67,6 @@
       <p>Проверьте подключение к интернету и попробуйте ещё раз.</p>
       <a href="">Повторить загрузку</a>
     </div>
-  <script src="/loreco-beta/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/__common-3309a653d5ebd7d966847ee4e9f28909.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/entry-a0fd31d0dbe77306ef8c3f02bbe73ba7.js" defer></script>
+  <script src="/loreco-beta/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/__common-499bce33b9ee0978b179d0703ade6829.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/entry-9bf15685723143bf71980fd950dff7f1.js" defer></script>
 </body>
 </html>
