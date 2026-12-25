@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LORECO</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/loreco-beta/app/favicon.ico"/>
+    <link rel="manifest" href="/loreco-beta/app/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/loreco-beta/app/pearl-180.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="LORECO">
+    <meta name="theme-color" content="#ffffff">
+    <style>body{background:white} :focus-visible{outline:2px solid #212121;outline-offset:2px} #root:empty{background:center / 146px auto no-repeat url(/loreco-beta/app/mark.png)}</style>
+    <style>
+      #boot-help{display:none;z-index:2147483647;visibility:hidden;animation:boot-wait 0s 6s forwards;position:fixed;inset:0;background:white;color:#212121;font:16px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:12px}
+      #root:empty + #boot-help{display:flex}
+      @supports selector(:has(*)){
+        #root:not(:has(button,[role="button"],[role="tab"],input,textarea,a[href],iframe)) + #boot-help{display:flex}
+      }
+      @keyframes boot-wait{to{visibility:visible}}
+      #boot-help strong{font-size:22px;line-height:1.2;letter-spacing:-.5px}
+      #boot-help p{margin:0;max-width:290px}
+      #boot-help a{margin-top:8px;display:block;border-radius:28px;background:#212121;color:white;padding:14px 28px;text-decoration:none;font-weight:600}
+    </style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> Включите JavaScript, чтобы открыть LORECO. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div><div id="boot-help" role="status">
+      <strong>Загрузка затянулась</strong>
+      <p>Проверьте подключение к интернету и попробуйте ещё раз.</p>
+      <a href="">Повторить загрузку</a>
+    </div>
+  <script src="/loreco-beta/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/__common-3309a653d5ebd7d966847ee4e9f28909.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/entry-a0fd31d0dbe77306ef8c3f02bbe73ba7.js" defer></script>
+</body>
+</html>
