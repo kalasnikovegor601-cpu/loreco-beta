@@ -12000,7 +12000,11 @@ function go(a,replace=false,y=0,dir=1,restored=null){if(a==='account:reposts')a=
  if(a!==route&&/^item:[0-9]+$/.test(a))authorDesk.launchEvent('views',+a.slice(5))
  betaPath.screen(a,route)
  route=a;let [k,n]=a.split(':'),i=+n,b=k==='video'
- dev.classList.toggle('buyPage',['interests','item','checkout','success','pickup','orders','receipt','desk'].includes(k));const profile=['author','brand','account'].includes(k);dev.classList.toggle('profilePage',profile);dev.classList.toggle('dark',b);dev.classList.toggle('timeline',k==='feed'||k==='subs');dev.classList.toggle('mediaPage',!dev.classList.contains('buyPage'));main.innerHTML=render(k,i);main.scrollTop=y;main.focus({preventScroll:true});if(!b&&dir)animate(main,dir)
+ dev.classList.toggle('buyPage',['interests','item','checkout','success','pickup','orders','receipt','desk'].includes(k));const profile=['author','brand','account'].includes(k);dev.classList.toggle('profilePage',profile);dev.classList.toggle('dark',b);dev.classList.toggle('timeline',k==='feed'||k==='subs');dev.classList.toggle('mediaPage',!dev.classList.contains('buyPage'));main.innerHTML=render(k,i);main.scrollTop=y
+ // A delayed embedded feed must not take focus from an active editor.
+ const host=window.frameElement
+ if(!host || (host.getAttribute('aria-hidden')!=='true' && !host.ownerDocument.activeElement?.matches('input,textarea,[contenteditable=true]')))main.focus({preventScroll:true})
+ if(!b&&dir)animate(main,dir)
  cancelMediaTap();setTopColor(b);updateNavigation(k)
  if(k==='item'&&dir>0&&!replace)viewed.record(i)
  bindBuy(k,i)
