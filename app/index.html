@@ -56,17 +56,6 @@
 }
 [data-testid="buyer-dock"]>div{background:rgba(255,255,255,.78)}
 [data-testid="buyer-dock"]:has([role="tab"]:nth-of-type(4)[aria-selected="true"])>div{background:rgba(10,10,10,.70)}
-
-#app-studio{margin:0;border:0;box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:#f1f2f4;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
-#app-studio::backdrop{background:#f1f2f4}
-#app-studio iframe{display:block;width:100%;height:100%;border:0}
-#app-studio [role=status]{display:none}
-#app-studio[data-loading=true] [role=status]{position:absolute;inset:0;z-index:1;display:grid;align-content:center;justify-items:center;gap:16px;background:#f1f2f4;color:#232428;padding:24px;text-align:center;font:16px/1.45 system-ui}
-#app-studio button,#app-update button{border:0;font:600 15px system-ui;min-height:44px;background:#232428;color:white;border-radius:26px;padding:0 18px}
-body:has(#app-studio[open]){overflow:hidden}
-#app-update{position:fixed;box-sizing:border-box;top:calc(10px + env(safe-area-inset-top));width:min(94%,400px);left:50%;transform:translateX(-50%);border-radius:22px;padding:16px;box-shadow:0 5px 28px #0002;background:white;color:#232428;z-index:2147483646;font:15px/1.4 system-ui}
-#app-update p{margin:6px 0 12px}
-#app-update button+button{background:#f1f2f4;color:#232428;margin-left:8px}
 </style></head>
 
   <body>
@@ -78,40 +67,6 @@ body:has(#app-studio[open]){overflow:hidden}
       <p>Проверьте подключение к интернету и попробуйте ещё раз.</p>
       <a href="">Повторить загрузку</a>
     </div>
-  <script src="/loreco-beta/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/__common-7e38e93bb04eed2e2925cd41203c836c.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/entry-0bf9b5819530c86906426729b46b616a.js" defer></script>
-<meta name="loreco-release" content="ad4cdc010fec5aae"><script>// Check only our public document. No tokens, personal data or external services.
-(() => {
-  const selector='meta[name="loreco-release"]';
-  const build=document.querySelector(selector).content;
-  let checking=false,last=0,skip='';
-  async function check(){
-    if(checking||document.hidden||Date.now()-last<20000||document.getElementById('app-update'))return;
-    checking=true;last=Date.now();
-    try{
-      const url=new URL('./',location.href);
-      url.searchParams.set('check',String(Math.floor(last/60000)));
-      const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error'});
-      if(!response.ok)return;
-      const match=(await response.text()).match(/<meta name="loreco-release" content="([a-f0-9]{16})">/);
-      if(!match||match[1]===build||match[1]===skip)return;
-      const bar=document.createElement('aside');
-      bar.id='app-update';bar.setAttribute('role','status');
-      bar.innerHTML='<strong>Есть обновление LORECO</strong><p>После обновления демо начнётся заново. Черновики и другие изменения в этой вкладке исчезнут.</p><button>Обновить</button><button>Позже</button>';
-      bar.querySelector('button').onclick=()=>{
-        const next=new URL(location.href);
-        next.searchParams.set('v',match[1]);
-        location.replace(next.href);
-      };
-      bar.lastElementChild.onclick=()=>{skip=match[1];bar.remove()};
-      document.body.append(bar);
-    }catch{/* Leave the open session usable when offline. */}
-    finally{checking=false}
-  }
-  document.addEventListener('visibilitychange',check);
-  window.addEventListener('pageshow',e=>{if(e.persisted)check()});
-  window.addEventListener('online',check);
-  setTimeout(check,6500);
-  setInterval(check,120000);
-})();
-</script></body>
+  <script src="/loreco-beta/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/__common-3b1e388c8313e9fc5ee6859b7e4b332d.js" defer></script><script src="/loreco-beta/app/_expo/static/js/web/entry-fb9e928287ef38a01178ae3aa8e0ed96.js" defer></script>
+</body>
 </html>
